@@ -750,6 +750,91 @@ a:hover { color: var(--green-d); }
   .progress-band { padding: 16px; }
   .cta-band { padding: 24px; }
 }
+/* ---------------------------------------------------------- mobile system */
+@media (max-width: 970px) {
+  .module-layout { grid-template-columns: 1fr; }
+  .toc-card { position: static; max-height: none; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; line-height: 1.85; overflow-x: hidden; }
+  .container { width: 94%; }
+  .header-inner { gap: 8px; padding: 10px 0; flex-wrap: nowrap; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 11px; flex: none; }
+  .brand-text strong { font-size: 16px; white-space: nowrap; }
+  .brand-text span { display: none; }
+  .auth-area { margin-inline-start: 2px; flex: none; }
+  .auth-area .btn { padding: 8px 11px; font-size: 12.5px; white-space: nowrap; }
+  .site-nav a { padding: 12px 14px; font-size: 15px; min-height: 46px; display: flex; align-items: center; }
+  .hero { padding: 42px 0 36px; }
+  .hero h1 { font-size: clamp(30px, 9vw, 42px) !important; line-height: 1.3; }
+  .hero .lead { font-size: 16.5px; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { justify-content: center; width: 100%; }
+  .hero-chips { gap: 6px; }
+  .chip { font-size: 12px; padding: 5px 10px; }
+  .hero-grid > *, .modules-grid > *, .parts-grid > * { min-width: 0; }
+  .soil-card { border-radius: 14px; }
+  .soil-layer { padding: 10px 12px; font-size: 13px; }
+  .soil-head, .soil-foot { flex-wrap: wrap; gap: 6px; font-size: 12px; }
+  .stats-grid, .summary-grid { gap: 10px; }
+  .stat { padding: 14px 10px; }
+  .stat b { font-size: 24px; }
+  .stat span { font-size: 12px; }
+  .section { padding: 36px 0 14px; }
+  .section-head h2 { font-size: 26px; }
+  .progress-band { flex-direction: column; align-items: stretch; padding: 18px; }
+  .progress-band .btn { justify-content: center; }
+  .basics-band, .cta-band { flex-direction: column; align-items: flex-start; padding: 22px; }
+  .basics-band .btn, .cta-band .btn { align-self: stretch; justify-content: center; }
+  .modules-grid, .parts-grid { gap: 14px; }
+  .module-card { padding: 18px; }
+  .module-card h3 { font-size: 18px; }
+  .mc-foot { flex-wrap: wrap; }
+  .method { padding: 42px 0; }
+  .method h2 { font-size: 26px; }
+  .module-hero { padding: 28px 0; margin-bottom: 20px; }
+  .module-hero h1 { font-size: clamp(24px, 7vw, 32px); }
+  .article-card { padding: 20px 14px; border-radius: 14px; }
+  .article-card h2 { font-size: 21px; margin: 34px 0 12px; padding-right: 10px; }
+  .article-card h3 { font-size: 17px; }
+  .article-card h4 { font-size: 15.5px; }
+  .article-card p, .article-card li { font-size: 15.5px; }
+  .article-card blockquote { padding: 14px; font-size: 15px; margin: 16px 0; }
+  .table-wrap { margin: 14px -4px 18px; border-radius: 10px; }
+  .article-card table { min-width: 430px; font-size: 13px; }
+  .article-card th, .article-card td { padding: 8px 10px; }
+  .article-card pre.code-block { padding: 12px; font-size: 12px; }
+  .toc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .toc-actions .btn { justify-content: center; font-size: 13px; padding: 10px 8px; }
+  .lesson-videos { padding: 12px 14px; }
+  .lesson-video-link { font-size: 13.5px; }
+  .video-grid { grid-template-columns: minmax(0, 1fr); }
+  .video-card { padding: 14px; min-height: 0; }
+  .video-detail-title { font-size: 22px; }
+  .video-detail-actions .btn { flex: 1; justify-content: center; }
+  .experiment h3 { font-size: 17px; }
+  .exp-list li { font-size: 15px; }
+  .auth-card { padding: 22px 16px 16px; }
+  .auth-input { font-size: 16px; }
+  .toast { left: 12px; right: 12px; width: auto; text-align: center; transform: translate(0, 16px); }
+  .toast.show { transform: translate(0, 0); }
+  .footer-inner { justify-content: center; text-align: center; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+  .btn { min-height: 44px; }
+}
+@media (max-width: 420px) {
+  .brand-text strong { font-size: 15px; }
+  .auth-area .btn { font-size: 12px; padding: 7px 9px; }
+  .hero h1 { font-size: clamp(27px, 10vw, 36px) !important; }
+  .stat b { font-size: 21px; }
+  .module-card h3 { font-size: 17px; }
+  .article-card { padding: 16px 12px; }
+  .toc-actions .btn { font-size: 12.5px; padding: 9px 6px; }
+  .social-logo { width: 38px; height: 38px; }
+  .lesson-nav-mid { font-size: 11.5px; }
+  .video-detail-actions .btn { font-size: 13.5px; }
+}
+
 @media print {
   .site-header, .site-nav, .module-hero, .toc-card, .module-actions, .site-footer, .toast { display: none !important; }
   body { background: #fff; }
