@@ -91,6 +91,54 @@ html { scrollbar-width: thin; scrollbar-color: var(--green) var(--bg-soft); }
   box-shadow: 0 14px 36px rgba(23, 61, 44, 0.18);
 }
 .social-rail .social-logo { width: 42px; height: 42px; }
+
+/* ---------------------------------------------------------- accounts */
+.auth-area { position: relative; margin-inline-start: 10px; }
+.auth-user {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 14px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--green-l);
+  color: var(--green-d); font-weight: 800; font-size: 14px; cursor: pointer; font-family: var(--font);
+}
+.auth-avatar {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800;
+}
+.auth-menu {
+  position: absolute; top: calc(100% + 10px); inset-inline-end: 0; min-width: 240px; z-index: 120;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow); padding: 14px;
+}
+.auth-menu-email { font-weight: 800; font-size: 13.5px; word-break: break-all; }
+.auth-menu-meta { color: var(--muted); font-size: 12.5px; margin: 6px 0 12px; }
+.auth-overlay {
+  position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
+  background: rgba(18, 38, 28, 0.55); backdrop-filter: blur(6px); padding: 16px;
+}
+.auth-overlay[hidden] { display: none; }
+.auth-card {
+  position: relative; width: min(430px, 94vw); max-height: 92vh; overflow: auto;
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); padding: 26px 24px 20px;
+  animation: authIn .3s ease both;
+}
+@keyframes authIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.auth-close {
+  position: absolute; top: 10px; inset-inline-end: 12px; width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--bg-soft); font-size: 20px; cursor: pointer; color: var(--green-d);
+}
+.auth-title { margin: 0 0 4px; font-size: 22px; color: var(--green-d); }
+.auth-sub { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; line-height: 1.8; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--bg-soft); border-radius: 12px; padding: 5px; margin-bottom: 16px; }
+.auth-tab { border: 0; background: transparent; padding: 9px 10px; border-radius: 9px; font-weight: 800; cursor: pointer; font-family: var(--font); color: var(--muted); }
+.auth-tab.active { background: var(--green); color: #fff; }
+.auth-form label { display: block; font-size: 13.5px; font-weight: 700; color: var(--green-d); margin-bottom: 10px; }
+.auth-input {
+  display: block; width: 100%; margin-top: 5px; padding: 11px 13px; border-radius: 11px;
+  border: 1px solid var(--line); background: #fff; font-family: var(--font); font-size: 15px; color: var(--ink);
+}
+.auth-input:focus { outline: 3px solid var(--gold-l); border-color: var(--gold); }
+.auth-error { color: var(--danger); font-size: 13px; font-weight: 700; min-height: 20px; margin: 2px 0 8px; }
+.auth-note { color: var(--muted); font-size: 12px; text-align: center; margin: 12px 0 0; }
 @media (max-width: 900px) {
   .social-rail {
     top: auto; bottom: 14px; inset-inline-end: auto; left: 50%;

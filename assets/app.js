@@ -8,7 +8,9 @@
   const QUIZZES = window.QUIZZES || {};
   const VIDEOS = window.VIDEOS || { basics: [], lessons: {} };
   const EXPERIMENTS = (window.EXPERIMENTS || {}).experiments || [];
-  const STORAGE_KEY = "turba_progress_v1";
+  const GUEST_KEY = "turba_progress_v1";
+  const USERS_KEY = "turba_users_v1";
+  const SESSION_KEY = "turba_session_v1";
   const LETTERS = ["أ", "ب", "ج", "د", "هـ"];
 
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -23,9 +25,22 @@
 
   const getParam = (name) => new URLSearchParams(window.location.search).get(name);
 
+  function currentUserEmail() {
+    try {
+      return localStorage.getItem(SESSION_KEY) || "";
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function progressKey() {
+    const email = currentUserEmail();
+    return email ? `turba_progress_${email}` : GUEST_KEY;
+  }
+
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(progressKey());
       const parsed = raw ? JSON.parse(raw) : null;
       return parsed && typeof parsed === "object"
         ? { completed: parsed.completed || {}, quiz: parsed.quiz || {} }
@@ -39,9 +54,54 @@
 
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(progressKey(), JSON.stringify(state));
     } catch (error) {
       /* التخزين قد يكون معطلًا في بعض المتصفحات */
+    }
+  }
+
+  function getUsers() {
+    try {
+      return JSON.parse(localStorage.getItem(USERS_KEY) || "{}") || {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveUsers(users) {
+    try {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    } catch (error) {
+      /* التخزين قد يكون معطلًا */
+    }
+  }
+
+  async function hashPassword(email, password) {
+    const raw = `${String(email).toLowerCase()}::${password}`;
+    try {
+      const buf = await crypto.subtle.digest(
+        "SHA-256",
+        new TextEncoder().encode(raw)
+      );
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    } catch (error) {
+      let h = 5381;
+      for (let i = 0; i < raw.length; i++) h = ((h << 5) + h + raw.charCodeAt(i)) >>> 0;
+      return "h" + h.toString(16);
+    }
+  }
+
+  function migrateGuestProgress(email) {
+    try {
+      const key = `turba_progress_${email}`;
+      if (!localStorage.getItem(key)) {
+        const guest = localStorage.getItem(GUEST_KEY);
+        if (guest) localStorage.setItem(key, guest);
+      }
+    } catch (error) {
+      /* تجاهل */
     }
   }
 
@@ -968,6 +1028,155 @@
     document.body.appendChild(rail);
   }
 
+  // ------------------------------------------------------------ accounts (حسابات المستخدمين)
+  function initAuth() {
+    const headerInner = $(".header-inner");
+    if (!headerInner || $("#authArea")) return;
+    const area = document.createElement("div");
+    area.id = "authArea";
+    area.className = "auth-area";
+    const toggle = $("#navToggle");
+    if (toggle) toggle.before(area);
+    else headerInner.appendChild(area);
+
+    const email = currentUserEmail();
+    const users = getUsers();
+    const user = email ? users[email] : null;
+
+    const overlay = document.createElement("div");
+    overlay.className = "auth-overlay";
+    overlay.hidden = true;
+    overlay.innerHTML = `
+      <div class="auth-card" role="dialog" aria-modal="true" aria-label="حساب المستخدم">
+        <button type="button" class="auth-close" aria-label="إغلاق">×</button>
+        <h2 class="auth-title">حسابك على تربة</h2>
+        <p class="auth-sub">اعمل حساب بإيميلك وتقدمك ونتائج اختباراتك هتتحفظ على حسابك.</p>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab" data-tab="login">تسجيل الدخول</button>
+          <button type="button" class="auth-tab active" data-tab="register">حساب جديد</button>
+        </div>
+        <form class="auth-form" id="authRegisterForm" novalidate>
+          <label>الاسم بالكامل<input class="auth-input" id="regName" type="text" autocomplete="name" required></label>
+          <label>البريد الإلكتروني<input class="auth-input" id="regEmail" type="email" autocomplete="email" required dir="ltr"></label>
+          <label>كلمة المرور<input class="auth-input" id="regPass" type="password" autocomplete="new-password" required minlength="6"></label>
+          <label>تأكيد كلمة المرور<input class="auth-input" id="regPass2" type="password" autocomplete="new-password" required></label>
+          <p class="auth-error" id="regError"></p>
+          <button class="btn btn-primary btn-wide" type="submit">إنشاء الحساب والدخول</button>
+        </form>
+        <form class="auth-form" id="authLoginForm" hidden novalidate>
+          <label>البريد الإلكتروني<input class="auth-input" id="loginEmail" type="email" autocomplete="email" required dir="ltr"></label>
+          <label>كلمة المرور<input class="auth-input" id="loginPass" type="password" autocomplete="current-password" required></label>
+          <p class="auth-error" id="loginError"></p>
+          <button class="btn btn-primary btn-wide" type="submit">دخول</button>
+        </form>
+        <p class="auth-note">الحسابات بتتخزن على جهازك (متصفحك) في النسخة المجانية الحالية من الموقع.</p>
+      </div>`;
+    document.body.appendChild(overlay);
+
+    const err = (id, msg) => {
+      const el = $(id);
+      if (el) el.textContent = msg || "";
+    };
+    const closeModal = () => {
+      overlay.hidden = true;
+    };
+    const openModal = (tab) => {
+      overlay.hidden = false;
+      switchTab(tab || "register");
+      setTimeout(() => {
+        const first = $(tab === "login" ? "#loginEmail" : "#regName");
+        if (first) first.focus();
+      }, 30);
+    };
+    const switchTab = (tab) => {
+      $$(".auth-tab", overlay).forEach((b) =>
+        b.classList.toggle("active", b.dataset.tab === tab)
+      );
+      $("#authRegisterForm").hidden = tab !== "register";
+      $("#authLoginForm").hidden = tab !== "login";
+    };
+    $$(".auth-tab", overlay).forEach((b) =>
+      b.addEventListener("click", () => switchTab(b.dataset.tab))
+    );
+    $(".auth-close", overlay).addEventListener("click", closeModal);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal();
+    });
+
+    const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+
+    $("#authRegisterForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err("#regError", "");
+      const name = $("#regName").value.trim();
+      const em = $("#regEmail").value.trim().toLowerCase();
+      const pass = $("#regPass").value;
+      const pass2 = $("#regPass2").value;
+      if (name.length < 2) return err("#regError", "اكتب الاسم بالكامل من فضلك.");
+      if (!validEmail(em)) return err("#regError", "اكتب بريدًا إلكترونيًا صحيحًا.");
+      if (pass.length < 6) return err("#regError", "كلمة المرور لازم تكون 6 حروف على الأقل.");
+      if (pass !== pass2) return err("#regError", "كلمتا المرور مش متطابقتين.");
+      const all = getUsers();
+      if (all[em]) return err("#regError", "الحساب موجود بالفعل — سجّل الدخول بدلًا من إنشاء حساب جديد.");
+      all[em] = { name, email: em, passHash: await hashPassword(em, pass), created: Date.now() };
+      saveUsers(all);
+      try {
+        localStorage.setItem(SESSION_KEY, em);
+      } catch (error) { /* ignore */ }
+      migrateGuestProgress(em);
+      toast(`أهلًا بيك يا ${name} — تم إنشاء حسابك بنجاح.`);
+      setTimeout(() => window.location.reload(), 650);
+    });
+
+    $("#authLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err("#loginError", "");
+      const em = $("#loginEmail").value.trim().toLowerCase();
+      const pass = $("#loginPass").value;
+      const all = getUsers();
+      const u = all[em];
+      if (!u) return err("#loginError", "لا يوجد حساب بهذا البريد — اعمل حسابًا جديدًا الأول.");
+      if (u.passHash !== (await hashPassword(em, pass)))
+        return err("#loginError", "بيانات الدخول غير صحيحة. تأكد من الإيميل وكلمة المرور.");
+      try {
+        localStorage.setItem(SESSION_KEY, em);
+      } catch (error) { /* ignore */ }
+      migrateGuestProgress(em);
+      toast(`أهلًا بعودتك يا ${u.name}.`);
+      setTimeout(() => window.location.reload(), 650);
+    });
+
+    if (user && email) {
+      const initials = (user.name || "م").trim().charAt(0) || "م";
+      area.innerHTML = `
+        <button type="button" class="auth-user" id="authUserBtn" aria-haspopup="true">
+          <span class="auth-avatar">${esc(initials)}</span><span class="auth-user-name">${esc(user.name.split(" ")[0])}</span>
+        </button>
+        <div class="auth-menu" id="authMenu" hidden>
+          <div class="auth-menu-email" dir="ltr">${esc(email)}</div>
+          <div class="auth-menu-meta">وحدات مكتملة: ${completedCount()} · اختبارات: ${Object.keys(state.quiz).length}</div>
+          <button type="button" class="btn btn-outline btn-sm btn-wide" id="authLogout">تسجيل الخروج</button>
+        </div>`;
+      const menu = $("#authMenu");
+      $("#authUserBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        menu.hidden = !menu.hidden;
+      });
+      document.addEventListener("click", (e) => {
+        if (!area.contains(e.target)) menu.hidden = true;
+      });
+      $("#authLogout").addEventListener("click", () => {
+        try {
+          localStorage.removeItem(SESSION_KEY);
+        } catch (error) { /* ignore */ }
+        window.location.reload();
+      });
+    } else {
+      area.innerHTML = `<button type="button" class="btn btn-primary btn-sm" id="authOpenBtn">دخول / حساب جديد</button>`;
+      $("#authOpenBtn").addEventListener("click", () => openModal("register"));
+    }
+  }
+
   // ------------------------------------------------------------ init
   document.addEventListener("DOMContentLoaded", () => {
     initHeader();
@@ -983,5 +1192,6 @@
     if (page === "video") renderVideoPage();
     initScrollPolish();
     initSocialRail();
+    initAuth();
   });
 })();
