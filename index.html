@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تربة | كورس تحليل التربة الشامل — من العينة إلى القرار</title>
+  <meta name="description" content="كورس عربي متخصص في علم التربة وتحليلها، مبني كجلسات معمل افتراضية خطوة بخطوة من العينة إلى القرار.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 5h16M4 10h16M4 15h10M4 20h6" stroke="#e6cf96" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>تربة</strong><span>معهد تحليل التربة الرقمي</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button>
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="basics.html">الأساسيات</a>
+        <a href="videos.html">الفيديوهات</a>
+        <a href="notes.html">النوتة</a>
+        <a href="experiments.html">التجارب</a>
+        <a href="index.html#roadmap">الخريطة</a>
+        <a href="#modules">الوحدات</a>
+        <a href="progress.html">تقدمي</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">كورس تحليل التربة الشامل — من العينة إلى القرار</span>
+          <h1>افهم التربة.<br><span>واقرأ النتيجة كقرار.</span></h1>
+          <p class="lead">
+            كورس عربي في علم التربة وتحليلها، مبني كجلسات معمل افتراضية خطوة بخطوة:
+            من استلام العينة، إلى الحساب، إلى تفسير النتائج، إلى خطة علاج قابلة للتنفيذ.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#modules">ابدأ من الوحدة الأولى</a>
+          </div>
+          <div class="hero-chips">
+            <span class="chip">نظري يحاكي المعمل 100%</span>
+            <span class="chip">34 وحدة · 134 درسًا · 153 ساعة</span>
+            <span class="chip">عربي + المصطلح الإنجليزي</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="soil-card">
+            <div class="soil-head"><span>قطاع أرضي نموذجي</span><span>0–120 سم</span></div>
+            <div class="soil-layer l1"><span>سطح غني بالمادة العضوية</span><small>0–20 سم</small></div>
+            <div class="soil-layer l2"><span>رملي جيري</span><small>20–55 سم</small></div>
+            <div class="soil-layer l3"><span>تراكم كربونات</span><small>55–85 سم</small></div>
+            <div class="soil-layer l4"><span>رملي فاتح</span><small>85–110 سم</small></div>
+            <div class="soil-layer l5"><span>منسوب ماء محتمل</span><small>110+ سم</small></div>
+            <div class="soil-foot"><span>CaCO3 مرتفع · pH قلوي</span><span>OM منخفض</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip container" aria-label="إحصاءات الكورس">
+      <div class="stats-grid" id="statsGrid"></div>
+    </section>
+
+    <section class="section container">
+      <div class="progress-band">
+        <div>
+          <strong>تقدمك في الكورس</strong>
+          <div class="small muted" id="progressHint">أكمل الوحدات والاختبارات لمتابعة نسبتك.</div>
+        </div>
+        <div class="grow">
+          <div class="progress-label"><span>الوحدات المكتملة</span><span id="progressText">0 / 34</span></div>
+          <div class="bar"><i id="progressBar"></i></div>
+        </div>
+        <a class="btn btn-outline btn-sm" href="progress.html">لوحة التقدم</a>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="basics-band">
+        <div>
+          <span class="overline">جديد — ابدأ من الصفر</span>
+          <h2>صندوق الأساسيات: الوحدات والحساب وpH وEC</h2>
+          <p>
+            لم تدرس الكيمياء أو الرياضيات منذ سنوات؟ هذا الفصل يعطيك اللغة أولًا:
+            تحويل الوحدات، النسبة والتناسب، الكثافة والمسامية، pH وEC وSAR،
+            وقراءة ورقة التحليل — بأمثلة محلولة خطوة بخطوة.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="basics.html">افتح صندوق الأساسيات</a>
+      </div>
+    </section>
+
+    <section class="section container" id="roadmap">
+      <div class="section-head">
+        <div>
+          <span class="overline">خريطة الكورس</span>
+          <h2>سبعة أجزاء، من الأساس إلى المشروع</h2>
+          <p>كل جزء يبني على ما قبله: نفهم التربة، نأخذ العينة، نحللها، ثم نحول الرقم إلى توصية.</p>
+        </div>
+      </div>
+      <div class="parts-grid" id="partsGrid"></div>
+    </section>
+
+    <section class="section container" id="modules">
+      <div class="section-head">
+        <div>
+          <span class="overline">الوحدات المتاحة الآن</span>
+          <h2>ابدأ التعلم فورًا</h2>
+          <p>المحتوى الكامل للوحدات الجاهزة متاح للقراءة، مع اختبارات قصيرة وتتبع للتقدم.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="progress.html">كل الوحدات</a>
+      </div>
+      <div class="modules-grid" id="readyGrid"></div>
+    </section>
+
+    <section class="method">
+      <div class="container">
+        <span class="overline" style="color:#e2cd8f">منهجية الجلسة</span>
+        <h2>كل درس = جلسة معمل افتراضية</h2>
+        <p class="lead">
+          لن تقرأ تعريفات فقط. ستستلم عينة، تختار التحليل، تملأ ورقة بيانات، تحسب،
+          تقارن بالعتبات، ثم تكتب التوصية — كما سيحدث في العمل.
+        </p>
+        <div class="method-grid" id="methodGrid"></div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cta-band">
+        <div>
+          <h2>جاهز تبدأ؟</h2>
+          <p>الوحدة الأولى لا تحتاج خلفية سابقة: المعمل، العينة، والسلامة.</p>
+        </div>
+        <a class="btn btn-gold" href="module.html?id=m00">ابدأ M00 — التربة والعينة</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>تربة — كورس تحليل التربة الشامل · الإصدار <span id="versionText">2.0</span></span>
+      <div class="footer-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="basics.html">الأساسيات</a>
+        <a href="progress.html">التقدم</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="data/course.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

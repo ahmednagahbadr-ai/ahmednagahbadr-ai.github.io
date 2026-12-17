@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التجارب العملية | تربة</title>
+  <meta name="description" content="تجارب تحليل التربة خطوة بخطوة: من وصول العينة وتجهيزها، خطوات التنفيذ والحساب، لحد قراءة النتيجة ودلالتها، مع 3 فيديوهات عملية لكل تجربة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="experiments">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 5h16M4 10h16M4 15h10M4 20h6" stroke="#e6cf96" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>تربة</strong><span>معهد تحليل التربة الرقمي</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button>
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html">الرئيسية</a>
+        <a href="basics.html">الأساسيات</a>
+        <a href="videos.html">الفيديوهات</a>
+        <a href="notes.html">النوتة</a>
+        <a href="experiments.html" class="active">التجارب</a>
+        <a href="index.html#roadmap">الخريطة</a>
+        <a href="index.html#modules">الوحدات</a>
+        <a href="progress.html">تقدمي</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="module-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">الرئيسية</a> / التجارب العملية</div>
+      <h1>التجارب العملية في تحليل التربة</h1>
+      <div class="meta-row">
+        <span class="meta-pill">من العينة لحد النتيجة</span>
+        <span class="meta-pill">خطوات وحساب وتفسير</span>
+        <span class="meta-pill">3 فيديوهات لكل تجربة</span>
+      </div>
+      <p class="muted" style="margin-top:10px">كل تحليل له قسم مستقل: العينة بتيجي منين وكمية قد إيه وتجهيزها إيه، الأدوات والكواشف، الخطوات مرتبة، معادلات الحساب، وبعد النتيجة جدول يقرأ الرقم ويدل على إيه والقرار المناسب. الشروح دي تعليمية — في الشغل الفعلي التزم بالطريقة المعتمدة في معملك.</p>
+    </div>
+  </div>
+
+  <main class="container module-layout">
+    <aside class="toc-card" id="tocCard">
+      <h3>التجارب</h3>
+      <ol id="tocList"></ol>
+      <div class="toc-actions">
+        <a class="btn btn-primary btn-sm btn-wide" href="notes.html">نوتة الأخصائي</a>
+      </div>
+    </aside>
+    <article class="article-card experiment-card" id="experimentsRoot">
+      <p class="muted">جارٍ تحميل التجارب…</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>تربة — كورس تحليل التربة الشامل</span>
+      <div class="footer-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="basics.html">الأساسيات</a>
+        <a href="progress.html">التقدم</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="data/course.js"></script>
+  <script src="data/experiments.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

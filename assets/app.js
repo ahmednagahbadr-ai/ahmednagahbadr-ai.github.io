@@ -1,0 +1,987 @@
+/* ============================================================
+   TURBA app.js — المنطق المشترك لكل الصفحات
+   ============================================================ */
+(function () {
+  "use strict";
+
+  const COURSE = window.COURSE || { modules: [], parts: [], totalModules: 34 };
+  const QUIZZES = window.QUIZZES || {};
+  const VIDEOS = window.VIDEOS || { basics: [], lessons: {} };
+  const EXPERIMENTS = (window.EXPERIMENTS || {}).experiments || [];
+  const STORAGE_KEY = "turba_progress_v1";
+  const LETTERS = ["أ", "ب", "ج", "د", "هـ"];
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  const esc = (value) =>
+    String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const getParam = (name) => new URLSearchParams(window.location.search).get(name);
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return parsed && typeof parsed === "object"
+        ? { completed: parsed.completed || {}, quiz: parsed.quiz || {} }
+        : { completed: {}, quiz: {} };
+    } catch (error) {
+      return { completed: {}, quiz: {} };
+    }
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (error) {
+      /* التخزين قد يكون معطلًا في بعض المتصفحات */
+    }
+  }
+
+  function markComplete(id) {
+    state.completed[id] = Date.now();
+    saveState();
+  }
+
+  function isComplete(id) {
+    return Boolean(state.completed[id]);
+  }
+
+  function quizRecord(id) {
+    return state.quiz[id] || null;
+  }
+
+  function saveQuiz(id, score, total) {
+    const percent = Math.round((score / total) * 100);
+    const previous = state.quiz[id];
+    if (!previous || percent >= previous.percent) {
+      state.quiz[id] = { score, total, percent, at: Date.now() };
+      saveState();
+    }
+    return percent;
+  }
+
+  function completedCount() {
+    return Object.keys(state.completed).length;
+  }
+
+  function toast(message) {
+    const el = $("#toast");
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add("show");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function moduleById(id) {
+    return (COURSE.modules || []).find((item) => item.id === id);
+  }
+
+  function partById(id) {
+    return (COURSE.parts || []).find((item) => item.id === id);
+  }
+
+  function formatDate(timestamp) {
+    if (!timestamp) return "";
+    try {
+      return new Intl.DateTimeFormat("ar-EG", {
+        day: "numeric",
+        month: "long",
+      }).format(new Date(timestamp));
+    } catch (error) {
+      return "";
+    }
+  }
+
+  // ------------------------------------------------------------ header
+  function initHeader() {
+    const toggle = $("#navToggle");
+    const nav = $("#siteNav");
+    if (toggle && nav) {
+      toggle.addEventListener("click", () => nav.classList.toggle("open"));
+    }
+    const version = $("#versionText");
+    if (version) version.textContent = COURSE.version || "2.0";
+  }
+
+  // ------------------------------------------------------------ home
+  function renderHome() {
+    const stats = $("#statsGrid");
+    if (stats) {
+      const ready = (COURSE.modules || []).filter((m) => m.status === "ready").length;
+      stats.innerHTML = `
+        <div class="stat"><b>${COURSE.totalModules}</b><span>وحدة متكاملة</span></div>
+        <div class="stat"><b>${COURSE.totalLessons}</b><span>درسًا / جلسة معمل</span></div>
+        <div class="stat"><b>${COURSE.totalHours}</b><span>ساعة دراسة موجّهة</span></div>
+        <div class="stat"><b>${ready}</b><span>وحدات متاحة الآن</span></div>`;
+    }
+
+    const parts = $("#partsGrid");
+    if (parts) {
+      parts.innerHTML = (COURSE.parts || [])
+        .map((part, index) => {
+          const modules = (part.modules || []).map((id) => moduleById(id)).filter(Boolean);
+          const readyCount = modules.filter((m) => m.status === "ready").length;
+          const chips = modules
+            .map((m) => {
+              const label = `${m.id.toUpperCase()} — ${esc(m.title)}`;
+              return m.status === "ready"
+                ? `<a class="module-chip ready" href="module.html?id=${m.id}" title="${esc(m.title)}">${label}</a>`
+                : `<span class="module-chip soon" title="قريبًا">${label}</span>`;
+            })
+            .join("");
+          return `
+            <article class="part-card">
+              <div class="part-top">
+                <span class="part-num">${index}</span>
+                <div>
+                  <h3>${esc(part.title)}</h3>
+                  <p class="part-sub">${esc(part.subtitle || "")}</p>
+                </div>
+                <span class="part-meta">${part.hours} ساعات · ${modules.length} وحدة</span>
+              </div>
+              <div class="module-chips">${chips}</div>
+              <p class="small muted" style="margin:10px 0 0">${readyCount ? `${readyCount} وحدة متاحة الآن` : "قيد البناء"}</p>
+            </article>`;
+        })
+        .join("");
+    }
+
+    const readyGrid = $("#readyGrid");
+    if (readyGrid) {
+      const readyModules = (COURSE.modules || []).filter((m) => m.status === "ready");
+      readyGrid.innerHTML = readyModules
+        .map((m) => {
+          const done = isComplete(m.id);
+          const part = partById(m.partId);
+          return `
+            <article class="module-card">
+              <div class="mc-top">
+                <span class="mc-badge">${m.id.toUpperCase()}</span>
+                <span class="small muted">${esc(part ? part.title : "")}</span>
+                <span class="mc-state">${done ? "مكتملة" : "متاحة"}</span>
+              </div>
+              <h3>${esc(m.title)}</h3>
+              <p>${esc(m.excerpt)}</p>
+              <div class="mc-foot">
+                <span class="mc-meta"><span>⏱ ${m.hours} ساعة</span><span>📚 ${m.lessons} دروس</span></span>
+                <a class="btn btn-primary btn-sm" href="module.html?id=${m.id}">${done ? "مراجعة" : "ابدأ الوحدة"}</a>
+              </div>
+            </article>`;
+        })
+        .join("");
+    }
+
+    const method = $("#methodGrid");
+    if (method) {
+      const items = [
+        ["01", "مهمة اليوم", "سيناريو عينة حقيقية: ماذا وصل؟ ومن أرسله؟ وما المطلوب؟"],
+        ["02", "الأساس النظري", "المبدأ العلمي وراء الاختبار، بلغة مهندس لا كتاب مدرسي."],
+        ["03", "أدوات وكواشف", "ما تحتاجه على طاولة المعمل، وتركيزات المحاليل واحتياطاتها."],
+        ["04", "SOP وقراءات خام", "خطوات التنفيذ كما لو كنت واقفًا، ثم ورقة بيانات تملؤها."],
+        ["05", "حسابات وتفسير", "المعادلات، الوحدات، العتبات، ثم ماذا يعني الرقم للأرض."],
+        ["06", "توصية وتقرير", "خطة علاج أو تسميد، وكتابة النتيجة كما يفعل المحترف."],
+      ];
+      method.innerHTML = items
+        .map(
+          ([num, title, text]) => `
+            <div class="method-card"><b>${num}</b><strong style="display:block;margin-bottom:4px">${title}</strong><span>${text}</span></div>`
+        )
+        .join("");
+    }
+
+    const hint = $("#progressHint");
+    if (hint) {
+      const ready = (COURSE.modules || []).filter((m) => m.status === "ready").length;
+      hint.textContent = `أكملت ${completedCount()} من ${COURSE.totalModules} وحدة · ${ready} وحدات متاحة الآن للقراءة.`;
+    }
+    updateProgressBand();
+  }
+
+  function updateProgressBand() {
+    const total = COURSE.totalModules || 34;
+    const done = completedCount();
+    const percent = Math.min(100, Math.round((done / total) * 100));
+    const bar = $("#progressBar");
+    const text = $("#progressText");
+    if (bar) bar.style.width = percent + "%";
+    if (text) text.textContent = `${done} / ${total}`;
+  }
+
+  // ------------------------------------------------------------ module
+  function renderModulePage() {
+    const id = (getParam("id") || "m00").toLowerCase();
+    const module = moduleById(id);
+    const hero = $("#moduleHero");
+    const content = $("#moduleContent");
+    const tocCard = $("#tocCard");
+    if (!hero || !content) return;
+
+    if (!module) {
+      hero.innerHTML = `<div class="module-hero"><div class="container"><h1>الوحدة غير موجودة</h1><p>تأكد من الرابط أو ارجع إلى <a href="index.html#modules" style="color:#e8d8a8">قائمة الوحدات</a>.</p></div></div>`;
+      content.innerHTML = "";
+      if (tocCard) tocCard.style.display = "none";
+      return;
+    }
+
+    document.title = `${module.title} | تربة`;
+    const part = partById(module.partId);
+    hero.innerHTML = `
+      <div class="module-hero">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="index.html">الرئيسية</a> /
+            <a href="index.html#roadmap">${esc(part ? part.title : "الخريطة")}</a> /
+            ${module.id.toUpperCase()}
+          </div>
+          <h1>${esc(module.title)}</h1>
+          <div class="meta-row">
+            <span class="meta-pill">${module.id.toUpperCase()}</span>
+            <span class="meta-pill">⏱ ${module.hours} ساعات</span>
+            <span class="meta-pill">📚 ${module.lessons} دروس</span>
+            <span class="meta-pill">${module.status === "ready" ? "متاحة بالكامل" : "قيد البناء"}</span>
+          </div>
+        </div>
+      </div>`;
+
+    if (module.status !== "ready") {
+      content.innerHTML = `<div class="center" style="padding:30px 0">
+        <h2 style="border:0;padding:0">هذه الوحدة قيد البناء</h2>
+        <p class="muted">سيتم إضافة محتواها الكامل قريبًا. يمكنك الآن البدء بالوحدات المتاحة.</p>
+        <p><a class="btn btn-primary" href="index.html#modules">الوحدات المتاحة</a></p>
+      </div>`;
+      if (tocCard) tocCard.style.display = "none";
+      return;
+    }
+
+    content.innerHTML = module.html;
+
+    // فيديوهات الدرس: بلوك رابط مباشر ليوتيوب بعد عنوان كل درس له فيديو
+    $$("h2[id]", content).forEach((heading) => {
+      const match = (heading.textContent || "").match(/(\d{2}\.\d)/);
+      if (!match) return;
+      const vids = (VIDEOS.lessons || {})[match[1]] || [];
+      if (!vids.length) return;
+      const box = document.createElement("div");
+      box.className = "lesson-videos";
+      box.innerHTML =
+        `<div class="lesson-videos-title">🎬 فيديوهات هذا الدرس على يوتيوب</div>` +
+        vids
+          .map(
+            (v) =>
+              `<a class="lesson-video-link" href="video.html?id=${esc(v.id)}" target="_blank" rel="noopener">▶ ${esc(v.title)}</a>` +
+              (v.about ? `<span class="lesson-video-about">${esc(v.about)}</span>` : "")
+          )
+          .join("");
+      heading.after(box);
+    });
+
+    // تنقّل احترافي بين الدروس: شريط درس سابق/التالي في نهاية كل درس
+    const lessonHeadings = $$("h2[id]", content).filter((h) =>
+      /الدرس\s*\d{2}\.\d/.test(h.textContent || "")
+    );
+    lessonHeadings.forEach((heading, idx) => {
+      const prev = lessonHeadings[idx - 1];
+      const next = lessonHeadings[idx + 1];
+      const nav = document.createElement("div");
+      nav.className = "lesson-nav";
+      nav.innerHTML = `${
+        prev
+          ? `<a class="lesson-nav-link" href="#${prev.id}"><span>→ الدرس السابق</span><strong>${esc(prev.textContent.trim())}</strong></a>`
+          : `<span class="lesson-nav-link disabled"><span>بداية الوحدة</span><strong>أنت في أول درس</strong></span>`
+      }<div class="lesson-nav-mid">الدرس ${idx + 1} من ${lessonHeadings.length}</div>${
+        next
+          ? `<a class="lesson-nav-link" href="#${next.id}"><span>الدرس التالي ←</span><strong>${esc(next.textContent.trim())}</strong></a>`
+          : `<span class="lesson-nav-link disabled"><span>نهاية الوحدة</span><strong>راجع الاختبار من الفهرس الجانبي</strong></span>`
+      }`;
+      let node = heading.nextElementSibling;
+      while (node && node.tagName !== "H2") node = node.nextElementSibling;
+      if (node) content.insertBefore(nav, node);
+      else content.appendChild(nav);
+    });
+
+    const readySeq = (COURSE.modules || []).filter((item) => item.status === "ready");
+    const seqIndex = readySeq.findIndex((item) => item.id === module.id);
+    const previous = seqIndex > 0 ? readySeq[seqIndex - 1] : null;
+    const next = seqIndex >= 0 && seqIndex < readySeq.length - 1 ? readySeq[seqIndex + 1] : null;
+    if (previous || next) {
+      const nav = document.createElement("nav");
+      nav.className = "module-nav";
+      nav.setAttribute("aria-label", "التنقل بين الوحدات");
+      nav.innerHTML = `
+        ${previous ? `<a class="module-nav-link" href="module.html?id=${previous.id}"><span>← الوحدة السابقة</span><strong>${esc(previous.title)}</strong></a>` : "<span></span>"}
+        ${next ? `<a class="module-nav-link" href="module.html?id=${next.id}"><span>الوحدة التالية →</span><strong>${esc(next.title)}</strong></a>` : "<span></span>"}`;
+      content.appendChild(nav);
+    }
+
+    const tocList = $("#tocList");
+    if (tocList) {
+      tocList.innerHTML = (module.toc || [])
+        .filter((item) => item.level === 2)
+        .map((item) => `<li><a href="#${item.id}">${esc(item.text)}</a></li>`)
+        .join("");
+    }
+
+    const quizLink = $("#quizLink");
+    if (quizLink) {
+      if (QUIZZES[id] && QUIZZES[id].length) {
+        quizLink.href = `quiz.html?id=${id}`;
+        quizLink.textContent = `اختبار الوحدة (${QUIZZES[id].length} أسئلة)`;
+      } else {
+        quizLink.style.display = "none";
+      }
+    }
+
+    const markBtn = $("#markComplete");
+    const progressNote = $("#tocProgress");
+    const syncCompleteUi = () => {
+      const done = isComplete(module.id);
+      if (markBtn) {
+        markBtn.textContent = done ? "مكتملة ✓" : "أكملت الوحدة ✓";
+        markBtn.classList.toggle("btn-primary", !done);
+        markBtn.classList.toggle("btn-outline", done);
+      }
+      if (progressNote) {
+        progressNote.textContent = done
+          ? `أُكملت في ${formatDate(state.completed[module.id])}`
+          : "لم تُكمل هذه الوحدة بعد.";
+      }
+    };
+    syncCompleteUi();
+    if (markBtn) {
+      markBtn.addEventListener("click", () => {
+        if (isComplete(module.id)) {
+          toast("هذه الوحدة مسجلة كمكتملة بالفعل.");
+          return;
+        }
+        markComplete(module.id);
+        syncCompleteUi();
+        updateProgressBand();
+        toast("تم تسجيل الوحدة كمكتملة. تقدمك محفوظ في المتصفح.");
+      });
+    }
+
+    // إبراز القسم الحالي في الفهرس
+    const headings = $$("h2[id]", content);
+    if (headings.length && "IntersectionObserver" in window) {
+      const links = new Map($$("#tocList a").map((a) => [a.getAttribute("href").slice(1), a]));
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            links.forEach((link) => link.classList.remove("active"));
+            const link = links.get(entry.target.id);
+            if (link) link.classList.add("active");
+          });
+        },
+        { rootMargin: "-90px 0px -70% 0px" }
+      );
+      headings.forEach((heading) => observer.observe(heading));
+    }
+  }
+
+  // ------------------------------------------------------------ quiz
+  function renderQuizPage() {
+    const id = (getParam("id") || "").toLowerCase();
+    const module = moduleById(id);
+    const root = $("#quizRoot");
+    const titleEl = $("#quizTitle");
+    const subtitleEl = $("#quizSubtitle");
+    const breadcrumb = $("#quizBreadcrumb");
+    if (!root) return;
+
+    const questions = QUIZZES[id];
+    if (!module || !questions || !questions.length) {
+      titleEl.textContent = "اختبار غير متاح";
+      subtitleEl.textContent = "لا يوجد اختبار لهذه الوحدة بعد. عد إلى الوحدات المتاحة.";
+      root.innerHTML = `<div class="result-card"><p>يمكنك مراجعة الوحدة أولًا ثم العودة.</p><a class="btn btn-primary" href="module.html?id=${esc(id)}">عودة للوحدة</a></div>`;
+      return;
+    }
+
+    document.title = `اختبار ${module.title} | تربة`;
+    titleEl.textContent = `اختبار: ${module.title}`;
+    subtitleEl.textContent = `${questions.length} أسئلة · درجة النجاح 80% · يمكنك إعادة المحاولة`;
+    if (breadcrumb) {
+      breadcrumb.innerHTML = `<a href="index.html">الرئيسية</a> / <a href="module.html?id=${id}">${esc(module.title)}</a> / اختبار`;
+    }
+
+    let current = 0;
+    let selected = null;
+    let revealed = false;
+    const answers = new Array(questions.length).fill(null);
+
+    function renderQuestion() {
+      const question = questions[current];
+      const progress = Math.round((current / questions.length) * 100);
+      root.innerHTML = `
+        <div class="quiz-progress">
+          <div class="bar"><i style="width:${progress}%"></i></div>
+          <span>السؤال ${current + 1} / ${questions.length}</span>
+        </div>
+        <div class="question-card">
+          <span class="question-tag">${module.id.toUpperCase()} · اختبار الوحدة</span>
+          <h2>${esc(question.q)}</h2>
+          <div class="options" id="options">
+            ${question.options
+              .map((option, index) => {
+                let cls = "option";
+                if (revealed) {
+                  if (index === question.answer) cls += " correct";
+                  else if (index === selected) cls += " wrong";
+                } else if (index === selected) {
+                  cls += " selected";
+                }
+                return `<button type="button" class="${cls}" data-index="${index}">
+                  <span class="letter">${LETTERS[index] || index + 1}</span>
+                  <span>${esc(option)}</span>
+                </button>`;
+              })
+              .join("")}
+          </div>
+          <div id="feedback"></div>
+          <div class="quiz-actions">
+            <a class="btn btn-outline btn-sm" href="module.html?id=${id}">عودة للوحدة</a>
+            <button class="btn btn-primary" id="confirmBtn" ${selected === null ? "disabled" : ""}>
+              ${revealed ? (current === questions.length - 1 ? "عرض النتيجة" : "السؤال التالي") : "تأكيد الإجابة"}
+            </button>
+          </div>
+        </div>`;
+
+      $$("#options .option").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (revealed) return;
+          selected = Number(button.dataset.index);
+          renderQuestion();
+        });
+      });
+
+      const feedback = $("#feedback");
+      if (revealed && feedback) {
+        const correct = selected === question.answer;
+        feedback.innerHTML = `<div class="feedback ${correct ? "ok" : "bad"}">
+          <strong>${correct ? "إجابة صحيحة." : "إجابة غير صحيحة."}</strong>
+          ${correct ? "" : ` الإجابة الصحيحة: <strong>${esc(question.options[question.answer])}</strong>.`}
+          <br>${esc(question.explain || "")}
+        </div>`;
+      }
+
+      const confirmBtn = $("#confirmBtn");
+      if (confirmBtn) {
+        confirmBtn.addEventListener("click", () => {
+          if (selected === null) return;
+          if (!revealed) {
+            answers[current] = selected;
+            revealed = true;
+            renderQuestion();
+            return;
+          }
+          if (current === questions.length - 1) {
+            renderResult();
+            return;
+          }
+          current += 1;
+          selected = null;
+          revealed = false;
+          renderQuestion();
+        });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderResult() {
+      const score = questions.reduce(
+        (total, question, index) => total + (answers[index] === question.answer ? 1 : 0),
+        0
+      );
+      const percent = saveQuiz(id, score, questions.length);
+      const passed = percent >= 80;
+      root.innerHTML = `
+        <div class="result-card">
+          <div class="score-ring" style="--score:${percent}%"><b>${percent}%</b></div>
+          <h2>${passed ? "أحسنت — اجتزت الاختبار" : "تحتاج مراجعة"}</h2>
+          <p>${score} من ${questions.length} إجابة صحيحة. ${passed ? "يمكنك الانتقال للوحدة التالية." : "راجع الوحدة ثم أعد المحاولة؛ النجاح 80%."}</p>
+          <div class="quiz-actions" style="justify-content:center">
+            <a class="btn btn-outline" href="module.html?id=${id}">مراجعة الوحدة</a>
+            <button class="btn btn-primary" id="retryBtn">إعادة الاختبار</button>
+          </div>
+          <div class="review-list">
+            ${questions
+              .map((question, index) => {
+                const correct = answers[index] === question.answer;
+                return `<div class="review-item">
+                  <b>${index + 1}. ${esc(question.q)}</b>
+                  <span class="${correct ? "ok" : "bad"}">${correct ? "✓ صحيحة" : "✗ إجابتك: " + esc(question.options[answers[index]] || "لم تجب")}</span>
+                  ${correct ? "" : `<br><span class="ok">الصحيح: ${esc(question.options[question.answer])}</span>`}
+                  <br><span class="muted small">${esc(question.explain || "")}</span>
+                </div>`;
+              })
+              .join("")}
+          </div>
+        </div>`;
+      const retry = $("#retryBtn");
+      if (retry) {
+        retry.addEventListener("click", () => {
+          current = 0;
+          selected = null;
+          revealed = false;
+          answers.fill(null);
+          renderQuestion();
+        });
+      }
+    }
+
+    renderQuestion();
+  }
+
+  // ------------------------------------------------------------ progress
+  function renderProgressPage() {
+    const summary = $("#progressSummary");
+    if (!summary) return;
+    const total = COURSE.totalModules || 34;
+    const done = completedCount();
+    const quizIds = Object.keys(state.quiz);
+    const percents = quizIds.map((key) => state.quiz[key].percent || 0);
+    const average = percents.length
+      ? Math.round(percents.reduce((a, b) => a + b, 0) / percents.length)
+      : 0;
+    const percent = Math.min(100, Math.round((done / total) * 100));
+
+    summary.innerHTML = `
+      <div class="summary-card"><b>${done} / ${total}</b><span>وحدات مكتملة</span></div>
+      <div class="summary-card"><b>${percent}%</b><span>تقدم الكورس</span></div>
+      <div class="summary-card"><b>${quizIds.length}</b><span>اختبارات مؤداة</span></div>
+      <div class="summary-card"><b>${average}%</b><span>متوسط نتائج الاختبارات</span></div>`;
+
+    const overallBar = $("#overallBar");
+    const overallText = $("#overallText");
+    if (overallBar) overallBar.style.width = percent + "%";
+    if (overallText) overallText.textContent = percent + "%";
+
+    const list = $("#allModules");
+    list.innerHTML = (COURSE.modules || [])
+      .map((m) => {
+        const doneModule = isComplete(m.id);
+        const quiz = quizRecord(m.id);
+        const dotClass = doneModule ? "done" : m.status === "ready" ? "ready" : "";
+        const link =
+          m.status === "ready"
+            ? `<a class="btn btn-outline btn-sm" href="module.html?id=${m.id}">${doneModule ? "مراجعة" : "ابدأ"}</a>`
+            : `<span class="badge soon">قريبًا</span>`;
+        return `<div class="progress-row">
+          <span class="state-dot ${dotClass}"></span>
+          <span class="pr-title">${m.id.toUpperCase()} — ${esc(m.title)}</span>
+          <span class="pr-meta">${m.hours} ساعات · ${m.lessons} دروس</span>
+          ${doneModule ? '<span class="badge done">مكتملة</span>' : ""}
+          ${quiz ? `<span class="badge quiz">اختبار ${quiz.percent}%</span>` : ""}
+          ${link}
+        </div>`;
+      })
+      .join("");
+
+    const reset = $("#resetProgress");
+    if (reset) {
+      reset.addEventListener("click", () => {
+        if (!window.confirm("هل تريد مسح كل سجل التقدم والاختبارات من هذا المتصفح؟")) return;
+        state = { completed: {}, quiz: {} };
+        saveState();
+        renderProgressPage();
+        toast("تم مسح سجل التقدم.");
+      });
+    }
+  }
+
+  // ------------------------------------------------------------ basics
+  function renderBasicsPage() {
+    const content = $("#basicsContent");
+    if (!content) return;
+    content.innerHTML =
+      COURSE.basicsHtml ||
+      '<p class="muted">صندوق الأساسيات غير متاح. أعد بناء بيانات الموقع.</p>';
+    const tocList = $("#tocList");
+    if (tocList) {
+      tocList.innerHTML = (COURSE.basicsToc || [])
+        .filter((item) => item.level === 2)
+        .map((item) => {
+          const label = String(item.text || "").replace(/^\d+\)\s*/, "");
+          return `<li><a href="#${item.id}">${esc(label)}</a></li>`;
+        })
+        .join("");
+    }
+  }
+
+  // ------------------------------------------------------------ notes
+  function renderNotesPage() {
+    const content = $("#notesContent");
+    if (!content) return;
+    content.innerHTML =
+      COURSE.notesHtml ||
+      '<p class="muted">النوتة غير متاحة حاليًا. أعد بناء بيانات الموقع.</p>';
+    const tocList = $("#tocList");
+    if (tocList) {
+      tocList.innerHTML = (COURSE.notesToc || [])
+        .filter((item) => item.level === 2)
+        .map((item) => `<li><a href="#${item.id}">${esc(item.text)}</a></li>`)
+        .join("");
+    }
+  }
+
+  // ------------------------------------------------------------ videos
+  function videoCard(v, lessonLabel) {
+    return `<a class="video-card" href="video.html?id=${esc(v.id)}" target="_blank" rel="noopener">
+      <span class="video-play">▶</span>
+      <span class="video-title">${esc(v.title)}</span>
+      ${v.about ? `<span class="video-about">${esc(v.about)}</span>` : ""}
+      ${lessonLabel ? `<span class="video-lesson">${esc(lessonLabel)}</span>` : ""}
+    </a>`;
+  }
+
+  function renderVideosPage() {
+    const root = $("#videosRoot");
+    if (!root) return;
+    const lessons = VIDEOS.lessons || {};
+    const basics = VIDEOS.basics || [];
+    let html = "";
+    if (basics.length) {
+      html += `<section class="videos-group"><h2>فيديوهات صندوق الأساسيات</h2><div class="video-grid">${basics
+        .map((v) => videoCard(v, ""))
+        .join("")}</div></section>`;
+    }
+    (COURSE.modules || [])
+      .filter((m) => m.status === "ready")
+      .forEach((mod) => {
+        const codes = Object.keys(lessons)
+          .filter((code) => code.startsWith(mod.id.slice(1)))
+          .sort();
+        if (!codes.length) return;
+        const tocByCode = {};
+        (mod.toc || []).forEach((item) => {
+          const mm = (item.text || "").match(/(\d{2}\.\d)/);
+          if (mm && item.level === 2) tocByCode[mm[1]] = item;
+        });
+        html += `<section class="videos-group"><h2><a href="module.html?id=${esc(mod.id)}">${esc(mod.id.toUpperCase())} — ${esc(mod.title)}</a></h2>`;
+        codes.forEach((code) => {
+          const item = tocByCode[code];
+          const lessonLabel = item ? item.text : `الدرس ${code}`;
+          const lessonLink = item
+            ? `<a class="video-lesson-link" href="module.html?id=${esc(mod.id)}#${esc(item.id)}">${esc(lessonLabel)} ← اقرأ الدرس</a>`
+            : "";
+          html += `<h3>${lessonLink || esc(lessonLabel)}</h3><div class="video-grid">${lessons[code]
+            .map((v) => videoCard(v, ""))
+            .join("")}</div>`;
+        });
+        html += `</section>`;
+      });
+    root.innerHTML =
+      html ||
+      '<p class="muted">لا توجد فيديوهات مُضافة بعد. ستُضاف روابط الفيديوهات مع كل وحدة جديدة.</p>';
+  }
+
+  // ------------------------------------------------------------ experiments
+  function expList(items, ordered) {
+    if (!items || !items.length) return "";
+    const tag = ordered ? "ol" : "ul";
+    return `<${tag} class="exp-list">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</${tag}>`;
+  }
+
+  function renderExperimentsPage() {
+    const root = $("#experimentsRoot");
+    if (!root) return;
+    const tocList = $("#tocList");
+    if (tocList) {
+      tocList.innerHTML = EXPERIMENTS.map(
+        (e) => `<li><a href="#exp-${esc(e.id)}">${esc(e.title)}</a></li>`
+      ).join("");
+    }
+    if (!EXPERIMENTS.length) {
+      root.innerHTML = '<p class="muted">لا توجد تجارب مُضافة بعد.</p>';
+      return;
+    }
+    root.innerHTML = EXPERIMENTS.map((e) => {
+      const sample = e.sample || {};
+      const result = e.result || {};
+      const ranges = (result.ranges || [])
+        .map(
+          (r) =>
+            `<tr><td>${esc(r.range)}</td><td>${esc(r.interpretation)}</td></tr>`
+        )
+        .join("");
+      const videos = (e.videos || [])
+        .map(
+          (v) =>
+            `<a class="lesson-video-link" href="video.html?id=${esc(v.id)}" target="_blank" rel="noopener">▶ ${esc(v.title)}</a>` +
+            (v.about ? `<span class="lesson-video-about">${esc(v.about)}</span>` : "")
+        )
+        .join("");
+      return `<section class="experiment" id="exp-${esc(e.id)}">
+        <h2>${esc(e.title)} <span class="exp-english">${esc(e.english || "")}</span></h2>
+        <h3>العينة والتجهيز</h3>
+        <p><strong>منين تيجي العينة:</strong> ${esc(sample.source || "")}</p>
+        <p><strong>الكمية:</strong> ${esc(sample.amount || "")}</p>
+        <p><strong>التجهيز:</strong> ${esc(sample.prep || "")}</p>
+        <h3>الأدوات والكواشف</h3>
+        ${expList(e.apparatus, false)}
+        ${expList(e.reagents, false)}
+        <h3>الخطوات</h3>
+        ${expList(e.steps, true)}
+        <h3>الحساب</h3>
+        ${expList(e.calculation, false)}
+        <h3>قراءة النتيجة ودلالتها</h3>
+        <p>${esc(result.meaning || "")}</p>
+        ${ranges ? `<div class="table-wrap"><table><thead><tr><th>النطاق</th><th>التفسير والقرار</th></tr></thead><tbody>${ranges}</tbody></table></div>` : ""}
+        <h3>أخطاء شائعة</h3>
+        ${expList(e.errors, false)}
+        ${e.safety && e.safety.length ? `<h3>السلامة</h3>${expList(e.safety, false)}` : ""}
+        <div class="lesson-videos"><div class="lesson-videos-title">🎬 فيديوهات التجربة العملية</div>${videos}</div>
+      </section>`;
+    }).join("");
+  }
+
+  // ------------------------------------------------------------ video detail
+  function renderVideoPage() {
+    const root = $("#videoRoot");
+    if (!root) return;
+    const vid = (getParam("id") || "").trim();
+    let found = null;
+    let lessonCode = "";
+    (VIDEOS.basics || []).forEach((v) => {
+      if (v.id === vid && !found) found = v;
+    });
+    Object.entries(VIDEOS.lessons || {}).forEach(([code, arr]) => {
+      (arr || []).forEach((v) => {
+        if (v.id === vid && !found) {
+          found = v;
+          lessonCode = code;
+        }
+      });
+    });
+    let exp = null;
+    EXPERIMENTS.forEach((e) => {
+      (e.videos || []).forEach((v) => {
+        if (v.id === vid && !exp) exp = e;
+      });
+    });
+    if (!exp && found) {
+      EXPERIMENTS.forEach((e) => {
+        (e.videos || []).forEach((v) => {
+          if (v.id === vid) exp = e;
+        });
+      });
+    }
+    if (!found && exp) found = (exp.videos || []).find((v) => v.id === vid);
+    if (!found || !/^[A-Za-z0-9_-]{11}$/.test(vid)) {
+      root.innerHTML = `<h1 class="video-detail-title">الفيديو مش موجود</h1><p class="muted">الرابط ده مش مربوط بفيديو معروف في الكورس.</p><p><a class="btn btn-primary" href="videos.html">ارجع لقائمة الفيديوهات</a></p>`;
+      return;
+    }
+    document.title = `${found.title} | تربة`;
+
+    let lessonHtml = "";
+    if (lessonCode) {
+      const modId = "m" + lessonCode.slice(0, 2);
+      const mod = moduleById(modId);
+      if (mod) {
+        const item = (mod.toc || []).find(
+          (t) => t.level === 2 && (t.text || "").includes(lessonCode)
+        );
+        const anchor = item ? `#${item.id}` : "";
+        lessonHtml = `<p><a href="module.html?id=${esc(modId)}${anchor}">← ارجع لدرس ${esc(lessonCode)} في ${esc(mod.title)}</a></p>`;
+      }
+    }
+
+    let explainHtml = found.about
+      ? `<h2>شرح مصاحب للفيديو</h2><p>${esc(found.about)}</p>`
+      : "";
+    if (exp) {
+      const s = exp.sample || {};
+      const r = exp.result || {};
+      const ranges = (r.ranges || [])
+        .map((row) => `<tr><td>${esc(row.range)}</td><td>${esc(row.interpretation)}</td></tr>`)
+        .join("");
+      explainHtml += `
+        <h2>الشرح الكامل للتجربة: ${esc(exp.title)} <span class="exp-english">${esc(exp.english || "")}</span></h2>
+        <h3>العينة والتجهيز</h3>
+        <p><strong>منين تيجي العينة:</strong> ${esc(s.source || "")}</p>
+        <p><strong>الكمية:</strong> ${esc(s.amount || "")}</p>
+        <p><strong>التجهيز:</strong> ${esc(s.prep || "")}</p>
+        <h3>الأدوات والكواشف</h3>
+        ${expList(exp.apparatus, false)}
+        ${expList(exp.reagents, false)}
+        <h3>الخطوات من العينة لحد النتيجة</h3>
+        ${expList(exp.steps, true)}
+        <h3>الحساب</h3>
+        ${expList(exp.calculation, false)}
+        <h3>قراءة النتيجة ودلالتها</h3>
+        <p>${esc(r.meaning || "")}</p>
+        ${ranges ? `<div class="table-wrap"><table><thead><tr><th>النطاق</th><th>التفسير والقرار</th></tr></thead><tbody>${ranges}</tbody></table></div>` : ""}
+        <h3>أخطاء شائعة</h3>
+        ${expList(exp.errors, false)}
+        ${exp.safety && exp.safety.length ? `<h3>السلامة</h3>${expList(exp.safety, false)}` : ""}`;
+    }
+
+    root.innerHTML = `
+      <div class="breadcrumb"><a href="index.html">الرئيسية</a> / <a href="videos.html">الفيديوهات</a> / شرح فيديو</div>
+      <h1 class="video-detail-title">${esc(found.title)}</h1>
+      <div class="video-embed-wrap"><iframe src="https://www.youtube.com/embed/${esc(vid)}" title="${esc(found.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="video-detail-actions">
+        <a class="btn btn-primary" href="https://www.youtube.com/watch?v=${esc(vid)}" target="_blank" rel="noopener">شاهد على يوتيوب مباشرة ↗</a>
+        <a class="btn btn-outline" href="videos.html">كل الفيديوهات</a>
+        ${exp ? `<a class="btn btn-outline" href="experiments.html#exp-${esc(exp.id)}">صفحة التجربة الكاملة</a>` : ""}
+      </div>
+      ${lessonHtml}
+      <article class="video-explain">${explainHtml || "<p>لا يوجد شرح مكتوب لهذا الفيديو بعد.</p>"}</article>`;
+  }
+
+  // ------------------------------------------------------------ scroll polish
+  function initScrollPolish() {
+    if (document.querySelector(".scroll-progress")) return;
+    const bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    document.body.appendChild(bar);
+    const back = document.createElement("button");
+    back.className = "back-top";
+    back.innerHTML = "↑";
+    back.setAttribute("aria-label", "العودة إلى الأعلى");
+    document.body.appendChild(back);
+    back.addEventListener("click", () =>
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    );
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const heroVisual = $(".hero-visual");
+    let ticking = false;
+    const onScroll = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
+      back.classList.toggle("show", h.scrollTop > 600);
+      if (!reduced && heroVisual && h.scrollTop < window.innerHeight) {
+        heroVisual.style.transform = `translateY(${h.scrollTop * 0.07}px)`;
+      }
+      ticking = false;
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(onScroll);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+    onScroll();
+
+    // ظهور متدرج بحركات متنوعة + تأخير متدرج داخل الشبكات
+    const els = $$(
+      ".article-card h2, .article-card h3, .article-card .table-wrap, .article-card blockquote, .module-card, .video-card, .stat, .lesson-videos, .experiment-card .experiment"
+    );
+    if (!reduced && "IntersectionObserver" in window && els.length) {
+      const variants = ["reveal-up", "reveal-l", "reveal-r", "reveal-z"];
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("revealed");
+              io.unobserve(entry.target);
+              setTimeout(() => {
+                entry.target.style.transitionDelay = "";
+              }, 1000);
+            }
+          }),
+        { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      );
+      els.forEach((el, i) => {
+        el.classList.add("reveal", variants[i % variants.length]);
+        el.style.transitionDelay = `${(i % 4) * 70}ms`;
+        io.observe(el);
+      });
+    }
+
+    // عدّادات إحصائية متحركة عند ظهورها
+    const counters = $$(".stat b");
+    if (counters.length && "IntersectionObserver" in window) {
+      const cio = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            cio.unobserve(el);
+            const target = parseInt(el.textContent.replace(/[^\d]/g, ""), 10);
+            if (!target || reduced) return;
+            const t0 = performance.now();
+            const dur = 1300;
+            const step = (t) => {
+              const p = Math.min(1, (t - t0) / dur);
+              const eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = Math.round(target * eased).toLocaleString("en");
+              if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          }),
+        { threshold: 0.4 }
+      );
+      counters.forEach((el) => cio.observe(el));
+    }
+
+    // ميلان ثلاثي الأبعاد خفيف مع حركة المؤشر فوق البطاقات
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!reduced && canHover) {
+      $$(".module-card, .video-card, .soil-card").forEach((card) => {
+        card.classList.add("tilt");
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${px * -6}deg) rotateX(${py * 6}deg) translateY(-4px)`;
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+  }
+
+  // ------------------------------------------------------------ social rail
+  function initSocialRail() {
+    if (document.querySelector(".social-rail")) return;
+    const items = [
+      ["mailto:ahmednagahbadr@gmail.com", "البريد الإلكتروني", "sl-mail", "✉", false],
+      ["https://www.linkedin.com/in/ahmed-nagah-160342373/", "LinkedIn", "sl-li", "in", true],
+      ["https://www.facebook.com/ahmed.badr.712714", "Facebook", "sl-fb", "f", true],
+      ["https://wa.me/201280888527", "واتساب", "sl-wa", "✆", true],
+    ];
+    const rail = document.createElement("nav");
+    rail.className = "social-rail";
+    rail.setAttribute("aria-label", "تواصل معي");
+    rail.innerHTML = items
+      .map(
+        ([href, label, cls, glyph, external]) =>
+          `<a class="social-logo ${cls}" href="${href}"${external ? ' target="_blank" rel="noopener"' : ""} aria-label="${label}" title="${label}">${glyph}</a>`
+      )
+      .join("");
+    document.body.appendChild(rail);
+  }
+
+  // ------------------------------------------------------------ init
+  document.addEventListener("DOMContentLoaded", () => {
+    initHeader();
+    const page = document.body.dataset.page;
+    if (page === "home") renderHome();
+    if (page === "module") renderModulePage();
+    if (page === "quiz") renderQuizPage();
+    if (page === "progress") renderProgressPage();
+    if (page === "basics") renderBasicsPage();
+    if (page === "videos") renderVideosPage();
+    if (page === "notes") renderNotesPage();
+    if (page === "experiments") renderExperimentsPage();
+    if (page === "video") renderVideoPage();
+    initScrollPolish();
+    initSocialRail();
+  });
+})();
