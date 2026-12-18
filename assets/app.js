@@ -1029,6 +1029,7 @@
     const items = [
       ["mailto:ahmednagahbadr@gmail.com", "البريد الإلكتروني", "sl-mail", "✉", false],
       ["https://www.linkedin.com/in/ahmed-nagah-160342373/", "LinkedIn", "sl-li", "in", true],
+      ["https://www.facebook.com/ahmed.badr.712714", "Facebook", "sl-fb", "f", true],
       ["https://wa.me/201280888527", "واتساب", "sl-wa", "✆", true],
     ];
     const rail = document.createElement("nav");

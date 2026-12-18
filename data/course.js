@@ -4,7 +4,7 @@ window.COURSE = {
   "subtitle": "من العينة إلى القرار — نظرية تحاكي المعمل",
   "totalHours": 153,
   "totalModules": 34,
-  "totalLessons": 134,
+  "totalLessons": 136,
   "parts": [
     {
       "id": "p0",
@@ -1469,60 +1469,1170 @@ window.COURSE = {
       "title": "كيمياء التربة",
       "hours": 6,
       "lessons": 5,
-      "status": "soon",
+      "status": "ready",
       "partId": "p1",
-      "html": "",
-      "toc": [],
-      "excerpt": "الوحدة قيد البناء — ستُضاف قريبًا.",
-      "meta": {}
+      "html": "<h1 id=\"sec-1\">M04 — كيمياء التربة</h1>\n<blockquote><p><strong>بطاقة الوحدة</strong></p>\n<ul><li class=\"lvl-0\"><strong>الجزء:</strong> 1 — أساسيات علم التربة</li><li class=\"lvl-0\"><strong>الوقت:</strong> 6 ساعات</li><li class=\"lvl-0\"><strong>الدروس:</strong> 5</li><li class=\"lvl-0\"><strong>المتطلبات:</strong> M01، M02، M03</li><li class=\"lvl-0\"><strong>المخرج:</strong> تفهم سطح التبادل والغرويات، تقيس pH وECe بطرق معتمدة، تحسب SAR وESP، وتفسّر المادة العضوية والجير والجبس في أي تقرير.</li></ul></blockquote>\n<h3 id=\"sec-2\">اختصارات هذه الوحدة</h3>\n<blockquote><p><strong>قاعدة:</strong> لا اختصار من غير الاسم الإنجليزي الكامل — اقرأ: الإنجليزي الكامل، الاختصار تحته، ثم الترجمة العربية.</p></blockquote>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الاسم الإنجليزي والاختصار</th><th class=\"right\">الترجمة بالعربية</th></tr></thead><tbody><tr><td class=\"right\"><strong>Cation Exchange Capacity</strong><br><strong>(CEC)</strong></td><td class=\"right\">سعة التبادل الكاتيوني</td></tr><tr><td class=\"right\"><strong>Sodium Adsorption Ratio</strong><br><strong>(SAR)</strong></td><td class=\"right\">نسبة الصوديوم المدمص</td></tr><tr><td class=\"right\"><strong>Exchangeable Sodium Percentage</strong><br><strong>(ESP)</strong></td><td class=\"right\">نسبة الصوديوم المتبادل</td></tr><tr><td class=\"right\"><strong>Electrical Conductivity</strong><br><strong>(EC)</strong></td><td class=\"right\">التوصيل الكهربائي</td></tr><tr><td class=\"right\"><strong>Electrical Conductivity of Saturated Paste Extract</strong><br><strong>(ECe)</strong></td><td class=\"right\">توصيل مستخلص العجينة المشبعة</td></tr><tr><td class=\"right\"><strong>Potential of Hydrogen</strong><br><strong>(pH)</strong></td><td class=\"right\">الأس الهيدروجيني / رقم الحموضة</td></tr><tr><td class=\"right\"><strong>Organic Matter</strong><br><strong>(OM)</strong></td><td class=\"right\">المادة العضوية</td></tr><tr><td class=\"right\"><strong>Calcium Carbonate</strong><br><strong>(CaCO3)</strong></td><td class=\"right\">كربونات الكالسيوم</td></tr><tr><td class=\"right\"><strong>Sodium</strong><br><strong>(Na)</strong></td><td class=\"right\">الصوديوم</td></tr><tr><td class=\"right\"><strong>Calcium</strong><br><strong>(Ca)</strong></td><td class=\"right\">الكالسيوم</td></tr><tr><td class=\"right\"><strong>Magnesium</strong><br><strong>(Mg)</strong></td><td class=\"right\">المغنيسيوم</td></tr></tbody></table></div>\n<hr class=\"section-rule\">\n<h2 id=\"sec-3\">لماذا هذه الوحدة؟</h2>\n<p>الفيزياء في M03 قالت لك إزاي الماء والهواء بيتحركوا ويتخزنوا. الكيمياء هنا بتقول لك إيه اللي بيحصل للماء ده وهو جوّه التربة: أيونات بتتمسك وتت exchange، أملاح بتذوب وتتراكم، وحموضة بتتحكم في تيسير كل عنصر. من غير الكيمياء دي هتقرأ ECe وSAR كأرقام، وبيها هتقرأهم كقصة تربة.</p>\n<p><strong>قاعدة:</strong> الأرقام الكيميائية لا تُفسَّر منفردة — ECe مع ESP، وpH مع CaCO3، وP المتاح مع نوع التربة، هي اللي بتدي القرار.</p>\n<hr class=\"section-rule\">\n<h2 id=\"sec-4\">الدرس 04.1 — غرويات التربة والتبادل الأيوني</h2>\n<h3 id=\"sec-5\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">70 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">فهم الغرويات وسعة التبادل الكاتيوني CEC والكاتيونات المتبادلة</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تحسب CEC من الكاتيونات المتبادلة وتفسر نسبة التشبع القاعدي</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">M01، M03</td></tr></tbody></table></div>\n<h3 id=\"sec-6\">2) مهمة اليوم</h3>\n<blockquote><p>وصلتك عينة لوم طيني نتائجها: كالسيوم متبادل 8، مغنيسيوم 2، بوتاسيوم 0.5، صوديوم 0.3 — وكلها بـ cmol(+)/kg. العميل يسأل: هل التربة هتمسك السماد ولا هيتغسل؟</p></blockquote>\n<h3 id=\"sec-7\">3) الأساس النظري: الغرويات والشحنة</h3>\n<ul><li class=\"lvl-0\">جزيئات كلوييدية (Colloids) صغيرة جدًا بسطح نوعي ضخم وخارج سالب الشحنة: معادن الطين (خاصة 2:1 مثل المونتموريلونيت) والدبال العضوي.</li><li class=\"lvl-0\">السطح السالب بيجذب الكاتيونات الموجبة (Ca²⁺, Mg²⁺, K⁺, Na⁺, H⁺, NH₄⁺) ويمسكها في صورة <strong>متبادلة (Exchangeable)</strong> قابلة للاستبدال بمحلول التربة — دي مخزن العناصر الغذائية البطيء التحرير.</li><li class=\"lvl-0\">تفضيل الامساك بالترتيب العام: Al³⁺ &gt; Ca²⁺ &gt; Mg²⁺ &gt; K⁺ ≈ NH₄⁺ &gt; Na⁺ (شحنة أعلى وقطر مماهت أصغر = مسك أقوى).</li><li class=\"lvl-0\"><strong>Cation Exchange Capacity (CEC) — سعة التبادل الكاتيوني:</strong> إجمالي الشحنة السالبة القابلة للتبادل في وحدة الوزن، وتُعبَّر بـ cmol(+)/kg (وتساوي meq/100g عدديًا).</li><li class=\"lvl-0\">عوامل CEC: نوع الطين (مونتموريلونيت 80–120 &gt; إلليت ~30 &gt; كاولينيت 3–15 cmol/kg تقريبًا)، ونسبة المادة العضوية (الدبال CEC عالية 150–300)، وpH (شحنة الدبال والطين المتغير الشحنة تزيد بالقلوية).</li></ul>\n<h3 id=\"sec-8\">4) منين تيجي ونحسبها إزاي؟</h3>\n<ul><li class=\"lvl-0\">تُقدَّر معمليًا بإشباع التربة بمحلول أسيتات أمونيوم ثم غسل الفائض وإزاحة الكاتيونات المدمصة وتقديرها، أو بجمع الكاتيونات المتبادلة المقدرة منفردة عند pH قريب من pH التربة.</li><li class=\"lvl-0\">في مثال اليوم: CEC ≈ 8 + 2 + 0.5 + 0.3 = <strong>10.8 cmol(+)/kg</strong>.</li></ul>\n<h3 id=\"sec-9\">5) قراءة النتيجة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">CEC ‏(cmol/kg)</th><th class=\"right\">النوع غالبًا</th><th class=\"right\">الإدارة</th></tr></thead><tbody><tr><td class=\"right\">أقل من 5</td><td class=\"right\">رملية فقيرة</td><td class=\"right\">تجزئة التسميد، مادة عضوية مستمرة</td></tr><tr><td class=\"right\">10–25</td><td class=\"right\">لومية متوسطة</td><td class=\"right\">احتفاظ متوازن بالعناصر</td></tr><tr><td class=\"right\">أكثر من 25</td><td class=\"right\">طينية/عضوية</td><td class=\"right\">احتفاظ عالٍ، خطر تثبيت وتشبع بطيء أيضًا</td></tr></tbody></table></div>\n<ul><li class=\"lvl-0\"><strong>نسبة التشبع القاعدي (Base Saturation)</strong> = مجموع الكاتيونات القاعدية المتبادلة ÷ CEC × 100. القريبة من 100% في الترب القلوية/الجيرية، والأقل في الحمضية حيث يحتل H⁺ وAl³⁺ جزءًا من السطح.</li></ul>\n<h3 id=\"sec-10\">6) الأخطاء الشائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">الخلط بين CEC ومحتوى العناصر الذائبة</td><td class=\"right\">CEC سعة تخزين، الذائب تركيز لحظي في المحلول</td></tr><tr><td class=\"right\">تفسير K المتاح من غير CEC</td><td class=\"right\">نفس K في رمل وطين معناه مختلف تمامًا</td></tr></tbody></table></div>\n<h3 id=\"sec-11\">7) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">بلانك للكواشف، تكرار معملي، وعينة مرجعية مع كل دفعة تبادل.</li></ul>\n<h3 id=\"sec-12\">8) التقرير المصغر</h3>\n<blockquote><p><strong>العينة:</strong> لوم طيني، CEC = 10.8 cmol/kg (Ca 8، Mg 2، K 0.5، Na 0.3). <strong>التفسير:</strong> احتفاظ متوسط بالعناصر، والصوديوم المتبادل منخفض حاليًا. <strong>التوصية:</strong> تسميد مجزأ معتاد، ومتابعة الصوديوم مع مياه الري.</p></blockquote>\n<h3 id=\"sec-13\">9) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">ليه سطح الطين والدبال سالب الشحنة؟</li><li class=\"lvl-0\">رتّب Ca²⁺ وNa⁺ وK⁺ من الأقوى مسكًا للأضعف.</li><li class=\"lvl-0\">تربة رملية CEC = 3 وطينية = 40، أيهما يفقد البوتاسيوم أسرع بالغسيل ولماذا؟</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-14\">الدرس 04.2 — درجة الحموضة pH والحاجة للجير</h2>\n<h3 id=\"sec-15\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">70 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">قياس pH بطرق صحيحة وفهم الحموضة الاحتياطية والحاجة للجير</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تقيس pH معايرًا، وتقدر احتياج الجير تقديرًا أوليًا موثق الافتراضات</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">04.1</td></tr></tbody></table></div>\n<h3 id=\"sec-16\">2) مهمة اليوم</h3>\n<blockquote><p>قطعة حمضية pH (1:2.5) = 5.2 وفيها حموضة متبادلة مقدرة بـ 3 cmol(+)/kg، وعايز ترفعها لحوالي 6.5. احسب كمية CaCO3 النظرية للهكتار لعمق 0–15 سم بفرض كثافة ظاهرية 1.33 (كتلة طبقة الحرث ≈ 2 مليون كجم/هكتار).</p></blockquote>\n<h3 id=\"sec-17\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\"><strong>حموضة نشطة (Active Acidity):</strong> H⁺ في محلول التربة — ده اللي بيقيسه pH مباشرة.</li><li class=\"lvl-0\"><strong>حموضة احتياطية (Reserve Acidity):</strong> H⁺ وAl³⁺ المدمصين على الغرويات — أضعاف النشطة، وهي اللي بتقاوم رفع pH بالجير.</li><li class=\"lvl-0\">التربة الجيرية (فيها CaCO3 حر) بتثبّت pH حول 7.3–8.4 بفعل نظام الكربونات — لا تنزل تحت 7 إلا لو الجير اتغسل أو نفد.</li><li class=\"lvl-0\">كل درجة pH = فرق 10 أضعاف في تركيز H⁺ (مقياس لوغاريتمي).</li></ul>\n<h3 id=\"sec-18\">4) الطريقة العملية</h3>\n<ol><li class=\"lvl-0\">عاير جهاز pH بمحاليل قياسية (4، 7، 10) قبل أي قياس.</li><li class=\"lvl-0\">خلط 1:2.5 تربة:ماء (10 جم + 25 مل)، قلّب واترك 30 دقيقة مع التقليب.</li><li class=\"lvl-0\">قِس بعد استقرار القراءة، وسجّل الرقم مع طريقته دايمًا: (1:2.5 ماء).</li><li class=\"lvl-0\">طرق العجينة المشبعة وKCl تعطي أرقامًا مختلفة قليلًا — لا تقارن طرقًا مختلفة كأنها واحدة.</li></ol>\n<h3 id=\"sec-19\">5) حساب الحاجة للجير (تقدير أولي تعليمي)</h3>\n<ul><li class=\"lvl-0\">كل 1 cmol(+)/kg حموضة تحتاج نظريًا 0.5 جم CaCO3 لكل كجم تربة (الوزن المكافئ لكربونات الكالسيوم 50 جم لكل مول شحنة).</li><li class=\"lvl-0\">كمية الهكتار = الحموضة (cmol/kg) × 0.5 جم/كجم × كتلة التربة (كجم/هكتار).</li><li class=\"lvl-0\">مثال اليوم: 3 × 0.5 = 1.5 جم/كجم × 2,000,000 كجم = <strong>3,000 كجم CaCO3 نقي/هكتار</strong>. عمليًا تُرفع الكمية حسب نقاوة الجير ونعومته وكفاءة الخلط (غالبًا 1.3–1.5 ضعف نظري)، ويُعاد التحليل بعد أشهر.</li></ul>\n<h3 id=\"sec-20\">6) قراءة النتيجة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">pH</th><th class=\"right\">الحالة</th><th class=\"right\">الإجراء العام</th></tr></thead><tbody><tr><td class=\"right\">أقل من 5.5</td><td class=\"right\">حمضية قوية</td><td class=\"right\">جير لإعادة التوازن، حذر من تسمم ألومنيوم</td></tr><tr><td class=\"right\">6.0–7.5</td><td class=\"right\">مثالية لمعظم المحاصيل</td><td class=\"right\">لا تدخل عادة</td></tr><tr><td class=\"right\">أكثر من 8.0</td><td class=\"right\">قلوية/جيرية</td><td class=\"right\">عناصر صغرى وفوسفور مثبتة — جنّب الإفراط في الجير أصلًا</td></tr></tbody></table></div>\n<h3 id=\"sec-21\">7) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">لا تقرير pH من غير طريقة تحضير</td><td class=\"right\">رقم لا يُقارن بأي مرجع</td></tr><tr><td class=\"right\">قياس بإلكترود غير معاير</td><td class=\"right\">انحراف منهجي في الدفعة كلها</td></tr><tr><td class=\"right\">حساب جير من pH وحده من غير حموضة احتياطية</td><td class=\"right\">جرعة ناقصة لا ترفع pH فعليًا</td></tr></tbody></table></div>\n<h3 id=\"sec-22\">8) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">بلانك ماء مقطر، تكرار من معلق مستقل، وإعادة معايرة عند انجراف القراءة.</li></ul>\n<h3 id=\"sec-23\">9) التقرير المصغر</h3>\n<blockquote><p><strong>pH (1:2.5 ماء) = 5.2</strong>، حموضة متبادلة 3 cmol/kg. <strong>التوصية:</strong> جير نظري 3 طن/هكتار CaCO3 نقي لعمق 0–15 سم (تُضبط عمليًا بالنقاوة والنعومة)، وإعادة قياس pH بعد 3–6 أشهر.</p></blockquote>\n<h3 id=\"sec-24\">10) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">إيه الفرق بين الحموضة النشطة والاحتياطية؟</li><li class=\"lvl-0\">ليه تربة فيها CaCO3 حر مستحيل تقيس لها pH = 6؟</li><li class=\"lvl-0\">احسب جير هكتار لحموضة 2 cmol/kg بنفس الافتراضات.</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-25\">الدرس 04.3 — التوصيل الكهربائي EC والملوحة</h2>\n<h3 id=\"sec-26\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">80 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">تحضير العجينة المشبعة وقياس ECe وتصنيف الملوحة وحساب متطلب الغسيل</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تقيس ECe معايرًا وتصنف التربة وتحسب LR تقديريًا</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">04.2</td></tr></tbody></table></div>\n<h3 id=\"sec-27\">2) مهمة اليوم</h3>\n<blockquote><p>مزرعة ماء ريها EC = 2.0 dS/m وعايزة تحافظ على إنتاج محصول حدود تحمله ECe = 4.0 dS/m. احسب متطلب الغسيل التقديري بالمعادلة المعتمدة هنا، وعلّق عليه.</p></blockquote>\n<h3 id=\"sec-28\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\">الأملاح الذائبة توصّل الكهرباء؛ كلما زاد تركيزها زاد EC. الوحدة <strong>dS/m</strong> (وتساوي mS/cm عدديًا).</li><li class=\"lvl-0\"><strong>ECe</strong> من مستخلص العجينة المشبعة هو المرجع، لأنه يحاكي تركيز محلول التربة عند السعة الحقلية تقريبًا.</li><li class=\"lvl-0\">الجبس (Gypsum) ذوبانيته محدودة (محلول مشبع منه توصيله حوالي 2.2 dS/m): تربة جبسية ممكن يعطي مستخلصها EC لا تقل عن الرقم ده حتى من غير ملح ضار.</li></ul>\n<h3 id=\"sec-29\">4) الطريقة العملية</h3>\n<ol><li class=\"lvl-0\">حاضر العجينة المشبعة: ماء مقطر تدريجيًا للتربة حتى لمعان وتشكّل سطح واضح، واتركها تتوازن (حتى 24 ساعة للجيرية/الجبسية).</li><li class=\"lvl-0\">استخلص المحلول بالفراغ أو الطرد المركزي.</li><li class=\"lvl-0\">عاير خلية التوصيل بمحلول KCl قياسي عند 25°م.</li><li class=\"lvl-0\">قِس EC المستخلص وصحّح إلى 25°م (التوصيل يتغير حوالي 2% لكل درجة حرارة).</li></ol>\n<h3 id=\"sec-30\">5) تصنيف الملوحة بحدود ECe الكلاسيكية</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">ECe ‏(dS/m)</th><th class=\"right\">التصنيف التقليدي</th></tr></thead><tbody><tr><td class=\"right\">أقل من 2</td><td class=\"right\">غير ملحية</td></tr><tr><td class=\"right\">2–4</td><td class=\"right\">خفيفة</td></tr><tr><td class=\"right\">4–8</td><td class=\"right\">متوسطة</td></tr><tr><td class=\"right\">8–16</td><td class=\"right\">شديدة</td></tr><tr><td class=\"right\">أكثر من 16</td><td class=\"right\">شديدة جدًا</td></tr></tbody></table></div>\n<p>هذه حدود تربة عامة؛ تحمل كل محصول له عتبة خاصة (فول حساس جدًا، شعير من الأكثر تحملًا).</p>\n<h3 id=\"sec-31\">6) حساب متطلب الغسيل</h3>\n<p>$$\\text{LR} = \\frac{EC_w}{5 \\times EC_e^{target} - EC_w}$$</p>\n<ul><li class=\"lvl-0\">مثال اليوم: LR = 2.0 ÷ (5×4.0 − 2.0) = 2 ÷ 18 = <strong>0.11</strong> أي غسيل إضافي حوالي 11% من ماء الري فوق استهلاك المحصول — بشرط صرف شغال يسمح بخروج الماء.</li></ul>\n<h3 id=\"sec-32\">7) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">مقارنة EC 1:5 بحدود ECe</td><td class=\"right\">تصنيف خاطئ لدرجة الملوحة كلها</td></tr><tr><td class=\"right\">نسيان تصحيح الحرارة</td><td class=\"right\">انحراف حتى 10% في الصيف/الشتاء</td></tr><tr><td class=\"right\">حساب LR من غير صرف</td><td class=\"right\">الغسيل يرفع الماء الجوفي ويعيد التمليح من تحت</td></tr></tbody></table></div>\n<h3 id=\"sec-33\">8) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">معايرة بخلية قياسية كل دفعة، بلانك ماء مقطر، وتكرار على مستخلص مستقل.</li></ul>\n<h3 id=\"sec-34\">9) التقرير المصغر</h3>\n<blockquote><p><strong>ECe = 6.5 dS/m (متوسطة الملوحة)، مع صرف بطيء.</strong> التوصية: ضبط LR حوالي 11–15% مع التحقق من الصرف قبل كميات الغسيل الكبيرة، وإعادة قياس ECe بعد الموسم.</p></blockquote>\n<h3 id=\"sec-35\">10) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">ليه العجينة المشبعة مرجع وليست نسبة 1:5؟</li><li class=\"lvl-0\">احسب LR إذا كان ECw = 1.0 والهدف ECe = 3.0.</li><li class=\"lvl-0\">تربة جبسية ECe = 2.4 — هل هي ملحية بالضرورة؟ فسّر.</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-36\">الدرس 04.4 — الأيونات الذائبة والصودية SAR وESP</h2>\n<h3 id=\"sec-37\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">70 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">تقدير أيونات مستخلص العجينة وحساب SAR وتقدير ESP وقرار الجبس</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تحسب SAR/ESP من أيونات المستخلص وتقدر احتياج الجبس بأرقام وافتراضات معلنة</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">04.3</td></tr></tbody></table></div>\n<h3 id=\"sec-38\">2) مهمة اليوم</h3>\n<blockquote><p>مستخلص عجينة مشبعة فيه: Na = 14، Ca = 3، Mg = 2 (كلها meq/L)، وCEC التربة 20 cmol/kg والصوديوم المتبادل المقدر 5 cmol/kg. احسب SAR وESP، ولو هدفنا ESP = 5% احسب الجبس النظري لعمق 0–30 سم (كتلة الطبقة 4.2 مليون كجم/هكتار).</p></blockquote>\n<h3 id=\"sec-39\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\">الأيونات الرئيسية في محلول التربة: موجبات Na⁺, Ca²⁺, Mg²⁺, K⁺ وسالبات Cl⁻, SO₄²⁻, HCO₃⁻/CO₃²⁻.</li><li class=\"lvl-0\">الصوديوم المدمص على الغرويات يشتت الطين ويقفل المسام: النتيجة بناء مهدم ونفاذية منهارة حتى لو الماء كتير.</li><li class=\"lvl-0\"><strong>SAR</strong> مؤشر خطر الصودية من محلول التربة، و<strong>ESP</strong> هي النسبة الفعلية على سطح التبادل — العلاقة بينهما تجريبية من معمل الملوحة الأمريكي (U.S. Salinity Laboratory).</li></ul>\n<h3 id=\"sec-40\">4) الحساب</h3>\n<p><strong>SAR:</strong> $$\\text{SAR} = \\frac{Na}{\\sqrt{(Ca+Mg)/2}} = \\frac{14}{\\sqrt{2.5}} = 8.9$$</p>\n<p><strong>ESP مباشرة من المتبادل:</strong> $$\\text{ESP} = \\frac{Na_{exch}}{CEC} \\times 100 = \\frac{5}{20} \\times 100 = 25\\%$$</p>\n<p><strong>احتياج الجبس:</strong></p>\n<ul><li class=\"lvl-0\">الصوديوم الواجب إزاحته: ΔESP = 25 − 5 = 20% من CEC = 20 × 20 ÷ 100 = 4 cmol(+)/kg.</li><li class=\"lvl-0\">الوزن المكافئ للجبس CaSO₄·2H₂O = 86 جم لكل مول شحنة (جزيء 172 جم يقدم Ca²⁺ بشحنتين).</li><li class=\"lvl-0\">الجبس النقي = 4 × 0.01 مول شحنة/كجم × 86 جم = 3.44 جم/كجم تربة.</li><li class=\"lvl-0\">للهكتار (0–30 سم، 4.2 مليون كجم): 3.44 جم/كجم × 4,200,000 = <strong>حوالي 14.4 طن جبس نقي/هكتار</strong> — رقم نظري، يُضبط عمليًا بنقاوة الجبس وكفاءة الخلط والغسيل والصرف، ويُعاد التحليل للتحقق.</li></ul>\n<h3 id=\"sec-41\">5) تصنيف الصودية</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">ESP ‏%</th><th class=\"right\">التصنيف</th></tr></thead><tbody><tr><td class=\"right\">أقل من 15</td><td class=\"right\">غير صودية (حتى لو ملوحة موجودة)</td></tr><tr><td class=\"right\">15 فأكثر</td><td class=\"right\">صودية وتحتاج معالجة بالكالسيوم وغسيل</td></tr></tbody></table></div>\n<h3 id=\"sec-42\">6) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">الغسيل وحده في التربة الصودية</td><td class=\"right\">تشتت أشد وسد مسام — لازم كالسيوم أولًا</td></tr><tr><td class=\"right\">حساب SAR من مستخلص 1:5 ومقارنته بحدود العجينة</td><td class=\"right\">خطر صودية مقدر خطأ</td></tr><tr><td class=\"right\">إضافة الجبس من غير خلط وغسيل وصرف</td><td class=\"right\">الجبس قاعد على السطح والصوديوم مكانه</td></tr></tbody></table></div>\n<h3 id=\"sec-43\">7) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">بلانك كواشف، معايرات كاتيونات قياسية، وتكرار تقدير Na على مستخلص مستقل.</li></ul>\n<h3 id=\"sec-44\">8) التقرير المصغر</h3>\n<blockquote><p><strong>ECe مرتفعة مع ESP = 25% — تربة ملحية صودية.</strong> التوصية: جبس نظري حوالي 14 طن/هكتار للطبقة 0–30 سم مضبوطًا بالنقاوة، يليه غسيل تدريجي بصرف شغال، وإعادة قياس SAR/ESP بعد الموسم.</p></blockquote>\n<h3 id=\"sec-45\">9) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">احسب SAR إذا كان Na = 20 وCa = 4 وMg = 4 (meq/L).</li><li class=\"lvl-0\">ليه الغسيل وحده مضر في الصودية؟</li><li class=\"lvl-0\">إيه الفرق بين ملحية بسيطة وملحية صودية في العلاج؟</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-46\">الدرس 04.5 — المادة العضوية والكربونات والجبس</h2>\n<h3 id=\"sec-47\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">70 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">تقدير OM والكربونات عمليًا والتعرف الحقلي على الجبس وتفسير الثلاثة معًا</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تحسب OM من والكي-بلاك وتقرأ CaCO3 من الكالسيميتر وتفسّر الجبس</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">04.1، 04.2</td></tr></tbody></table></div>\n<h3 id=\"sec-48\">2) مهمة اليوم</h3>\n<blockquote><p>في معايرة والكي-بلاك: بلانك استهلك 22.5 مل ملح موهر 0.5 N، والعينة (0.5 جم) استهلكت 17.0 مل. احسب %OC و%OM (بتصحيح أكسدة 1.3 ومعامل 1.724).</p></blockquote>\n<h3 id=\"sec-49\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\">المادة العضوية (OM) كل ما هو عضوي في التربة: بقايا متحللة ودبال وكائنات حية، قلب الخصوبة والبناء والاحتفاظ.</li><li class=\"lvl-0\"><strong>Calcium Carbonate (CaCO3) — كربونات الكالسيوم:</strong> الجير الحر في الترب القلوية؛ يثبّت pH ويثبّت الفسفور والعناصر الصغرى.</li><li class=\"lvl-0\"><strong>Gypsum — الجبس (CaSO₄·2H₂O):</strong> كبريتات كالسيوم مائية، بلورات بيضاء ناعمة، ذوبانيته محدودة (~2.4 جم/لتر) ولذلك أرضيات جبسية قد تعطي ECe حوالي 2–2.5 dS/m من الجبس وحده من غير ملوحة ضارة.</li></ul>\n<h3 id=\"sec-50\">4) الطريقة والحساب (والكي-بلاك)</h3>\n<ol><li class=\"lvl-0\">وزن 0.5 جم تربة مطحونة 0.5 مم + بلانك كامل من غير تربة.</li><li class=\"lvl-0\">أضف ثاني كرومات بوتاسيوم معلومة ثم حمض كبريتيك مركزًا بحذر — حرارة التخفيف تؤكسد الكربون العضوي.</li><li class=\"lvl-0\">بعد الوقت المعتمد خفّف وعاير الكرومات المتبقي بملح موهر (فيروين هو الكاشف).</li><li class=\"lvl-0\">الحساب:</li></ol>\n<p>$$\\text{meq consumed} = (22.5 - 17.0) \\times 0.5 = 2.75$$ $$\\%OC = \\frac{2.75 \\times 0.003 \\times 100}{0.5} \\times 1.3 = 2.15\\%$$ $$\\%OM = 2.15 \\times 1.724 \\approx 3.7\\%$$</p>\n<p>هذه أرقام مثال للتدريب — طبّق نفس الخطوات على قراءاتك الفعلية.</p>\n<h3 id=\"sec-51\">5) الكربونات بالكالسيميتر</h3>\n<ul><li class=\"lvl-0\">أضف حمض HCl مخففًا لوزن معلوم، غاز CO2 الناتج يُقاس حجميًا في جهاز كالسيميتر (calcimeter) مدرج غالبًا مباشرة كنسبة مئوية لوزن قياسي، وكرر لعينة مستقلة.</li></ul>\n<h3 id=\"sec-52\">6) قراءة النتيجة مجمعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">المؤشر</th><th class=\"right\">منخفض/قليل</th><th class=\"right\">متوسط</th><th class=\"right\">مرتفع/عالٍ</th></tr></thead><tbody><tr><td class=\"right\">OM ‏%</td><td class=\"right\">أقل من 1 (فقيرة — شائع في الاستصلاح)</td><td class=\"right\">1–3</td><td class=\"right\">أكثر من 3</td></tr><tr><td class=\"right\">CaCO3 ‏%</td><td class=\"right\">أقل من 5</td><td class=\"right\">5–25 جيرية واضحة</td><td class=\"right\">أكثر من 25 شديدة الجيرية</td></tr><tr><td class=\"right\">جبس ظاهر</td><td class=\"right\">لا يوجد</td><td class=\"right\">بلورات متفرقة</td><td class=\"right\">طبقات/عقد جبسية — انتبه في EC والبناء</td></tr></tbody></table></div>\n<h3 id=\"sec-53\">7) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">تقدير OM على عينة فرنية مجففة 105°م أو خشنة</td><td class=\"right\">أكسدة ناقصة وتقدير غير مقارن</td></tr><tr><td class=\"right\">نسيان بلانك الكرومات</td><td class=\"right\">OC مبالغ فيه</td></tr><tr><td class=\"right\">تفسير EC الجبسية كملوحة ضارة</td><td class=\"right\">علاج غسيل لا داعي له</td></tr></tbody></table></div>\n<h3 id=\"sec-54\">8) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">بلانك كامل لكل دفعة، تكرار معملي، ونفايات الكروم تُجمع منفصلة لجهة مرخصة (Cr VI سام ومسرطن).</li></ul>\n<h3 id=\"sec-55\">9) التقرير المصغر</h3>\n<blockquote><p><strong>OM = 3.7% (مثال تدريبي)، CaCO3 = 18%، جبس بسيط ظاهر.</strong> التفسير: تربة جيرية غنية نسبيًا بالعضوي — احذر تثبيت الفوسفور ونقص الحديد، وراقب ECe بحذر لاحتمال جبسي.</p></blockquote>\n<h3 id=\"sec-56\">10) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">احسب %OM إذا كان الفرق 4 مل وملح موهر 0.5 N وعينة 0.5 جم.</li><li class=\"lvl-0\">ليه ECe أرض جبسية لا تقل عن حوالي 2.2 dS/m؟</li><li class=\"lvl-0\">إيه الفرق العملي بين الجير والجبس في التوصية؟</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-57\">مفاتيح الإجابات المختصرة</h2>\n<p><strong>الدرس 04.1</strong></p>\n<ol><li class=\"lvl-0\">أسطح الطين (إحلال أيوني داخل الشبكة) والدبال (مجموعات حمضية) سالبة الشحنة فتجذب الكاتيونات.</li><li class=\"lvl-0\">Ca²⁺ أقوى من K⁺ أقوى من Na⁺.</li><li class=\"lvl-0\">الرملية: CEC منخفضة فلا تحتفظ بالبوتاسيوم فيتغسل سريعًا.</li></ol>\n<p><strong>الدرس 04.2</strong></p>\n<ol><li class=\"lvl-0\">النشطة في المحلول (pH)، الاحتياطية مدمصة على الغرويات وتقاوم التغير.</li><li class=\"lvl-0\">لأن نظام الكربونات يثبّت pH قريب 7.3–8.4 بوجود CaCO3 حر.</li><li class=\"lvl-0\">2 × 0.5 جم/كجم × 2,000,000 = 2 طن/هكتار CaCO3 نقي.</li></ol>\n<p><strong>الدرس 04.3</strong></p>\n<ol><li class=\"lvl-0\">لأنها تحاكي تركيز محلول التربة عند السعة الحقلية.</li><li class=\"lvl-0\">LR = 1.0 ÷ (15 − 1.0) = 0.071 أي حوالي 7%.</li><li class=\"lvl-0\">لا بالضرورة: ذوبان الجبس وحده يرفع EC لمستوى حوالي 2.2 dS/m.</li></ol>\n<p><strong>الدرس 04.4</strong></p>\n<ol><li class=\"lvl-0\">SAR = 20 ÷ √4 = 10.</li><li class=\"lvl-0\">لأن إزالة الأملاح من غير كالسيوم يشتت الطين الصودي ويقفل المسام.</li><li class=\"lvl-0\">الملحية: غسيل وصرف. الصودية: كالسيوم (جبس) ثم غسيل وصرف.</li></ol>\n<p><strong>الدرس 04.5</strong></p>\n<ol><li class=\"lvl-0\">meq = 4 × 0.5 = 2؛ OC = 2×0.003×100÷0.5×1.3 = 1.56%؛ OM ≈ 2.7%.</li><li class=\"lvl-0\">لأن محلول الجبس المشبع توصيله بحد ذاته حوالي 2.2 dS/m.</li><li class=\"lvl-0\">الجير يرفع pH ويعالج الحموضة؛ الجبس يورد كالسيوم للصودية من غير رفع pH يُذكر.</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-58\">خلاصة الوحدة</h2>\n<ul><li class=\"lvl-0\">الغرويات سالبة الشحنة هي مخزن التربة التبادلي — CEC منها تُبنى كل قراءة عناصر.</li><li class=\"lvl-0\">pH يُقاس دايمًا بطريقته، والحاجة للجير تُحسب من الحموضة الاحتياطية مش من pH وحده.</li><li class=\"lvl-0\">ECe مرجع الملوحة، وSAR/ESP مرآة الصودية — والعلاج يختلف جذريًا بينهما.</li><li class=\"lvl-0\">OM والجير والجبس ثلاثي لا يُقرأ منفردًا أبدًا في ترب الاستصلاح المصرية.</li></ul>\n<h2 id=\"sec-59\">مخرجات الوحدة</h2>\n<p>بعد M04 يجب أن تكون قادرًا على:</p>\n<ul><li class=\"lvl-0\">حساب CEC من الكاتيونات المتبادلة وتفسير التشبع القاعدي.</li><li class=\"lvl-0\">قياس pH معايرًا وتقدير احتياج الجير بافتراضات معلنة.</li><li class=\"lvl-0\">تحضير عجينة مشبعة وقياس ECe وتصنيف الملوحة وحساب LR.</li><li class=\"lvl-0\">حساب SAR وESP وتقدير احتياج الجبس حسابيًا بشفافية.</li><li class=\"lvl-0\">تقدير OM بوالكي-بلاك وCaCO3 بالكالسيميتر وتمييز الجبس وتفسير الثلاثة معًا.</li></ul>",
+      "toc": [
+        {
+          "id": "sec-2",
+          "level": 3,
+          "text": "اختصارات هذه الوحدة"
+        },
+        {
+          "id": "sec-3",
+          "level": 2,
+          "text": "لماذا هذه الوحدة؟"
+        },
+        {
+          "id": "sec-4",
+          "level": 2,
+          "text": "الدرس 04.1 — غرويات التربة والتبادل الأيوني"
+        },
+        {
+          "id": "sec-5",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-6",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-7",
+          "level": 3,
+          "text": "3) الأساس النظري: الغرويات والشحنة"
+        },
+        {
+          "id": "sec-8",
+          "level": 3,
+          "text": "4) منين تيجي ونحسبها إزاي؟"
+        },
+        {
+          "id": "sec-9",
+          "level": 3,
+          "text": "5) قراءة النتيجة"
+        },
+        {
+          "id": "sec-10",
+          "level": 3,
+          "text": "6) الأخطاء الشائعة"
+        },
+        {
+          "id": "sec-11",
+          "level": 3,
+          "text": "7) ضبط الجودة"
+        },
+        {
+          "id": "sec-12",
+          "level": 3,
+          "text": "8) التقرير المصغر"
+        },
+        {
+          "id": "sec-13",
+          "level": 3,
+          "text": "9) تقييم ذاتي"
+        },
+        {
+          "id": "sec-14",
+          "level": 2,
+          "text": "الدرس 04.2 — درجة الحموضة pH والحاجة للجير"
+        },
+        {
+          "id": "sec-15",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-16",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-17",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-18",
+          "level": 3,
+          "text": "4) الطريقة العملية"
+        },
+        {
+          "id": "sec-19",
+          "level": 3,
+          "text": "5) حساب الحاجة للجير (تقدير أولي تعليمي)"
+        },
+        {
+          "id": "sec-20",
+          "level": 3,
+          "text": "6) قراءة النتيجة"
+        },
+        {
+          "id": "sec-21",
+          "level": 3,
+          "text": "7) أخطاء شائعة"
+        },
+        {
+          "id": "sec-22",
+          "level": 3,
+          "text": "8) ضبط الجودة"
+        },
+        {
+          "id": "sec-23",
+          "level": 3,
+          "text": "9) التقرير المصغر"
+        },
+        {
+          "id": "sec-24",
+          "level": 3,
+          "text": "10) تقييم ذاتي"
+        },
+        {
+          "id": "sec-25",
+          "level": 2,
+          "text": "الدرس 04.3 — التوصيل الكهربائي EC والملوحة"
+        },
+        {
+          "id": "sec-26",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-27",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-28",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-29",
+          "level": 3,
+          "text": "4) الطريقة العملية"
+        },
+        {
+          "id": "sec-30",
+          "level": 3,
+          "text": "5) تصنيف الملوحة بحدود ECe الكلاسيكية"
+        },
+        {
+          "id": "sec-31",
+          "level": 3,
+          "text": "6) حساب متطلب الغسيل"
+        },
+        {
+          "id": "sec-32",
+          "level": 3,
+          "text": "7) أخطاء شائعة"
+        },
+        {
+          "id": "sec-33",
+          "level": 3,
+          "text": "8) ضبط الجودة"
+        },
+        {
+          "id": "sec-34",
+          "level": 3,
+          "text": "9) التقرير المصغر"
+        },
+        {
+          "id": "sec-35",
+          "level": 3,
+          "text": "10) تقييم ذاتي"
+        },
+        {
+          "id": "sec-36",
+          "level": 2,
+          "text": "الدرس 04.4 — الأيونات الذائبة والصودية SAR وESP"
+        },
+        {
+          "id": "sec-37",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-38",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-39",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-40",
+          "level": 3,
+          "text": "4) الحساب"
+        },
+        {
+          "id": "sec-41",
+          "level": 3,
+          "text": "5) تصنيف الصودية"
+        },
+        {
+          "id": "sec-42",
+          "level": 3,
+          "text": "6) أخطاء شائعة"
+        },
+        {
+          "id": "sec-43",
+          "level": 3,
+          "text": "7) ضبط الجودة"
+        },
+        {
+          "id": "sec-44",
+          "level": 3,
+          "text": "8) التقرير المصغر"
+        },
+        {
+          "id": "sec-45",
+          "level": 3,
+          "text": "9) تقييم ذاتي"
+        },
+        {
+          "id": "sec-46",
+          "level": 2,
+          "text": "الدرس 04.5 — المادة العضوية والكربونات والجبس"
+        },
+        {
+          "id": "sec-47",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-48",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-49",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-50",
+          "level": 3,
+          "text": "4) الطريقة والحساب (والكي-بلاك)"
+        },
+        {
+          "id": "sec-51",
+          "level": 3,
+          "text": "5) الكربونات بالكالسيميتر"
+        },
+        {
+          "id": "sec-52",
+          "level": 3,
+          "text": "6) قراءة النتيجة مجمعة"
+        },
+        {
+          "id": "sec-53",
+          "level": 3,
+          "text": "7) أخطاء شائعة"
+        },
+        {
+          "id": "sec-54",
+          "level": 3,
+          "text": "8) ضبط الجودة"
+        },
+        {
+          "id": "sec-55",
+          "level": 3,
+          "text": "9) التقرير المصغر"
+        },
+        {
+          "id": "sec-56",
+          "level": 3,
+          "text": "10) تقييم ذاتي"
+        },
+        {
+          "id": "sec-57",
+          "level": 2,
+          "text": "مفاتيح الإجابات المختصرة"
+        },
+        {
+          "id": "sec-58",
+          "level": 2,
+          "text": "خلاصة الوحدة"
+        },
+        {
+          "id": "sec-59",
+          "level": 2,
+          "text": "مخرجات الوحدة"
+        }
+      ],
+      "excerpt": "M04 — كيمياء التربة بطاقة الوحدة الجزء: 1 — أساسيات علم التربة الوقت: 6 ساعات الدروس: 5 المتطلبات: M01، M02، M03 المخرج: تفهم سطح التبادل والغرويات، تقيس pH وECe بطرق معتمدة، تحسب…",
+      "meta": {
+        "id": "m04",
+        "title": "M04 — كيمياء التربة",
+        "part": "1",
+        "hours": "6",
+        "lessons": "5"
+      }
     },
     {
       "id": "m05",
       "title": "ماء التربة",
       "hours": 4,
-      "lessons": 3,
-      "status": "soon",
+      "lessons": 4,
+      "status": "ready",
       "partId": "p1",
-      "html": "",
-      "toc": [],
-      "excerpt": "الوحدة قيد البناء — ستُضاف قريبًا.",
-      "meta": {}
+      "html": "<h1 id=\"sec-1\">M05 — ماء التربة</h1>\n<blockquote><p><strong>بطاقة الوحدة</strong></p>\n<ul><li class=\"lvl-0\"><strong>الجزء:</strong> 1 — أساسيات علم التربة</li><li class=\"lvl-0\"><strong>الوقت:</strong> 4 ساعات</li><li class=\"lvl-0\"><strong>الدروس:</strong> 4</li><li class=\"lvl-0\"><strong>المتطلبات:</strong> M03، M04</li><li class=\"lvl-0\"><strong>المخرج:</strong> تفهم جهود الماء الثلاثة، تقرأ منحنى الاحتفاظ وتحسب الماء المتاح، تقيس التسرب، وتقيس رطوبة التربة بالطريقة الصحيحة لقرار الري.</li></ul></blockquote>\n<h3 id=\"sec-2\">اختصارات هذه الوحدة</h3>\n<blockquote><p><strong>قاعدة:</strong> لا اختصار من غير الاسم الإنجليزي الكامل — اقرأ: الإنجليزي الكامل، الاختصار تحته، ثم الترجمة العربية.</p></blockquote>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الاسم الإنجليزي والاختصار</th><th class=\"right\">الترجمة بالعربية</th></tr></thead><tbody><tr><td class=\"right\"><strong>Field Capacity</strong><br><strong>(FC)</strong></td><td class=\"right\">السعة الحقلية</td></tr><tr><td class=\"right\"><strong>Permanent Wilting Point</strong><br><strong>(PWP)</strong></td><td class=\"right\">نقطة الذبول الدائم</td></tr><tr><td class=\"right\"><strong>Available Water</strong><br><strong>(AW)</strong></td><td class=\"right\">الماء المتاح للنبات</td></tr><tr><td class=\"right\"><strong>Bulk Density</strong><br><strong>(BD)</strong></td><td class=\"right\">الكثافة الظاهرية</td></tr><tr><td class=\"right\"><strong>Time Domain Reflectometry</strong><br><strong>(TDR)</strong></td><td class=\"right\">قياس الرطوبة بالانعكاس الزمني</td></tr><tr><td class=\"right\"><strong>Saturated Hydraulic Conductivity</strong><br><strong>(Ksat)</strong></td><td class=\"right\">التوصيل المائي المشبع</td></tr></tbody></table></div>\n<hr class=\"section-rule\">\n<h2 id=\"sec-3\">لماذا هذه الوحدة؟</h2>\n<p>الماء مش «كمية» بس، هو <strong>طاقة</strong> أيضًا: نفس كمية الماء ممكن تكون متاحة أو غير متاحة للنبات حسب قوة مسك التربة لها، وملوحة محلولها. الدرس ده بيحوّل رطوبة التربة من رقم وزن جاف لمعنى نباتي وريّي تقدر تبني عليه قرار.</p>\n<p><strong>قاعدة:</strong> النبات بيشرب بالطاقة مش بالكمية — اسأل دايمًا: الماء موجود؟ وبأي جهد؟ ومتاح فعليًا؟</p>\n<hr class=\"section-rule\">\n<h2 id=\"sec-4\">الدرس 05.1 — ماء التربة وجهود الماء</h2>\n<h3 id=\"sec-5\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">60 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">فهم جهود الماء في التربة ووحداتها</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تفرّق بين الماتريك والأسموزي والجاذبي وتحوّل بين الوحدات</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">M03</td></tr></tbody></table></div>\n<h3 id=\"sec-6\">2) مهمة اليوم</h3>\n<blockquote><p>قطعتان رطوبتهما الحجمية واحدة (25%)، واحدة غير مالحة والأخرى ECe فيها 12 dS/m، والنبات في الثانية ذابل رغم الرطوبة. فسّر بمصطلحات الجهود.</p></blockquote>\n<h3 id=\"sec-7\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\"><strong>جهد الماء الكلي (Water Potential)</strong> طاقة الماء المخزنة مقارنة بالماء الحر النقي؛ في الترب غير المشبعة الغالب جهدان:</li><li class=\"lvl-1\"><strong>Matric Potential — الجهد الماتريك:</strong> قوة مسك حبيبات التربة والشعيرات للماء (سالب دايمًا في الترب غير المشبعة). كل ما زاد الجفاف زادت قسوته (سالب أكثر).</li><li class=\"lvl-1\"><strong>Osmotic Potential — الجهد الأسموزي:</strong> خفض طاقة الماء بسبب الأملاح الذائبة (سالب أيضًا) — النبات يبذل طاقة إضافية لامتصاص ماء مالح حتى لو وفرة الماء عالية، وده تفسير ذبول القطعة المالحة في مهمة اليوم.</li><li class=\"lvl-0\"><strong>Gravitational Potential — جهد الجاذبية:</strong> موضع الماء بالنسبة لمرجع، <strong>Pressure Potential — جهد الضغط:</strong> موجب فقط في الماء المشبع تحت منسوب الماء.</li><li class=\"lvl-0\">الوحدات: kPa وbar وMPa: ‏1 bar = 100 kPa = 0.1 MPa. التنسومتر يقيس الماتريك فقط في المدى الرطب (0 إلى حوالي −80 kPa).</li></ul>\n<h3 id=\"sec-8\">4) قراءة النتيجة</h3>\n<ul><li class=\"lvl-0\">جهد ماتريك قريب من الصفر = تربة مشبعة تقريبًا (تهوية سيئة).</li><li class=\"lvl-0\">حول −33 kPa = تقريبًا السعة الحقلية في الترب متوسطة القوام (تعريف شائع، انظر الدرس التالي).</li><li class=\"lvl-0\">حول −1500 kPa = نقطة الذبول الدائم لمعظم النباتات.</li></ul>\n<h3 id=\"sec-9\">5) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">تفسير الرطوبة الوزنية وحدها من غير ملوحة</td><td class=\"right\">تجاهل الجهد الأسموزي رغم الذبول الملحي</td></tr><tr><td class=\"right\">الخلط بين kPa والبار</td><td class=\"right\">خطأ عشرة أضعاف في الجهد</td></tr></tbody></table></div>\n<h3 id=\"sec-10\">6) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">تحقق من وحدة الجهاز قبل القراءة، وسجّل الحرارة لأن الأجهزة الحساسة للجهد تتأثر بها.</li></ul>\n<h3 id=\"sec-11\">7) التقرير المصغر</h3>\n<blockquote><p>القطعتان بنفس المحتوى المائي الحجمي (25%)، لكن الثانية مالحة (ECe 12) فجهدها الأسموزي سالب بقوة — الماء موجود طاقيًا غير متاح. التوصية: غسيل أملاح وصرف، لا ري إضافي وحده.</p></blockquote>\n<h3 id=\"sec-12\">8) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">اشرح الفرق بين الجهد الماتريك والأسموزي في جملة واحدة لكل منهما.</li><li class=\"lvl-0\">حوّل −500 kPa إلى bar وMPa.</li><li class=\"lvl-0\">ليه التنسومتر لا يصلح عند الجفاف الشديد؟</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-13\">الدرس 05.2 — منحنى الاحتفاظ والسعة الحقلية والماء المتاح</h2>\n<h3 id=\"sec-14\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">60 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">قراءة منحنى الاحتفاظ المائي وحساب الماء المتاح</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تحسب AW من FC وPWP وتحوّلها لمليمترات في منطقة الجذور</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">05.1، M03</td></tr></tbody></table></div>\n<h3 id=\"sec-15\">2) مهمة اليوم</h3>\n<blockquote><p>تربة لومية رطوبتها عند السعة الحقلية 24% وزنًا، وعند الذبول الدائم 11% وزنًا، وكثافتها الظاهرية 1.45 جم/سم³. احسب الماء المتاح حجميًا والمخزون المتاح في عمق جذور 60 سم.</p></blockquote>\n<h3 id=\"sec-16\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\"><strong>Soil Water Retention Curve — منحنى الاحتفاظ المائي:</strong> علاقة محتوى الماء بالجهد الماتريك لنوع تربة واحد. الرمل ينزل بسرعة عند شد خفيف (مسام كبيرة تفرغ)، والطين ينزل ببطء (مسام صغيرة تمسك بشدة).</li><li class=\"lvl-0\"><strong>Field Capacity (FC) — السعة الحقلية:</strong> المحتوى بعد تصريف الماء الزائد بالجاذبية يومين-ثلاثة؛ تُعرَّف مخبريًا غالبًا عند شد −33 kPa (وترب رملية قد تُستخدم −10 kPa في بعض البروتوكولات — سجّل القيمة المستخدمة).</li><li class=\"lvl-0\"><strong>Permanent Wilting Point (PWP) — نقطة الذبول الدائم:</strong> عند −1500 kPa تقريبًا لا يستطيع النبات استخلاص ماء كافٍ لاستعادة انتعاشه.</li><li class=\"lvl-0\"><strong>Available Water (AW) — الماء المتاح:</strong> الفرق بينهما، وهو النطاق الوحيد المفيد للنبات.</li></ul>\n<h3 id=\"sec-17\">4) الحساب</h3>\n<ul><li class=\"lvl-0\">AW حجميًا = (FC٪ وزنًا − PWP٪ وزنًا) ÷ 100 × الكثافة الظاهرية.</li><li class=\"lvl-0\">مثال اليوم: (24−11)÷100 × 1.45 = <strong>0.1885 أي 18.9% حجميًا</strong>.</li><li class=\"lvl-0\">المخزون في 60 سم = 0.1885 × 600 مم = <strong>حوالي 113 مم ماء متاح</strong> في منطقة الجذور.</li><li class=\"lvl-0\">معلومة عملية: النبات يبدأ يعاني قبل نفاد الكل؛ إدارة الري عادة تبقي المحتوى فوق حوالي 50% من AW (نقطة استنفاد مأمونة تختلف بالمحصول والطقس).</li></ul>\n<h3 id=\"sec-18\">5) قراءة النتيجة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">سلوك المنحنى</th><th class=\"right\">الدلالة</th></tr></thead><tbody><tr><td class=\"right\">نزول حاد عند شد صغير</td><td class=\"right\">رملية: صرف سريع وAW قليل</td></tr><tr><td class=\"right\">نزول تدريجي واسع</td><td class=\"right\">لومية: AW أعظم عادة</td></tr><tr><td class=\"right\">احتفاظ عالٍ عند −1500</td><td class=\"right\">طينية: ماء تخزيني كبير لكن جزء كبير غير متاح فعليًا</td></tr></tbody></table></div>\n<h3 id=\"sec-19\">6) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">استخدام FC/PWP الوزنيين كحجميين</td><td class=\"right\">خطأ بنسبة الكثافة (حتى 45%)</td></tr><tr><td class=\"right\">افتراض AW ثابت لكل أعماق القطاع</td><td class=\"right\">كل أفق له منحنى خاص به</td></tr></tbody></table></div>\n<h3 id=\"sec-20\">7) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">عينات اسطوانية غير مقلقلة للمنحنى، وتكرار عند حدود FC خاصة.</li></ul>\n<h3 id=\"sec-21\">8) التقرير المصغر</h3>\n<blockquote><p><strong>AW = 18.9% حجميًا، ومخزون ~113 مم في 60 سم.</strong> توصية الري: لا تستنزف تحت حوالي نصف AW المتاح قبل الري التالي، وأعد التقدير لعمق جذور كل محصول.</p></blockquote>\n<h3 id=\"sec-22\">9) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">احسب AW حجميًا إذا كان FC = 30% وPWP = 14% وBD = 1.30.</li><li class=\"lvl-0\">كم مم ماء متاح في 40 سم جذور بنفس المثال؟</li><li class=\"lvl-0\">ليه الرملية رغم صرفها السريع مخزونها المتاح قليل؟</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-23\">الدرس 05.3 — حركة الماء في التربة والتسرب</h2>\n<h3 id=\"sec-24\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">60 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">فهم التسرب والنفاذية والعوامل المؤثرة فيهما</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تقيس معدل التسرب بالحلقات المزدوجة وتفسّر قيمته للري</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">05.2</td></tr></tbody></table></div>\n<h3 id=\"sec-25\">2) مهمة اليوم</h3>\n<blockquote><p>في حلقات مزدوجة، الهبوط في الحلقة الداخلية كان 30 مم في أول 15 دقيقة ثم صار ثابتًا تقريبًا عند 12 مم/ساعة. فسّر الشكل وحدد معدل التسرب المستقر وكيف تستخدمه في زمن الري.</p></blockquote>\n<h3 id=\"sec-26\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\"><strong>Infiltration — التسرب/الارتشاح السطحي:</strong> دخول الماء للتربة من السطح. معدله الأولي عالٍ (مسام فارغة + شفط الماتريك) ثم يهبط ويميل لمعدل ثابت يقترب من التوصيل المائي المشبع للطبقة السطحية.</li><li class=\"lvl-0\"><strong>Saturated Hydraulic Conductivity (Ksat) — التوصيل المائي المشبع:</strong> سرعة حركة الماء في تربة مشبعة تمامًا بقانون دارسي؛ يتأثر بالقوام والبناء والمسامية والهواء المحبوس والملوحة/الصودية (الصوديوم يشدد الطين ويقفل المسام فيقلل Ksat بشدة).</li><li class=\"lvl-0\">التسرب البطيء جدًا + ماء ري سريع = برك وجريان سطحي وفقد ماء. التسرب السريع جدًا + رملية = ماء يتعدى منطقة الجذور.</li></ul>\n<h3 id=\"sec-27\">4) الطريقة العملية (حلقات مزدوجة)</h3>\n<ol><li class=\"lvl-0\">ركّب حلقتين متداخلتين (خارجية تحمي الداخلية من الانتشار الجانبي) وادفعهما في التربة لمسافة مناسبة.</li><li class=\"lvl-0\">املأ الحلقتين بالماء وحافظ على منسوب ثابت، وسجّل هبوط الماء في الحلقة الداخلية مع الزمن.</li><li class=\"lvl-0\">ارسم الهبوط التراكمي ضد الزمن؛ الميل عند الاستقرار هو معدل التسرب المستقر.</li></ol>\n<h3 id=\"sec-28\">5) الحساب والاستخدام</h3>\n<ul><li class=\"lvl-0\">معدل التسرب المستقر في مثال اليوم ≈ <strong>12 مم/ساعة</strong>.</li><li class=\"lvl-0\">زمن ري طبقة 45 مم يسمح به سطح التربة من غير جريان ≈ 45 ÷ 12 ≈ <strong>3.8 ساعة</strong> من الإمداد الفعلي — وهو سقف عملي لمعدل التطبيق، لا جرعة الري الكلية وحدها.</li></ul>\n<h3 id=\"sec-29\">6) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">أخذ المعدل الأولي كمعدل ثابت</td><td class=\"right\">زمن ري قصير جدًا وجريان سطحي</td></tr><tr><td class=\"right\">حلقة واحدة من غير حماية جانبية</td><td class=\"right\">انتشار جانبي يضخّم القراءة</td></tr></tbody></table></div>\n<h3 id=\"sec-30\">7) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">ماء خالٍ من العكارة الشديدة، وتكرار في 3 مواقع، وحرارة ماء مسجلة (لزوجة الماء تغير Ksat).</li></ul>\n<h3 id=\"sec-31\">8) التقرير المصغر</h3>\n<blockquote><p><strong>معدل تسرب مستقر ≈ 12 مم/ساعة.</strong> يوصى بمعدل تطبيق ري لا يتجاوز ده عمليًا، مع مراقبة القشرة السطحية والصودية كمسبب محتمل للبطء.</p></blockquote>\n<h3 id=\"sec-32\">9) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">ليه التسرب الأولي أعلى من المستقر؟</li><li class=\"lvl-0\">كيف تخفض الصودية Ksat؟</li><li class=\"lvl-0\">احسب زمن تطبيق 60 مم عند معدل 15 مم/ساعة.</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-33\">الدرس 05.4 — قياس رطوبة التربة عمليًا</h2>\n<h3 id=\"sec-34\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">60 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">اختيار طريقة قياس الرطوبة المناسبة والتحويل بين الوزني والحجمي</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تحسب المحتوى الوزني والحجمي وتقارن بين الطرق المباشرة والمجسات</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">05.2، 05.3</td></tr></tbody></table></div>\n<h3 id=\"sec-35\">2) مهمة اليوم</h3>\n<blockquote><p>عينة تربة وزنها رطبًا 145 جم وبعد التجفيف بالفرن 105°م صارت 120 جم، وكثافتها الظاهرية 1.40. احسب المحتوى الوزني والحجمي، وقرر هل هي فوق FC (= 22% حجميًا) أم تحتها.</p></blockquote>\n<h3 id=\"sec-36\">3) الأساس النظري والطرق</h3>\n<ul><li class=\"lvl-0\"><strong>Gravimetric Method — الطريقة الوزنية:</strong> الوزن الرطب ناقص الجاف على الجاف = رطوبة وزنًا. هي المرجع الذي تُعايَر عليه كل الأجهزة.</li><li class=\"lvl-0\"><strong>Tensiometer — التنسومتر:</strong> يقيس الجهد الماتريك مباشرة حتى حوالي −80 kPa فقط (يفقد الماء عند جفاف أكبر) — ممتاز لقرار «إمتى أروي» في المدى الرطب.</li><li class=\"lvl-0\"><strong>Time Domain Reflectometry (TDR) — مقياس الانعكاس الزمني ومجسات السعة (Capacitance):</strong> تقدّر المحتوى الحجمي من ثابت العزل الكهربائي وبسرعة في العمق، لكنها تحتاج معايرة لنوع التربة وتتأثر بالملوحة العالية.</li><li class=\"lvl-0\">المسبار النيوتروني يعتمد على تبعثر النيوترونات بالهيدروجين (ماء التربة) — دقيق لكنه مصدر إشعاعي مقيد الاستخدام والترخيص.</li></ul>\n<h3 id=\"sec-37\">4) الحساب</h3>\n<ul><li class=\"lvl-0\">رطوبة وزنًا = (145−120) ÷ 120 = <strong>20.8%</strong>.</li><li class=\"lvl-0\">رطوبة حجمًا = 20.8% × 1.40 = <strong>29.2%</strong> — فوق FC الحجمي (22%)، أي التربة أرطب من سعتها الحقلية: جزء من الماء سيتصرف بالجاذبية إن لم يكن مصرفًا.</li></ul>\n<h3 id=\"sec-38\">5) اختيار الطريقة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الحاجة</th><th class=\"right\">الطريقة الأنسب</th></tr></thead><tbody><tr><td class=\"right\">رقم مرجعي دقيق للمعايرة والأبحاث</td><td class=\"right\">الوزنية بالفرن</td></tr><tr><td class=\"right\">قرار ري يومي في المدى الرطب</td><td class=\"right\">تنسومتر</td></tr><tr><td class=\"right\">قراءة حجميات سريعة متعددة الأعماق</td><td class=\"right\">TDR/مجسات سعة معايرة</td></tr><tr><td class=\"right\">مساحة كبيرة وتكلفة منخفضة</td><td class=\"right\">مجسات سعة رخيصة مع معايرة ميدانية دورية</td></tr></tbody></table></div>\n<h3 id=\"sec-39\">6) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">الخلط بين الوزني والحجمي في قرار الري</td><td class=\"right\">خطأ حتى بعامل الكثافة كله</td></tr><tr><td class=\"right\">مجس سعة بلا معايرة في تربة مالحة</td><td class=\"right\">قراءات مبالغ فيها باستمرار</td></tr><tr><td class=\"right\">تنسومتر جاف تمامًا يُقرأ صفرًا</td><td class=\"right\">يعطي صفرًا كاذبًا عند فشل الجهاز</td></tr></tbody></table></div>\n<h3 id=\"sec-40\">7) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">فورن 105°م حتى ثبات الوزن (+/- 0.1%)، وعينات مغلقة من الحقل للفرن مباشرة.</li></ul>\n<h3 id=\"sec-41\">8) التقرير المصغر</h3>\n<blockquote><p><strong>θg = 20.8%، θv = 29.2% &gt; FC (22%)</strong>: التربة أرطب من السعة الحقلية حاليًا — لا ريّ الآن، وأعد القياس بعد يومين-ثلاثة للوصول لنقطة القرار.</p></blockquote>\n<h3 id=\"sec-42\">9) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">حوّل رطوبة وزنها 18% مع BD = 1.25 إلى حجمية.</li><li class=\"lvl-0\">متى تختار التنسومتر ومتى الوزنية؟</li><li class=\"lvl-0\">ليه الملوحة تشوّش مجسات السعة؟</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-43\">مفاتيح الإجابات المختصرة</h2>\n<p><strong>الدرس 05.1</strong></p>\n<ol><li class=\"lvl-0\">الماتريك قوة مسك التربة للماء؛ الأسموزي خفض الطاقة بالأملاح الذائبة.</li><li class=\"lvl-0\">‏−500 kPa = ‏−5 bar = ‏−0.5 MPa.</li><li class=\"lvl-0\">لأن ماء التنسومتر يتبخر/يتكهف عند شد أكبر من حوالي −80 kPa فتنكسر عموديته.</li></ol>\n<p><strong>الدرس 05.2</strong></p>\n<ol><li class=\"lvl-0\">(30−14)÷100×1.30 = 20.8% حجميًا.</li><li class=\"lvl-0\">0.208 × 400 = 83 مم.</li><li class=\"lvl-0\">لأن مسامها الكبيرة تفرغ بسرعة عند شد صغير فالمخزون بين FC وPWP صغير.</li></ol>\n<p><strong>الدرس 05.3</strong></p>\n<ol><li class=\"lvl-0\">لفراغ المسام الجافة وشفط الماتريك ثم يستقر عند مقاومة الطبقة السطحية.</li><li class=\"lvl-0\">الصوديوم يشتت الطين فيسد المسام — العلاج كالسيوم ومادة عضوية.</li><li class=\"lvl-0\">60 ÷ 15 = 4 ساعات.</li></ol>\n<p><strong>الدرس 05.4</strong></p>\n<ol><li class=\"lvl-0\">18% × 1.25 = 22.5% حجميًا.</li><li class=\"lvl-0\">التنسومتر لقرار ري في المدى الرطب، الوزنية مرجع معايرة دقيق.</li><li class=\"lvl-0\">لأن الملوحة ترفع التوصيل الكهربائي فتشوّش قراءة ثابت العزل.</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-44\">خلاصة الوحدة</h2>\n<ul><li class=\"lvl-0\">الماء طاقة قبل أن يكون كمية: ماتريك وأسموزي معًا يحكمان إتاحة النبات.</li><li class=\"lvl-0\">FC وPWP وAW هي لغة قرار الري، وتُحسب حجميًا من الكثافة الظاهرية.</li><li class=\"lvl-0\">التسرب المستقر يضع سقفًا لمعدل تطبيق الري، والصودية تهدمه.</li><li class=\"lvl-0\">الوزنية مرجع المعايرة، والمجسات أدوات قرار بشرط معايرتها لنوع التربة وملوحتها.</li></ul>\n<h2 id=\"sec-45\">مخرجات الوحدة</h2>\n<p>بعد M05 يجب أن تكون قادرًا على:</p>\n<ul><li class=\"lvl-0\">شرح جهود الماء ووحداتها وتحويلها.</li><li class=\"lvl-0\">حساب الماء المتاح حجميًا ومخزونه بالمليمترات في عمق الجذور.</li><li class=\"lvl-0\">قياس معدل التسرب بحلقات مزدوجة وتوظيفه في زمن الري.</li><li class=\"lvl-0\">قياس رطوبة التربة وزنيًا وحجميًا واختيار أداة القياس المناسبة للقرار.</li></ul>",
+      "toc": [
+        {
+          "id": "sec-2",
+          "level": 3,
+          "text": "اختصارات هذه الوحدة"
+        },
+        {
+          "id": "sec-3",
+          "level": 2,
+          "text": "لماذا هذه الوحدة؟"
+        },
+        {
+          "id": "sec-4",
+          "level": 2,
+          "text": "الدرس 05.1 — ماء التربة وجهود الماء"
+        },
+        {
+          "id": "sec-5",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-6",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-7",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-8",
+          "level": 3,
+          "text": "4) قراءة النتيجة"
+        },
+        {
+          "id": "sec-9",
+          "level": 3,
+          "text": "5) أخطاء شائعة"
+        },
+        {
+          "id": "sec-10",
+          "level": 3,
+          "text": "6) ضبط الجودة"
+        },
+        {
+          "id": "sec-11",
+          "level": 3,
+          "text": "7) التقرير المصغر"
+        },
+        {
+          "id": "sec-12",
+          "level": 3,
+          "text": "8) تقييم ذاتي"
+        },
+        {
+          "id": "sec-13",
+          "level": 2,
+          "text": "الدرس 05.2 — منحنى الاحتفاظ والسعة الحقلية والماء المتاح"
+        },
+        {
+          "id": "sec-14",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-15",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-16",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-17",
+          "level": 3,
+          "text": "4) الحساب"
+        },
+        {
+          "id": "sec-18",
+          "level": 3,
+          "text": "5) قراءة النتيجة"
+        },
+        {
+          "id": "sec-19",
+          "level": 3,
+          "text": "6) أخطاء شائعة"
+        },
+        {
+          "id": "sec-20",
+          "level": 3,
+          "text": "7) ضبط الجودة"
+        },
+        {
+          "id": "sec-21",
+          "level": 3,
+          "text": "8) التقرير المصغر"
+        },
+        {
+          "id": "sec-22",
+          "level": 3,
+          "text": "9) تقييم ذاتي"
+        },
+        {
+          "id": "sec-23",
+          "level": 2,
+          "text": "الدرس 05.3 — حركة الماء في التربة والتسرب"
+        },
+        {
+          "id": "sec-24",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-25",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-26",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-27",
+          "level": 3,
+          "text": "4) الطريقة العملية (حلقات مزدوجة)"
+        },
+        {
+          "id": "sec-28",
+          "level": 3,
+          "text": "5) الحساب والاستخدام"
+        },
+        {
+          "id": "sec-29",
+          "level": 3,
+          "text": "6) أخطاء شائعة"
+        },
+        {
+          "id": "sec-30",
+          "level": 3,
+          "text": "7) ضبط الجودة"
+        },
+        {
+          "id": "sec-31",
+          "level": 3,
+          "text": "8) التقرير المصغر"
+        },
+        {
+          "id": "sec-32",
+          "level": 3,
+          "text": "9) تقييم ذاتي"
+        },
+        {
+          "id": "sec-33",
+          "level": 2,
+          "text": "الدرس 05.4 — قياس رطوبة التربة عمليًا"
+        },
+        {
+          "id": "sec-34",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-35",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-36",
+          "level": 3,
+          "text": "3) الأساس النظري والطرق"
+        },
+        {
+          "id": "sec-37",
+          "level": 3,
+          "text": "4) الحساب"
+        },
+        {
+          "id": "sec-38",
+          "level": 3,
+          "text": "5) اختيار الطريقة"
+        },
+        {
+          "id": "sec-39",
+          "level": 3,
+          "text": "6) أخطاء شائعة"
+        },
+        {
+          "id": "sec-40",
+          "level": 3,
+          "text": "7) ضبط الجودة"
+        },
+        {
+          "id": "sec-41",
+          "level": 3,
+          "text": "8) التقرير المصغر"
+        },
+        {
+          "id": "sec-42",
+          "level": 3,
+          "text": "9) تقييم ذاتي"
+        },
+        {
+          "id": "sec-43",
+          "level": 2,
+          "text": "مفاتيح الإجابات المختصرة"
+        },
+        {
+          "id": "sec-44",
+          "level": 2,
+          "text": "خلاصة الوحدة"
+        },
+        {
+          "id": "sec-45",
+          "level": 2,
+          "text": "مخرجات الوحدة"
+        }
+      ],
+      "excerpt": "M05 — ماء التربة بطاقة الوحدة الجزء: 1 — أساسيات علم التربة الوقت: 4 ساعات الدروس: 4 المتطلبات: M03، M04 المخرج: تفهم جهود الماء الثلاثة، تقرأ منحنى الاحتفاظ وتحسب الماء المتاح، تق…",
+      "meta": {
+        "id": "m05",
+        "title": "M05 — ماء التربة",
+        "part": "1",
+        "hours": "4",
+        "lessons": "4"
+      }
     },
     {
       "id": "m06",
       "title": "خصوبة التربة وتغذية النبات",
       "hours": 6,
-      "lessons": 5,
-      "status": "soon",
+      "lessons": 6,
+      "status": "ready",
       "partId": "p1",
-      "html": "",
-      "toc": [],
-      "excerpt": "الوحدة قيد البناء — ستُضاف قريبًا.",
-      "meta": {}
+      "html": "<h1 id=\"sec-1\">M06 — خصوبة التربة وتغذية النبات</h1>\n<blockquote><p><strong>بطاقة الوحدة</strong></p>\n<ul><li class=\"lvl-0\"><strong>الجزء:</strong> 1 — أساسيات علم التربة</li><li class=\"lvl-0\"><strong>الوقت:</strong> 6 ساعات</li><li class=\"lvl-0\"><strong>الدروس:</strong> 6</li><li class=\"lvl-0\"><strong>المتطلبات:</strong> M04، M05</li><li class=\"lvl-0\"><strong>المخرج:</strong> تميّز العناصر الأساسية وأعراض نقصها، وتفهم دورات النيتروجين والفسفور والبوتاسيوم، وتحسب توصية سمادية مبسطة موثقة الافتراضات.</li></ul></blockquote>\n<h3 id=\"sec-2\">اختصارات هذه الوحدة</h3>\n<blockquote><p><strong>قاعدة:</strong> لا اختصار من غير الاسم الإنجليزي الكامل — اقرأ: الإنجليزي الكامل، الاختصار تحته، ثم الترجمة العربية.</p></blockquote>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الاسم الإنجليزي والاختصار</th><th class=\"right\">الترجمة بالعربية</th></tr></thead><tbody><tr><td class=\"right\"><strong>Nitrogen</strong><br><strong>(N)</strong></td><td class=\"right\">النيتروجين</td></tr><tr><td class=\"right\"><strong>Phosphorus</strong><br><strong>(P)</strong></td><td class=\"right\">الفسفور</td></tr><tr><td class=\"right\"><strong>Potassium</strong><br><strong>(K)</strong></td><td class=\"right\">البوتاسيوم</td></tr><tr><td class=\"right\"><strong>Nitrogen, Phosphorus and Potassium</strong><br><strong>(NPK)</strong></td><td class=\"right\">نيتروجين وفوسفور وبوتاسيوم</td></tr><tr><td class=\"right\"><strong>Cation Exchange Capacity</strong><br><strong>(CEC)</strong></td><td class=\"right\">سعة التبادل الكاتيوني</td></tr><tr><td class=\"right\"><strong>Organic Matter</strong><br><strong>(OM)</strong></td><td class=\"right\">المادة العضوية</td></tr><tr><td class=\"right\"><strong>Iron</strong><br><strong>(Fe)</strong></td><td class=\"right\">الحديد</td></tr><tr><td class=\"right\"><strong>Zinc</strong><br><strong>(Zn)</strong></td><td class=\"right\">الزنك</td></tr><tr><td class=\"right\"><strong>Manganese</strong><br><strong>(Mn)</strong></td><td class=\"right\">المنجنيز</td></tr><tr><td class=\"right\"><strong>Copper</strong><br><strong>(Cu)</strong></td><td class=\"right\">النحاس</td></tr><tr><td class=\"right\"><strong>Boron</strong><br><strong>(B)</strong></td><td class=\"right\">البورون</td></tr><tr><td class=\"right\"><strong>Molybdenum</strong><br><strong>(Mo)</strong></td><td class=\"right\">الموليبيدنوم</td></tr></tbody></table></div>\n<hr class=\"section-rule\">\n<h2 id=\"sec-3\">لماذا هذه الوحدة؟</h2>\n<p>التحليل بيقول لك «إيه موجود في التربة»، والتغذية بتقول لك «إيه هيوصل للنبات فعلًا وبأي كمية». الفجوة بين الاتنين هي الملوحة والجير والصودية وقوام التربة وحركتها — وهي شغل الأخصائي الحقيقي، مش مجرد جدول أرقام وتوصية جاهزة.</p>\n<p><strong>قاعدة:</strong> لا توصية سمادية من غير عينة ممثلة وتحليل موثوق وقراءة ماء وملوحة وجير — وإلا فأنت بتخمن على حساب العميل.</p>\n<hr class=\"section-rule\">\n<h2 id=\"sec-4\">الدرس 06.1 — العناصر الأساسية وأعراض النقص</h2>\n<h3 id=\"sec-5\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">60 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">تصنيف العناصر الأساسية وقراءة أعراض النقص من حركة العنصر في النبات</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تصنف أي عنصر (كبير/صغير) وتفسر مكان ظهور أعراض نقصه</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">M04</td></tr></tbody></table></div>\n<h3 id=\"sec-6\">2) مهمة اليوم</h3>\n<blockquote><p>نباتان: الأول أوراقه السفلية مصفرة عامة والنمو ضعيف، والثاني أوراقه الحديثة مصفرة بين العروق بينما العروق خضراء. حدد العنصر المحتمل في كل حالة والسبب الفسيولوجي.</p></blockquote>\n<h3 id=\"sec-7\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\">العناصر الأساسية للنبات (17، حسب معايير أرنون وستوت الشهيرة): <strong>كبيرة (Macronutrients):</strong> الكربون والهيدروجين والأكسجين (من الهواء والماء)، والنيتروجين والفسفور والبوتاسيوم والكالسيوم والمغنيسيوم والكبريت.</li><li class=\"lvl-0\"><strong>صغيرة (Micronutrients):</strong> الحديد والمنجنيز والزنك والنحاس والبورون والموليبدينوم والكلور والنيكل.</li><li class=\"lvl-0\"><strong>قانون الحد الأدنى (Law of the Minimum — Liebig):</strong> الإنتاج محصور بالعنصر الأنقص نسبة لاحتياج النبات، لا بمجموع العناصر.</li><li class=\"lvl-0\">حركة العنصر داخل النبات تحدد مكان ظهور النقص:</li><li class=\"lvl-1\"><strong>متحرك (Mobile):</strong> N, P, K, Mg — ينتقل من الأوراق القديمة للحديثة، فالأعراض تبدأ من الأسفل.</li><li class=\"lvl-1\"><strong>غير متحرك/ضعيف الحركة:</strong> Ca, B, Fe (عمليًا) — الأعراض على النموات الحديثة والأوراق الصغيرة.</li></ul>\n<h3 id=\"sec-8\">4) قراءة الأعراض (أمثلة إرشادية)</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الحالة</th><th class=\"right\">الأعراض المميزة غالبًا</th></tr></thead><tbody><tr><td class=\"right\">نقص نيتروجين</td><td class=\"right\">اصفرار عام يبدأ بالأوراق القديمة ونمو ضعيف شامل</td></tr><tr><td class=\"right\">نقص مغنيسيوم</td><td class=\"right\">اصفرار بين العروق في الأوراق القديمة (المغنيسيوم متحرك)</td></tr><tr><td class=\"right\">نقص حديد</td><td class=\"right\">اصفرار بين العروق في الأوراق الحديثة والعروق خضراء (شائع في الجيري)</td></tr><tr><td class=\"right\">نقص بورون</td><td class=\"right\">موت قمم النمو وتشوه الثمار والجذور الضعيفة</td></tr><tr><td class=\"right\">حرق أطراف الأوراق</td><td class=\"right\">غالبًا بوتاسيوم أو ملوحة — فرّق بالتحليل</td></tr></tbody></table></div>\n<h3 id=\"sec-9\">5) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">تشخيص النقص من الشكل وحده</td><td class=\"right\">الخلط بين ملوحة وأمراض ونقص عناصر</td></tr><tr><td class=\"right\">إضافة عنصر وأعراضه مش نقص فعلي</td><td class=\"right\">تكلفة بلا استجابة وربما تثبيت عناصر أخرى</td></tr></tbody></table></div>\n<h3 id=\"sec-10\">6) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">أكّد التشخيص بتحليل تربة (وأحيانًا تحليل نبات) قبل التوصية، وقارن بنبات سليم مجاور.</li></ul>\n<h3 id=\"sec-11\">7) التقرير المصغر</h3>\n<blockquote><p>الحالة 1: نقص نيتروجين محتمل (أوراق قديمة مصفرة + تربة فقيرة عضويًا). الحالة 2: كلوروز حديد (أوراق حديثة مصفرة العروق خضراء + تربة جيرية). التوصية: تحليل P/K والعناصر الصغرى قبل أي حقن سمادي.</p></blockquote>\n<h3 id=\"sec-12\">8) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">عدّد العناصر الكبيرة بخلاف C وH وO.</li><li class=\"lvl-0\">ليه أعراض الحديد على الحديثة والنيتروجين على القديمة؟</li><li class=\"lvl-0\">محصول نموه محدود بعنصر واحد ناقص رغم وفرة الباقي — ما القانون؟</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-13\">الدرس 06.2 — النيتروجين في التربة والسماد</h2>\n<h3 id=\"sec-14\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">60 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">فهم صور النيتروجين ودورة التحوّلات واختيار السماد النيتروجيني</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تحسب جرعة سماد نيتروجيني من تركيزه وتفسر فواقده</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">06.1</td></tr></tbody></table></div>\n<h3 id=\"sec-15\">2) مهمة اليوم</h3>\n<blockquote><p>محصول يحتاج 120 كجم N/هكتار، والسماد المتاح يوريا (46% N). احسب كمية اليوريا للهكتار، واذكر شرطين لتقليل فاقد التطاير بعد إضافتها.</p></blockquote>\n<h3 id=\"sec-16\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\">صور النيتروجين في التربة: عضوي (معظم المخزون)، <strong>أمونيوم (NH₄⁺)</strong> مدمص على الغرويات، <strong>نترات (NO₃⁻)</strong> ذائبة متحركة يمتصها النبات بسرعة وتتغسل بسهولة.</li><li class=\"lvl-0\">التحوّلات: تمعدن (عضوي ← أمونيوم)، نترة بكتيرية (أمونيوم ← نترات، تحتاج تهوية ودفء)، تثبيت نيتروجين بيولوجي بالبقوليات، نزع نيتروجين (Denitrification) في الظروف الغدقة = فقد غازي، تطاير أمونيا من اليوريا سطحيًا في الترب القلوية/الجيرية.</li></ul>\n<h3 id=\"sec-17\">4) الحساب</h3>\n<ul><li class=\"lvl-0\">كمية المنتج = الجرعة المطلوبة ÷ نسبة العنصر في السماد.</li><li class=\"lvl-0\">مثال اليوم: 120 ÷ 0.46 = <strong>261 كجم يوريا/هكتار</strong> تقريبًا، تُجزَّأ على دفعات مع الري: دفعة أساسية ودفعات تنشيطية حسب عمر النبات ومرحلة النمو.</li></ul>\n<h3 id=\"sec-18\">5) قراءة النتيجة</h3>\n<ul><li class=\"lvl-0\">نيتروجين التربة المتاح (معدني) يتقلب أسبوعيًا — تفسيره يحتاج تاريخ تسميد وموسم، لا رقمًا منعزلًا.</li><li class=\"lvl-0\">جرعة زائدة = نمو خضري مائي وضعف مقاومة أمراض وتلوث مياه جوفية بالنترات.</li></ul>\n<h3 id=\"sec-19\">6) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">دفعة واحدة كبيرة في أول الموسم</td><td class=\"right\">غسيل وتطاير وفقد أغلب الجرعة</td></tr><tr><td class=\"right\">يوريا على سطح جيري جاف بلا ريّ</td><td class=\"right\">تطاير أمونيا وفقد نيتروجين كبير</td></tr></tbody></table></div>\n<h3 id=\"sec-20\">7) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">سجّل مصدر النيتروجين وصورته في التوصية (نترات/أمونيوم/يوريا)، لأن سلوك كل صورة مختلف.</li></ul>\n<h3 id=\"sec-21\">8) التقرير المصغر</h3>\n<blockquote><p>احتياج 120 كجم N/هكتار = حوالي 261 كجم يوريا/هكتار مجزأة، تُدفن أو تروى فورًا لتقليل التطاير، مع عدم الإفراط في الأراضي القلوية السطحية الجافة.</p></blockquote>\n<h3 id=\"sec-22\">9) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">احسب كمية نترات أمونيوم (33.5% N) لجرعة 100 كجم N/هكتار.</li><li class=\"lvl-0\">ليه النترات تتغسل والأمونيوم لا؟</li><li class=\"lvl-0\">اذكر ظروف نزع النيتروجين الغازي.</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-23\">الدرس 06.3 — الفسفور وتثبيته في التربة</h2>\n<h3 id=\"sec-24\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">55 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">فهم تيسير الفسفور في القلوي والحامضي وطريقة أولسن</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تختار طريقة تقدير P المناسبة وتفسر ثباته في الجيري</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">06.2</td></tr></tbody></table></div>\n<h3 id=\"sec-25\">2) مهمة اليوم</h3>\n<blockquote><p>تربة جيرية pH = 8.1، فسفورها الأولسن (Olsen-P) = 6 mg/kg منخفض. العميل يسأل: أوزّع السماد على السطح وأحرث ولا أحطه قرب الجذر؟ فسّر واختر، واحسب كمية سوبر فوسفات (46% P₂O₅) لجرعة 60 كجم P₂O₅/هكتار.</p></blockquote>\n<h3 id=\"sec-26\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\">الفسفور قليل الحركة في التربة: ينتشر لمليمترات حول الجذر، فيكون <strong>الوضع المكاني</strong> بنفس أهمية الكمية.</li><li class=\"lvl-0\">في الحمضية يتثبّت على أكاسيد الحديد والألومنيوم، وفي الجيرية/القلوية يترسب مع الكالسيوم بصور أقل تيسيرًا تدريجيًا — لذلك أولسن (بيكربونات صوديوم 0.5 M، pH 8.5) هو الطريقة القياسية للترب القلوية والجيرية في مصر.</li><li class=\"lvl-0\">التسميد الموضعي (شريط قرب الجذر) يقلل سطح التلامس مع التربة المثبتة فيرفع كفاءة الفسفور مقارنة بالنثر الكلي خاصة في الجيري.</li></ul>\n<h3 id=\"sec-27\">4) الحساب</h3>\n<ul><li class=\"lvl-0\">كمية المنتج = جرعة P₂O₅ ÷ تركيز المنتج: 60 ÷ 0.46 = <strong>130 كجم سوبر فوسفات/هكتار</strong> تقريبًا.</li><li class=\"lvl-0\">تحويل التربة: 1 mg P/kg يعادل 2.29 mg P₂O₅/kg في التعبير السمادي.</li></ul>\n<h3 id=\"sec-28\">5) قراءة النتيجة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">Olsen-P ‏(mg/kg) للترب الجيرية*</th><th class=\"right\">التفسير التقريبي</th></tr></thead><tbody><tr><td class=\"right\">أقل من 5</td><td class=\"right\">منخفض — استجابة متوقعة للتسميد</td></tr><tr><td class=\"right\">5–10</td><td class=\"right\">متوسط/هامشي — جرعة صيانة حسب المحصول</td></tr><tr><td class=\"right\">أكثر من 15–20</td><td class=\"right\">كافٍ غالبًا لكثير من المحاصيل</td></tr></tbody></table></div>\n<p>*حدود إرشادية تعليمية — اعتمد عتبات معملك ونوع محصولك.</p>\n<h3 id=\"sec-29\">6) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">نثر الفسفور سطحيًا في تربة جيرية وتركه</td><td class=\"right\">تثبيت سريع وكفاءة ضعيفة</td></tr><tr><td class=\"right\">تفسير P من طريقة حمضية في تربة جيرية</td><td class=\"right\">تقدير مضلل لا يُبنى عليه قرار</td></tr></tbody></table></div>\n<h3 id=\"sec-30\">7) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">منحنى معايرة لوني حديث، وراشح صافٍ خالٍ من العكارة.</li></ul>\n<h3 id=\"sec-31\">8) التقرير المصغر</h3>\n<blockquote><p><strong>P-Olsen = 6 mg/kg منخفض في تربة جيرية.</strong> التوصية: 60 كجم P₂O₅/هكتار (~130 كجم سوبر فوسفات) <strong>موضعيًا قرب الجذر</strong> لا نثرًا سطحيًا، مع إعادة تحليل بعد الموسم.</p></blockquote>\n<h3 id=\"sec-32\">9) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">احسب سوبر فوسفات لجرعة 45 كجم P₂O₅/هكتار.</li><li class=\"lvl-0\">ليه أولسن مناسب للجيري وغيره أقل ملاءمة؟</li><li class=\"lvl-0\">قارن كفاءة النثر بالتسميد الشريطي في تربة مثبتة للفسفور.</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-33\">الدرس 06.4 — البوتاسيوم والتبادل الكاتيوني</h2>\n<h3 id=\"sec-34\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">55 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">فهم صور البوتاسيوم في التربة وكيف يُفسَّر مع CEC</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تفسّر K المتاح بجانب CEC والطين ولا تفسره منفردًا</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">04.1، 06.3</td></tr></tbody></table></div>\n<h3 id=\"sec-35\">2) مهمة اليوم</h3>\n<blockquote><p>عينتان K متاحهما واحد (80 mg/kg): واحدة رملية CEC = 4 والأخرى طينية CEC = 35. أيهما أكثر احتياجًا لتجزئة التسميد البوتاسي، ولماذا؟</p></blockquote>\n<h3 id=\"sec-36\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\">صور البوتاسيوم: ذائب في المحلول (فوري)، متبادل على الغرويات (احتياطي سريع التحرير)، مثبت داخل معادن الطين 2:1 (بطيء)، وبنيوي في المعادن الأولية (احتياطي طويل الأجل جدًا).</li><li class=\"lvl-0\">التربة الطينية ذات المعادن المثبتة (فيرميكوليت) قد تحبس K حديث الإضافة مؤقتًا — لذلك يُقاس المتبادل عمليًا (أسيتات أمونيوم) ويُفسَّر مع الطين وCEC ومعدل إزالة المحصول.</li><li class=\"lvl-0\">النبات يمتص K بكمية كبيرة عند امتلاء الثمار والنمو الخضري (استهلاك فخم Luxury Consumption ممكن — زيادة مخزون بلا عائد إنتاجي مضمون).</li></ul>\n<h3 id=\"sec-37\">4) الحساب</h3>\n<ul><li class=\"lvl-0\">تحويل K إلى مكافئه السمادي K₂O: × 1.20.</li><li class=\"lvl-0\">جرعة 48 كجم K₂O/هكتار من كلوريد بوتاسيوم 60% K₂O = 48 ÷ 0.60 = <strong>80 كجم منتج/هكتار</strong>.</li></ul>\n<h3 id=\"sec-38\">5) قراءة النتيجة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">Context</th><th class=\"right\">التفسير</th></tr></thead><tbody><tr><td class=\"right\">K متاح منخفض في رملية CEC قليلة</td><td class=\"right\">غسيل سريع محتمل — جرعات مجزأة صغيرة</td></tr><tr><td class=\"right\">K متاح منخفض في طينية مثبتة</td><td class=\"right\">بطء تحرير — متابعة موسمية وعدم حكم من قراءة واحدة</td></tr><tr><td class=\"right\">K عالٍ مع Mg/Ca منخفضين</td><td class=\"right\">تنافس امتصاص (أنtagonism) محتمل — وازن بالتحليل الشامل</td></tr></tbody></table></div>\n<h3 id=\"sec-39\">6) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">توصية K من الرقم وحده من غير CEC وطين</td><td class=\"right\">جرعة خاطئة في الرملية والطينية معًا</td></tr><tr><td class=\"right\">تجاهل إزالة المحصول للبوتاسيوم في العلف/الثمار</td><td class=\"right\">استنزاف مخزون صامت عبر المواسم</td></tr></tbody></table></div>\n<h3 id=\"sec-40\">7) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">معايرة لهب ضوئي/مطياف بمعايير K معلومة، ورشيح صافٍ غير عكر.</li></ul>\n<h3 id=\"sec-41\">8) التقرير المصغر</h3>\n<blockquote><p><strong>K متاح = 80 mg/kg في التربتين.</strong> الرملية (CEC 4) تحتاج تجزئة، والطينية (CEC 35) تقبل جرعة واحدة أكبر نسبيًا مع متابعة النسبة مع Ca وMg.</p></blockquote>\n<h3 id=\"sec-42\">9) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">حوّل 100 mg K/kg إلى مكافئ K₂O.</li><li class=\"lvl-0\">احسب كلوريد بوتاسيوم لجرعة 60 كجم K₂O/هكتار.</li><li class=\"lvl-0\">ليه Rملية تحتاج تجزئة بوتاسيوم؟</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-43\">الدرس 06.5 — العناصر الصغرى ونواقصها</h2>\n<h3 id=\"sec-44\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">60 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">فهم العناصر الصغرى وتيسيرها وتصحيح نقصها بأمان</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تفرّق بين كلوروز الحديد ونقص الزنك والمنجنيز وتختار وسيلة التصحيح</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">06.1–06.4</td></tr></tbody></table></div>\n<h3 id=\"sec-45\">2) مهمة اليوم</h3>\n<blockquote><p>بستان موالح في تربة جيرية pH = 8.3 واصفرار بين العروق في الأوراق الحديثة. شخّص العنصر المحتمل، واختر وسيلة تصحيح مناسبة للجيري، واذكر تحذير الجرعة الزائدة.</p></blockquote>\n<h3 id=\"sec-46\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\">الصغرى: حديد Fe، منجنيز Mn، زنك Zn، نحاس Cu، بورون B، موليبدينوم Mo، وكلور Cl، ونيكل Ni.</li><li class=\"lvl-0\">تيسيرها ينهار غالبًا عند القلوية العالية: الحديد يترسب، والزنك والمنجنيز يقل تيسيرهما، فتظهر أعراض النقص رغم وجود كميات كلية كافية في التربة — المشكلة تيسير لا كمية.</li><li class=\"lvl-0\"><strong>DTPA — حمض ثنائي إيثيلين ثلاثي أمين خماسي الأسيتيك</strong> لاستخلاص الصغرى المتاحة في الترب القلوية والجيرية هو الطريقة القياسية المقارنة.</li><li class=\"lvl-0\">البورون نطاقه الضيق: نقصه وقف نمو، زيادته سمية سريعة — جرعاته تُحسب بدقة ولا تُعمَّم.</li></ul>\n<h3 id=\"sec-47\">4) وسائل التصحيح</h3>\n<ul><li class=\"lvl-0\">حديد جيري: مخلب <strong>EDDHA</strong> ثابت في الجير، أو رش ورقي عند الحاجة السريعة — كبريتات الحديد الأرضية وحدها ضعيفة في الجيرية.</li><li class=\"lvl-0\">زنك ومنجنيز: كبريتات أرضية/ورقية حسب التحليل، مع مراعاة التفاعل مع الفسفور العالي.</li><li class=\"lvl-0\">بورون: جرعات صغيرة محسوبة جدًا (كجم/هكتار من عنصر البورون) وتوزيع متجانس.</li></ul>\n<h3 id=\"sec-48\">5) قراءة النتيجة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">العنصر (DTPA mg/kg)*</th><th class=\"right\">منخفض تقريبي</th><th class=\"right\">ملاحظة</th></tr></thead><tbody><tr><td class=\"right\">Fe</td><td class=\"right\">أقل من ~2.5</td><td class=\"right\">أعراض كلوروز خاصة في الجيري</td></tr><tr><td class=\"right\">Zn</td><td class=\"right\">أقل من ~0.5</td><td class=\"right\">صغر أوراق وتقزم نموات</td></tr><tr><td class=\"right\">Mn</td><td class=\"right\">أقل من ~1.0</td><td class=\"right\">اصفرار بين العروق حديثة</td></tr><tr><td class=\"right\">Cu</td><td class=\"right\">أقل من ~0.2</td><td class=\"right\">ذبول أطراف وضعف نمو</td></tr></tbody></table></div>\n<p>*عتبات إرشادية شائعة للترب القلوية — اعتمد حدود معملك ومحصولك.</p>\n<h3 id=\"sec-49\">6) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">رش كبريتات حديد أرضي في تربة جيرية وانتظار نتيجة</td><td class=\"right\">ترسيب فوري بلا أثر يُذكر</td></tr><tr><td class=\"right\">جرعة بورون عشوائية «للوقاية»</td><td class=\"right\">سمية بورون تضر أكثر من النقص</td></tr><tr><td class=\"right\">تشخيص كل اصفرار حديثة نقص حديد</td><td class=\"right\">تجاهل المنجنيز والزنك والماء والجذور</td></tr></tbody></table></div>\n<h3 id=\"sec-50\">7) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">تحليل DTPA بمعايرات قياسية وخالٍ من تلوث الأدوات المعدنية المجلوزة، وعينة نبات مرافقة عند الشك.</li></ul>\n<h3 id=\"sec-51\">8) التقرير المصغر</h3>\n<blockquote><p><strong>تشخيص محتمل: كلوروز حديد جيري (pH 8.3).</strong> التوصية: حديد مخلبي EDDHA بالتربة بجرعة محسوبة من التحليل (أو رش ورقي مؤقت)، ومراجعة الري والصرف والفسفور الزائد كمثبط مصاحب.</p></blockquote>\n<h3 id=\"sec-52\">9) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">ليه نقص الحديد شائع في الجيري رغم وفرة الحديد الكلية؟</li><li class=\"lvl-0\">اختر وسيلة تصحيح Zn وFe في تربة pH = 8.2 وعلل.</li><li class=\"lvl-0\">ليه البورون يُحسب بميزان أدق من كبريتات الزنك؟</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-53\">الدرس 06.6 — من التحليل إلى توصية سمادية</h2>\n<h3 id=\"sec-54\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">70 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">تحويل نتائج التحليل لجرعات سمادية بأرقام وافتراضات معلنة</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تحسب منتجًا سماديًا من درجته وتكتب توصية مبررة لا منسوخة</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">06.2–06.5</td></tr></tbody></table></div>\n<h3 id=\"sec-55\">2) مهمة اليوم</h3>\n<blockquote><p>محصول عائد مستهدف 5 طن/هكتار، احتياجه التقديري 100 كجم N و40 كجم P₂O₅ و60 كجم K₂O للهكتار، والسماد المركب المتاح درجته 15-15-15. احسب كمية المركب، واذكر عنصرين ناقصين لا يحلهما المركب وحده.</p></blockquote>\n<h3 id=\"sec-56\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\">درجة السماد (Grade) مثل 15-15-15 تعني نسب N وP₂O₅ وK₂O المئوية في المنتج.</li><li class=\"lvl-0\">معادلة التوصية التعليمية المبسطة: <strong>الجرعة السمادية = (احتياج المحصول − إمداد التربة − إضافات عضوية/سابقة) ÷ كفاءة الاستفادة</strong> — كل حد فيها يحتاج تقديرًا موثقًا من تحليل تربة واستجابات محلية، والناتج تقدير يُراجع ميدانيًا لا قانونًا مطلقًا.</li><li class=\"lvl-0\">التوقيت والتقسيم والمكان نصف الكفاءة: نيتروجين مجزأ مرتبط بالري، فسفور موضعي في المثبت، وبوتاسيوم حسب القوام والغسيل.</li></ul>\n<h3 id=\"sec-57\">4) الحساب</h3>\n<p>من مركب 15-15-15:</p>\n<ul><li class=\"lvl-0\">من النيتروجين: 100 ÷ 0.15 = 667 كجم/هكتار مركب.</li><li class=\"lvl-0\">الفوسفور من نفس الكمية: 667 × 0.15 = 100 كجم P₂O₅ — أكثر من المطلوب (40).</li><li class=\"lvl-0\">البوتاسيوم: 100 كجم K₂O — أكثر من المطلوب (60). الخلاصة: المركب وحده إما ناقص عنصر أو زائد على آخر — لذلك تُبنى التوصية عادة من سمادين أو ثلاثة بصيغ مفردة/مركبة متوازنة لا بمنتج واحد أعمى.</li></ul>\n<h3 id=\"sec-58\">5) قراءة النتيجة والتوصية</h3>\n<ul><li class=\"lvl-0\">اكتب التوصية في صورة: <strong>العنصر والجرعة (كجم عنصر/هكتار) + المنتج وكم كجم منه + التوقيت والتقسيم والمكان + سبب التخفيض أو الرفع عن القياسي</strong>.</li><li class=\"lvl-0\">راعِ الملوحة ومؤشر ملح السماد خاصة في الترب المالحة والبذور القريبة، وعدم خلط غير المتوافق (يوريا مع سوبر فوسفات رطب تزيد الاسترطاب).</li></ul>\n<h3 id=\"sec-59\">6) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">نسخ جرعة مركب جاهزة من غير حساب درجات</td><td class=\"right\">زيادة عنصر ونقص آخر في نفس الوقت</td></tr><tr><td class=\"right\">إهمال رصيد التربة والتسميد السابق</td><td class=\"right\">تكديس عناصر (خاصة P وK) وتكلفة مهدرة</td></tr><tr><td class=\"right\">جرعة واحدة كبيرة دفعة واحدة</td><td class=\"right\">فواقد غسيل وتطاير وملحية موضعية</td></tr></tbody></table></div>\n<h3 id=\"sec-60\">7) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">أعد الحساب بوحدات موحدة (كجم عنصر/هكتار)، وراجع الدرجة المكتوبة على شيكارة المنتج الفعلية في السوق، وتحقق من إعادة التحليل الموسمي.</li></ul>\n<h3 id=\"sec-61\">8) التقرير المصغر</h3>\n<blockquote><p><strong>توصية مبسطة:</strong> موازنة 100 N — 40 P₂O₅ — 60 K₂O كجم/هكتار بصيغ مجزأة حسب المحصول، لا بمركب 15-15-15 وحده (يفيض P وK). تُراجع بعد تحليل الموسم القادم ونسبة العائد الفعلي.</p></blockquote>\n<h3 id=\"sec-62\">9) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">احسب منتج 20-10-10 لجرعة 80 كجم N/هكتار والمحصل P₂O₅ وK₂O منه.</li><li class=\"lvl-0\">ليه التوصية تُكتب ثم تُراجع بعد الموسم؟</li><li class=\"lvl-0\">اذكر خطأين شائعين في التسميد يرفعان التكلفة من غير عائد.</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-63\">مفاتيح الإجابات المختصرة</h2>\n<p><strong>الدرس 06.1</strong></p>\n<ol><li class=\"lvl-0\">N, P, K, Ca, Mg, S (بخلاف C, H, O).</li><li class=\"lvl-0\">N متحرك ينتقل من القديم للحديث فتظهر أعراضه قديمًا؛ الحديد ضعيف الحركة فتظهر حديثًا.</li><li class=\"lvl-0\">قانون الحد الأدنى (ليبيغ).</li></ol>\n<p><strong>الدرس 06.2</strong></p>\n<ol><li class=\"lvl-0\">100 ÷ 0.335 ≈ 299 كجم/هكتار.</li><li class=\"lvl-0\">النترات سالبة لا تمسكها الغرويات السالبة فتتغسل؛ الأمونيوم موجب مدمص.</li><li class=\"lvl-0\">غدق وقلة تهوية وبكتيريا مزيلة للنيتروجين.</li></ol>\n<p><strong>الدرس 06.3</strong></p>\n<ol><li class=\"lvl-0\">45 ÷ 0.46 ≈ 98 كجم/هكتار.</li><li class=\"lvl-0\">لأنها مستخلص قلوي يذيب фосفور الترب الجيرية بلا إذابة كربونات مضللة.</li><li class=\"lvl-0\">الموضعي يقلل تلامس الفسفور مع التربة المثبتة فترتفع كفاءته.</li></ol>\n<p><strong>الدرس 06.4</strong></p>\n<ol><li class=\"lvl-0\">100 × 1.20 = 120 mg/kg مكافئ K₂O.</li><li class=\"lvl-0\">60 ÷ 0.60 = 100 كجم/هكتار.</li><li class=\"lvl-0\">CEC منخفضة والعنصر يتحرك مع ماء الري فتضيع الجرعة الكبيرة الواحدة.</li></ol>\n<p><strong>الدرس 06.5</strong></p>\n<ol><li class=\"lvl-0\">عند قلوية عالية يترسب الحديد بصور غير ذائبة رغم وفرته الكلية.</li><li class=\"lvl-0\">مخلب Fe-EDDHA أرضيًا أو رشًا للحديد، وكبريتات/رش للزنك حسب التحليل.</li><li class=\"lvl-0\">لأن هامش البورون بين النقص والسمية ضيق جدًا بالجرعة.</li></ol>\n<p><strong>الدرس 06.6</strong></p>\n<ol><li class=\"lvl-0\">80 ÷ 0.20 = 400 كجم منتج؛ منه 40 كجم P₂O₅ و40 كجم K₂O.</li><li class=\"lvl-0\">لأن التوصية تقدير ابتدائي يُصحح بالاستجابة الفعلية وإعادة التحليل.</li><li class=\"lvl-0\">جرعة واحدة كبيرة والدورية من غير تحليل (أي إجابتين منطقيتين).</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-64\">خلاصة الوحدة</h2>\n<ul><li class=\"lvl-0\">العنصر الناقص الأشد (قانون الحد الأدنى) هو سقف الإنتاج، وأعراض نقصه تُقرأ من حركته في النبات.</li><li class=\"lvl-0\">النيتروجين المجزأ المرتبط بالري، والفسفور الموضعي في المثبت، والبوتاسيوم المفسر مع CEC — ثلاث قواعد لا تُنسى.</li><li class=\"lvl-0\">العناصر الصغرى تُعالج بالتيسير لا بالكمية العمياء.</li><li class=\"lvl-0\">التوصية حسب الدرجة والحساب والتوقيت والمكان، وتُصحح بالموسم التالي.</li></ul>\n<h2 id=\"sec-65\">مخرجات الوحدة</h2>\n<p>بعد M06 يجب أن تكون قادرًا على:</p>\n<ul><li class=\"lvl-0\">تشخيص نقص العناصر الأساسية من مكان وتوزيع الأعراض.</li><li class=\"lvl-0\">حساب جرعات N وP₂O₅ وK₂O من تركيز أي منتج سمادي.</li><li class=\"lvl-0\">اختيار صورة/طريقة التسميد المناسبة للجيري والرملية والطينية.</li><li class=\"lvl-0\">كتابة توصية سمادية مبررة بأرقام وافتراضات معلنة وقابلة للمراجعة.</li></ul>",
+      "toc": [
+        {
+          "id": "sec-2",
+          "level": 3,
+          "text": "اختصارات هذه الوحدة"
+        },
+        {
+          "id": "sec-3",
+          "level": 2,
+          "text": "لماذا هذه الوحدة؟"
+        },
+        {
+          "id": "sec-4",
+          "level": 2,
+          "text": "الدرس 06.1 — العناصر الأساسية وأعراض النقص"
+        },
+        {
+          "id": "sec-5",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-6",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-7",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-8",
+          "level": 3,
+          "text": "4) قراءة الأعراض (أمثلة إرشادية)"
+        },
+        {
+          "id": "sec-9",
+          "level": 3,
+          "text": "5) أخطاء شائعة"
+        },
+        {
+          "id": "sec-10",
+          "level": 3,
+          "text": "6) ضبط الجودة"
+        },
+        {
+          "id": "sec-11",
+          "level": 3,
+          "text": "7) التقرير المصغر"
+        },
+        {
+          "id": "sec-12",
+          "level": 3,
+          "text": "8) تقييم ذاتي"
+        },
+        {
+          "id": "sec-13",
+          "level": 2,
+          "text": "الدرس 06.2 — النيتروجين في التربة والسماد"
+        },
+        {
+          "id": "sec-14",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-15",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-16",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-17",
+          "level": 3,
+          "text": "4) الحساب"
+        },
+        {
+          "id": "sec-18",
+          "level": 3,
+          "text": "5) قراءة النتيجة"
+        },
+        {
+          "id": "sec-19",
+          "level": 3,
+          "text": "6) أخطاء شائعة"
+        },
+        {
+          "id": "sec-20",
+          "level": 3,
+          "text": "7) ضبط الجودة"
+        },
+        {
+          "id": "sec-21",
+          "level": 3,
+          "text": "8) التقرير المصغر"
+        },
+        {
+          "id": "sec-22",
+          "level": 3,
+          "text": "9) تقييم ذاتي"
+        },
+        {
+          "id": "sec-23",
+          "level": 2,
+          "text": "الدرس 06.3 — الفسفور وتثبيته في التربة"
+        },
+        {
+          "id": "sec-24",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-25",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-26",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-27",
+          "level": 3,
+          "text": "4) الحساب"
+        },
+        {
+          "id": "sec-28",
+          "level": 3,
+          "text": "5) قراءة النتيجة"
+        },
+        {
+          "id": "sec-29",
+          "level": 3,
+          "text": "6) أخطاء شائعة"
+        },
+        {
+          "id": "sec-30",
+          "level": 3,
+          "text": "7) ضبط الجودة"
+        },
+        {
+          "id": "sec-31",
+          "level": 3,
+          "text": "8) التقرير المصغر"
+        },
+        {
+          "id": "sec-32",
+          "level": 3,
+          "text": "9) تقييم ذاتي"
+        },
+        {
+          "id": "sec-33",
+          "level": 2,
+          "text": "الدرس 06.4 — البوتاسيوم والتبادل الكاتيوني"
+        },
+        {
+          "id": "sec-34",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-35",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-36",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-37",
+          "level": 3,
+          "text": "4) الحساب"
+        },
+        {
+          "id": "sec-38",
+          "level": 3,
+          "text": "5) قراءة النتيجة"
+        },
+        {
+          "id": "sec-39",
+          "level": 3,
+          "text": "6) أخطاء شائعة"
+        },
+        {
+          "id": "sec-40",
+          "level": 3,
+          "text": "7) ضبط الجودة"
+        },
+        {
+          "id": "sec-41",
+          "level": 3,
+          "text": "8) التقرير المصغر"
+        },
+        {
+          "id": "sec-42",
+          "level": 3,
+          "text": "9) تقييم ذاتي"
+        },
+        {
+          "id": "sec-43",
+          "level": 2,
+          "text": "الدرس 06.5 — العناصر الصغرى ونواقصها"
+        },
+        {
+          "id": "sec-44",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-45",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-46",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-47",
+          "level": 3,
+          "text": "4) وسائل التصحيح"
+        },
+        {
+          "id": "sec-48",
+          "level": 3,
+          "text": "5) قراءة النتيجة"
+        },
+        {
+          "id": "sec-49",
+          "level": 3,
+          "text": "6) أخطاء شائعة"
+        },
+        {
+          "id": "sec-50",
+          "level": 3,
+          "text": "7) ضبط الجودة"
+        },
+        {
+          "id": "sec-51",
+          "level": 3,
+          "text": "8) التقرير المصغر"
+        },
+        {
+          "id": "sec-52",
+          "level": 3,
+          "text": "9) تقييم ذاتي"
+        },
+        {
+          "id": "sec-53",
+          "level": 2,
+          "text": "الدرس 06.6 — من التحليل إلى توصية سمادية"
+        },
+        {
+          "id": "sec-54",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-55",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-56",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-57",
+          "level": 3,
+          "text": "4) الحساب"
+        },
+        {
+          "id": "sec-58",
+          "level": 3,
+          "text": "5) قراءة النتيجة والتوصية"
+        },
+        {
+          "id": "sec-59",
+          "level": 3,
+          "text": "6) أخطاء شائعة"
+        },
+        {
+          "id": "sec-60",
+          "level": 3,
+          "text": "7) ضبط الجودة"
+        },
+        {
+          "id": "sec-61",
+          "level": 3,
+          "text": "8) التقرير المصغر"
+        },
+        {
+          "id": "sec-62",
+          "level": 3,
+          "text": "9) تقييم ذاتي"
+        },
+        {
+          "id": "sec-63",
+          "level": 2,
+          "text": "مفاتيح الإجابات المختصرة"
+        },
+        {
+          "id": "sec-64",
+          "level": 2,
+          "text": "خلاصة الوحدة"
+        },
+        {
+          "id": "sec-65",
+          "level": 2,
+          "text": "مخرجات الوحدة"
+        }
+      ],
+      "excerpt": "M06 — خصوبة التربة وتغذية النبات بطاقة الوحدة الجزء: 1 — أساسيات علم التربة الوقت: 6 ساعات الدروس: 6 المتطلبات: M04، M05 المخرج: تميّز العناصر الأساسية وأعراض نقصها، وتفهم دورات ال…",
+      "meta": {
+        "id": "m06",
+        "title": "M06 — خصوبة التربة وتغذية النبات",
+        "part": "1",
+        "hours": "6",
+        "lessons": "6"
+      }
     },
     {
       "id": "m07",
       "title": "المادة العضوية والأحياء الدقيقة",
       "hours": 2,
       "lessons": 2,
-      "status": "soon",
+      "status": "ready",
       "partId": "p1",
-      "html": "",
-      "toc": [],
-      "excerpt": "الوحدة قيد البناء — ستُضاف قريبًا.",
-      "meta": {}
+      "html": "<h1 id=\"sec-1\">M07 — المادة العضوية والأحياء الدقيقة</h1>\n<blockquote><p><strong>بطاقة الوحدة</strong></p>\n<ul><li class=\"lvl-0\"><strong>الجزء:</strong> 1 — أساسيات علم التربة</li><li class=\"lvl-0\"><strong>الوقت:</strong> ساعتان</li><li class=\"lvl-0\"><strong>الدروس:</strong> 2</li><li class=\"lvl-0\"><strong>المتطلبات:</strong> M01، M04، M06</li><li class=\"lvl-0\"><strong>المخرج:</strong> تفهم تكوّن المادة العضوية وتحللها ونسبة C/N، ودور أحياء التربة في التغذية والبناء، وتفسّر OM منخفضة في أراضي الاستصلاح بخطة تحسين واقعية.</li></ul></blockquote>\n<h3 id=\"sec-2\">اختصارات هذه الوحدة</h3>\n<blockquote><p><strong>قاعدة:</strong> لا اختصار من غير الاسم الإنجليزي الكامل — اقرأ: الإنجليزي الكامل، الاختصار تحته، ثم الترجمة العربية.</p></blockquote>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الاسم الإنجليزي والاختصار</th><th class=\"right\">الترجمة بالعربية</th></tr></thead><tbody><tr><td class=\"right\"><strong>Organic Matter</strong><br><strong>(OM)</strong></td><td class=\"right\">المادة العضوية</td></tr><tr><td class=\"right\"><strong>Organic Carbon</strong><br><strong>(OC)</strong></td><td class=\"right\">الكربون العضوي</td></tr><tr><td class=\"right\"><strong>Carbon-to-Nitrogen Ratio</strong><br><strong>(C/N)</strong></td><td class=\"right\">نسبة الكربون إلى النيتروجين</td></tr><tr><td class=\"right\"><strong>Cation Exchange Capacity</strong><br><strong>(CEC)</strong></td><td class=\"right\">سعة التبادل الكاتيوني</td></tr><tr><td class=\"right\"><strong>Nitrogen</strong><br><strong>(N)</strong></td><td class=\"right\">النيتروجين</td></tr></tbody></table></div>\n<hr class=\"section-rule\">\n<h2 id=\"sec-3\">لماذا هذه الوحدة؟</h2>\n<p>المادة العضوية هي «روح» التربة الفيزيائية والكيميائية والحيوية معًا: تبني، تحتفظ بالماء والعناصر، وتغذّي الأحياء التي تحرّر الغذاء للنبات. وأحياء التربة هي العمال الصامتون ورا التمعدن والتثبيت وبناء التجمعات. من غيرهم التحليل الكيميائي أرقام بلا حياة.</p>\n<p><strong>قاعدة:</strong> OM المنخفضة في أراضي الاستصلاح مش «نتيجة سيئة» وبس — هي تشخيص لحالة التربة كلها وخطة تحسين لسنوات.</p>\n<hr class=\"section-rule\">\n<h2 id=\"sec-4\">الدرس 07.1 — المادة العضوية وتكوّنها ونسبة C/N</h2>\n<h3 id=\"sec-5\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">60 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">فهم مصادر المادة العضوية وتحللها ونسبة الكربون للنيتروجين</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تفسّر OM وOC وC/N وتتنبأ بأثر بقايا غنية بالكربون على النيتروجين</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">M04.5، M06.2</td></tr></tbody></table></div>\n<h3 id=\"sec-6\">2) مهمة اليوم</h3>\n<blockquote><p>أُضيف نشارة خشب (C/N حوالي 400:1) لقطعة مزروعة للتو. توقّع ما سيحدث لنيتروجين التربة في الأسابيع الأولى، واقترح إجراءً عمليًا.</p></blockquote>\n<h3 id=\"sec-7\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\">مصادر OM: بقايا محصولية وجذور وإفرازات جذرية وسماد عضوي وكائنات ميتة. تتحول لأقسام: سهلة التحلل (سكريات وبروتينات سريعة)، ومتوسطة، ودبال (Humus) ثابت نسبيًا بطيء التحلل.</li><li class=\"lvl-0\"><strong>Organic Carbon (OC) — الكربون العضوي</strong> هو الجزء الكربوني من OM ويقدَّر بوالكي-بلاك (M04.5)، وOM ≈ OC × 1.724 تقريبًا (باعتبار الكربون العضوي حوالي 58% من المادة العضوية).</li><li class=\"lvl-0\"><strong>Carbon-to-Nitrogen Ratio (C/N) — نسبة الكربون إلى النيتروجين:</strong> مؤشر سرعة التحلل؛ الميكروبات تحتاج N لبناء بروتينها أثناء استهلاك الكربون كمصدر طاقة.</li></ul>\n<h3 id=\"sec-8\">4) قراءة النتيجة (C/N)</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">C/N التقريبي</th><th class=\"right\">السلوك المتوقع</th></tr></thead><tbody><tr><td class=\"right\">أقل من 20:1</td><td class=\"right\">تمعدن صافي سريع: تحلل يحرّر نيتروجينًا متاحًا للنبات</td></tr><tr><td class=\"right\">حوالي 20–30:1</td><td class=\"right\">توازن تقريبي: تحلل يحرّر N ببطء</td></tr><tr><td class=\"right\">أكثر من 30:1 (نشارة، قش)</td><td class=\"right\">تثبيت مؤقت للنيتروجين (Immobilization): الميكروبات تستنزف النيتروجين المعدني وتنافس النبات أسابيع</td></tr></tbody></table></div>\n<ul><li class=\"lvl-0\">في مهمة اليوم: النشارة العالية C/N ستحبس النيتروجين مؤقتًا — الحل العملي: إضافة نيتروجين تعويضي محسوب، أو خلط النشارة مبكرًا قبل الزراعة بأسابيع، لا زراعة فورية على سطحها مباشرة.</li></ul>\n<h3 id=\"sec-9\">5) فوائد OM العملية (تُقاس أثرًا لا شعارًا)</h3>\n<ul><li class=\"lvl-0\">ترفع <strong>CEC</strong> واحتفاظ الماء والعناصر، وتثبّت التجمعات (WSA أعلى)، وتخزن N وS وP في صورة عضوية تتحرر تدريجيًا، وتخفف آثار صدمات الملوحة والجفاف جزئيًا.</li></ul>\n<h3 id=\"sec-10\">6) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">إضافة قش/نشارة للتو ثم زراعة وشكوى نقص N</td><td class=\"right\">تثبيت ميكروبي مؤقت قُدّر خطأً نقصَ تسميد</td></tr><tr><td class=\"right\">الحكم على OM من عينة فرنية مجففة 105°م</td><td class=\"right\">تقدير غير قياسي لا يقارن</td></tr><tr><td class=\"right\">توقع بناء OM في موسم واحد</td><td class=\"right\">الدبال يبنى على سنوات من الإضافات المنتظمة</td></tr></tbody></table></div>\n<h3 id=\"sec-11\">7) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">عينة مجففة هوائيًا مطحونة 0.5 مم لوالكي-بلاك، وبلانك كرومات لكل دفعة (M04.5).</li></ul>\n<h3 id=\"sec-12\">8) التقرير المصغر</h3>\n<blockquote><p><strong>OM منخفضة (أقل من 1%) مع إضافات عالية C/N حديثة.</strong> التوصية: نيتروجين تعويضي مؤقت حسب التحليل، وبرنامج عضوي متكرر (سماد عضوي/بقايا محصولية) مع إعادة قياس OM سنويًا — التحسن يُقاس بالموسم لا بالأسبوع.</p></blockquote>\n<h3 id=\"sec-13\">9) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">احسب OM من OC = 0.9%.</li><li class=\"lvl-0\">توقّع أثر إضافة قش (C/N 80:1) على نيتروجين محصول نامٍ.</li><li class=\"lvl-0\">اذكر فائدتين فيزيائيتين وفائدة كيميائية واحدة للمادة العضوية.</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-14\">الدرس 07.2 — أحياء التربة الدقيقة ودورها</h2>\n<h3 id=\"sec-15\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">60 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">فهم مجموعات أحياء التربة وأدوارها في التغذية والبناء</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تشرح التثبيت الحيوي والنترة والميكوريزا وتأثير الإدارة عليها</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">07.1، M06</td></tr></tbody></table></div>\n<h3 id=\"sec-16\">2) مهمة اليوم</h3>\n<blockquote><p>قطعة بقوليات لا تحتاج إلا ربع جرعة النيتروجين المعتادة، وقطعة أخرى قمح تحتاج جرعة كاملة. فسّر الفرق أحيائيًا، واذكر شرطين لكي ينجح التثبيت في الأولى.</p></blockquote>\n<h3 id=\"sec-17\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\">مجموعات رئيسية: بكتيريا (محللات وناتج نترة ومثبتة نيتروجين)، فطريات (تحلل بقايا صعبة وبناء تجمعات بخيوطها)، أكتينوميسيتات (تحلل مركبات مقاومة ورائحة التربة)، وبروتوزوا ونيماتودا (مفترسات تنظم المجموعات وتنشر N من كتلها الميكروبية).</li><li class=\"lvl-0\"><strong>Rhizobium — ريزوبيوم:</strong> بكتيريا عقدية تعيش في جذور البقوليات وتحوّل N₂ الجوي لأمونيا للنبات مقابل كربوهيدرات من النبات — شرطاها: تلقيح/وجود السلالة المناسبة للبقول، وتربة غیر شديدة الحموضة والملوحة بدرجة تعطل التعقد.</li><li class=\"lvl-0\"><strong>النترة (Nitrification):</strong> أكسدة بيولوجية للأمونيوم إلى نترات عبر بكتيريا ناتجة (أشهرها تاريخيًا Nitrosomonas وNitrobacter، وتوجد Nitrospira قادرة على العملية كاملة Comammox) — تحتاج تهوية ورطوبة وحرارة مناسبة.</li><li class=\"lvl-0\"><strong>Mycorrhiza — الميكوريزا:</strong> فطريات جذرية توسّع سطح امتصاص الجذر خاصة للفسفور قليل الحركة مقابل كربوهيدرات النبات.</li></ul>\n<h3 id=\"sec-18\">4) قراءة النتيجة والإدارة</h3>\n<ul><li class=\"lvl-0\">بقوليات موثقة العقد الجذرية النشطة (داخلها وردي اللون) تعني تثبيتًا شغالًا — لا تفرط في نيتروجين معدني يقتل التعقد.</li><li class=\"lvl-0\">حرث عميق متكرر وغسيل ومبيدات واسعة الطيف تقلل النشاط مؤقتًا؛ بقايا عضوية منتظمة وتقليل قلب عميق يبنيانه.</li><li class=\"lvl-0\">تنفس التربة CO₂ مؤشر نشاط عام: عينة طازجة مبردة تُحضَّن معمليًا — الرقم المطلق أقل أهمية من المقارنة بين معاملات بإدارة مختلفة في نفس التربة.</li></ul>\n<h3 id=\"sec-19\">5) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">تسميد نيتروجيني ثقيل للبقوليات الملقحة</td><td class=\"right\">تثبيط العقد وتوفير لا حاجة له</td></tr><tr><td class=\"right\">تعقيم/مبيد واسع ثم توقع نشاط طبيعي فوري</td><td class=\"right\">صدمة ميكروبية تحتاج أسابيع استعادة</td></tr><tr><td class=\"right\">تفسير نقص N في بقوليات من غير فحص عقد</td><td class=\"right\">قد يكون فشل تلقيح لا نقص تسميد</td></tr></tbody></table></div>\n<h3 id=\"sec-20\">6) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">العينات الحيوية تُجمع طازجة وتُبرد وتُحلَّل بسرعة — التجفيف والفرن يقتلان القياس الحيوي (عكس التحاليل الكيميائية الروتينية).</li></ul>\n<h3 id=\"sec-21\">7) التقرير المصغر</h3>\n<blockquote><p>بقوليات بعقد نشطة (وردية) — جرعة النيتروجين المعدني تُخفَّض للربع تقريبًا مع متابعة العقد. القمح يحتاج كامل جرعته مجزأة. التوصية العامة: بقايا عضوية منتظمة وتقليل قلب عميق متكرر لبناء النشاط تدريجيًا.</p></blockquote>\n<h3 id=\"sec-22\">8) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">اشرح دور الريزوبيوم وشرطي نجاحه.</li><li class=\"lvl-0\">لماذا تقلل الجرعة النيتروجينية العالية التعقد في البقوليات؟</li><li class=\"lvl-0\">ما فائدة الميكوريزا الأبرز للفسفور تحديدًا؟</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-23\">مفاتيح الإجابات المختصرة</h2>\n<p><strong>الدرس 07.1</strong></p>\n<ol><li class=\"lvl-0\">OM = 0.9 × 1.724 ≈ 1.55%.</li><li class=\"lvl-0\">تثبيت ميكروبي مؤقت للنيتروجين المعدني لأسابيع حتى ينخفض C/N بالتحلل.</li><li class=\"lvl-0\">فيزيائية: بناء واحتفاظ ماء أفضل. كيميائية: CEC وتبادل عناصر أعلى.</li></ol>\n<p><strong>الدرس 07.2</strong></p>\n<ol><li class=\"lvl-0\">العقد البقولية بالريزوبيوم تحوّل N₂ الجوي لأمونيا بشرط سلالة مناسبة ووسط غير قاتل.</li><li class=\"lvl-0\">النيتروجين المعدني الوفير يغني النبات فيوقف الاستثمار بالعقد.</li><li class=\"lvl-0\">توسيع سطح الامتصاص للفسفور قليل الحركة حول الجذر.</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-24\">خلاصة الوحدة</h2>\n<ul><li class=\"lvl-0\">OM وC/N يفسران سرعة تحرر الغذاء لا كميته الكلية فقط.</li><li class=\"lvl-0\">الأحياء الدقيقة هي محرك التمعدن والتثبيت والنترة والبناء — إدارتها جزء من التوصية.</li><li class=\"lvl-0\">التحسن العضوي والحيوي تراكمي عبر المواسم ويُقاس بإعادة التحليل لا بالانطباع.</li></ul>\n<h2 id=\"sec-25\">مخرجات الوحدة</h2>\n<p>بعد M07 يجب أن تكون قادرًا على:</p>\n<ul><li class=\"lvl-0\">حساب OM من OC وتفسير نسبة C/N وأثرها على النيتروجين المعدني.</li><li class=\"lvl-0\">شرح أدوار البكتيريا والفطريات والريزوبيوم والميكوريزا.</li><li class=\"lvl-0\">وضع خطة تحسين عضوي وحيوي واقعية لأرض استصلاح فقيرة.</li></ul>",
+      "toc": [
+        {
+          "id": "sec-2",
+          "level": 3,
+          "text": "اختصارات هذه الوحدة"
+        },
+        {
+          "id": "sec-3",
+          "level": 2,
+          "text": "لماذا هذه الوحدة؟"
+        },
+        {
+          "id": "sec-4",
+          "level": 2,
+          "text": "الدرس 07.1 — المادة العضوية وتكوّنها ونسبة C/N"
+        },
+        {
+          "id": "sec-5",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-6",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-7",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-8",
+          "level": 3,
+          "text": "4) قراءة النتيجة (C/N)"
+        },
+        {
+          "id": "sec-9",
+          "level": 3,
+          "text": "5) فوائد OM العملية (تُقاس أثرًا لا شعارًا)"
+        },
+        {
+          "id": "sec-10",
+          "level": 3,
+          "text": "6) أخطاء شائعة"
+        },
+        {
+          "id": "sec-11",
+          "level": 3,
+          "text": "7) ضبط الجودة"
+        },
+        {
+          "id": "sec-12",
+          "level": 3,
+          "text": "8) التقرير المصغر"
+        },
+        {
+          "id": "sec-13",
+          "level": 3,
+          "text": "9) تقييم ذاتي"
+        },
+        {
+          "id": "sec-14",
+          "level": 2,
+          "text": "الدرس 07.2 — أحياء التربة الدقيقة ودورها"
+        },
+        {
+          "id": "sec-15",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-16",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-17",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-18",
+          "level": 3,
+          "text": "4) قراءة النتيجة والإدارة"
+        },
+        {
+          "id": "sec-19",
+          "level": 3,
+          "text": "5) أخطاء شائعة"
+        },
+        {
+          "id": "sec-20",
+          "level": 3,
+          "text": "6) ضبط الجودة"
+        },
+        {
+          "id": "sec-21",
+          "level": 3,
+          "text": "7) التقرير المصغر"
+        },
+        {
+          "id": "sec-22",
+          "level": 3,
+          "text": "8) تقييم ذاتي"
+        },
+        {
+          "id": "sec-23",
+          "level": 2,
+          "text": "مفاتيح الإجابات المختصرة"
+        },
+        {
+          "id": "sec-24",
+          "level": 2,
+          "text": "خلاصة الوحدة"
+        },
+        {
+          "id": "sec-25",
+          "level": 2,
+          "text": "مخرجات الوحدة"
+        }
+      ],
+      "excerpt": "M07 — المادة العضوية والأحياء الدقيقة بطاقة الوحدة الجزء: 1 — أساسيات علم التربة الوقت: ساعتان الدروس: 2 المتطلبات: M01، M04، M06 المخرج: تفهم تكوّن المادة العضوية وتحللها ونسبة C/…",
+      "meta": {
+        "id": "m07",
+        "title": "M07 — المادة العضوية والأحياء الدقيقة",
+        "part": "1",
+        "hours": "2",
+        "lessons": "2"
+      }
     },
     {
       "id": "m08",
       "title": "تصنيف التربة ومسحها",
       "hours": 2,
       "lessons": 2,
-      "status": "soon",
+      "status": "ready",
       "partId": "p1",
-      "html": "",
-      "toc": [],
-      "excerpt": "الوحدة قيد البناء — ستُضاف قريبًا.",
-      "meta": {}
+      "html": "<h1 id=\"sec-1\">M08 — تصنيف التربة ومسحها</h1>\n<blockquote><p><strong>بطاقة الوحدة</strong></p>\n<ul><li class=\"lvl-0\"><strong>الجزء:</strong> 1 — أساسيات علم التربة</li><li class=\"lvl-0\"><strong>الوقت:</strong> ساعتان</li><li class=\"lvl-0\"><strong>الدروس:</strong> 2</li><li class=\"lvl-0\"><strong>المتطلبات:</strong> M01، M02، M03</li><li class=\"lvl-0\"><strong>المخرج:</strong> تصنّف تربة بنظام USDA من آفاقها التشخيصية، وتقرأ خريطة مسح تربة وتستخدمها في تخطيط أخذ العينات.</li></ul></blockquote>\n<h3 id=\"sec-2\">اختصارات هذه الوحدة</h3>\n<blockquote><p><strong>قاعدة:</strong> لا اختصار من غير الاسم الإنجليزي الكامل — اقرأ: الإنجليزي الكامل، الاختصار تحته، ثم الترجمة العربية.</p></blockquote>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الاسم الإنجليزي والاختصار</th><th class=\"right\">الترجمة بالعربية</th></tr></thead><tbody><tr><td class=\"right\"><strong>United States Department of Agriculture</strong><br><strong>(USDA)</strong></td><td class=\"right\">وزارة الزراعة الأمريكية (نظام التصنيف)</td></tr><tr><td class=\"right\"><strong>Organic Matter</strong><br><strong>(OM)</strong></td><td class=\"right\">المادة العضوية</td></tr><tr><td class=\"right\"><strong>Calcium Carbonate</strong><br><strong>(CaCO3)</strong></td><td class=\"right\">كربونات الكالسيوم</td></tr><tr><td class=\"right\"><strong>Electrical Conductivity</strong><br><strong>(EC)</strong></td><td class=\"right\">التوصيل الكهربائي</td></tr><tr><td class=\"right\"><strong>Cation Exchange Capacity</strong><br><strong>(CEC)</strong></td><td class=\"right\">سعة التبادل الكاتيوني</td></tr></tbody></table></div>\n<hr class=\"section-rule\">\n<h2 id=\"sec-3\">لماذا هذه الوحدة؟</h2>\n<p>التصنيف هو «الاسم الرسمي» للتربة الذي يلخّص تاريخها وخصائصها في كلمة واحدة مفهومة عالميًا، والمسح هو رسمها على الخريطة. الأخصائي اللي يعرف يصنّف ويقرأ خريطة مسح بيخطط عيناته صح من أول مرة، بدل ما يكتشف التباين بعد التحليل.</p>\n<p><strong>قاعدة:</strong> الاسم التصنيفي اختصار لقصة التربة — لا تحفظه، اشتقّه من الآفاق التشخيصية.</p>\n<hr class=\"section-rule\">\n<h2 id=\"sec-4\">الدرس 08.1 — مبادئ تصنيف التربة (USDA)</h2>\n<h3 id=\"sec-5\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">60 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">فهم هرمية تصنيف USDA والآفاق التشخيصية</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تصنف عينة موصوفة لرتبة محتملة مع تعليل بالآفاق</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">M01.3</td></tr></tbody></table></div>\n<h3 id=\"sec-6\">2) مهمة اليوم</h3>\n<blockquote><p>قطاع رملي جيري حديث بلا أفق B واضح وملوحة سطحية خفيفة، وقطاع طيني غائر متشقق صيفًا ومنتفخ شتاءً. اقترح رتبة محتملة لكل منهما وعلل بالآفاق.</p></blockquote>\n<h3 id=\"sec-7\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\">هرمية التصنيف من الأعم إلى الأخص: <strong>Order (الرتبة)</strong> ← Suborder ← Great Group ← Subgroup ← Family ← Series (السلسلة، الوحدة الأساسية في المسح التفصيلي).</li><li class=\"lvl-0\">التصنيف يُبنى على <strong>آفاق تشخيصية (Diagnostic Horizons)</strong> وخصائص مقاسة بحدود كمية (سمك، محتوى طين، كربونات، ملوحة، تشقق...) — مش على الانطباع.</li><li class=\"lvl-0\">الرتب الاثنتا عشرة: Entisols حديثة بلا تطور، Inceptisols شابة ببداية تطور، Aridisols صحراوية جافة، Vertisols طينية متشققة منتفخة، Mollisols غنية عضويًا داكنة السطح، Alfisols حولية معتدلة، Ultisols شديدة التجوية الحمضية، Oxisols مدارية قديمة البناء متأكسدة، Spodosols رمادية تحت صنوبرية رطبة، Histosols عضوية (ترب عضوية/خثية)، Andisols بركانية الرماد، Gelisols متجمدة دائمة.</li><li class=\"lvl-0\">في سياق مصر الاستصلاحي والدلتا: الطمي الطيني الغائر غالبًا Vertisol-leaning أو حديثة Entisol/Inceptisol حسب العمق، وأراضي الصحاري الجيرية غالبًا Aridisol/Entisol — حدّد بالآفاق المقاسة لا بالتوقع الجغرافي.</li></ul>\n<h3 id=\"sec-8\">4) مثال تصنيفي مبسط</h3>\n<ul><li class=\"lvl-0\">القطاع الثاني في المهمة (طين يتورم ويتشقق) = خصائص Vertisol واضحة (طين منتفخ + شقوق).</li><li class=\"lvl-0\">الأول (رمل جيري بلا B واضح) = Entisol حديثة غلبت فيها المادة الأم على التطور، مع ملاحظة الجفاف كدليل Aridisol محتمل — الحسم يحتاج قياسات رطوبة وآفاق مقاسة.</li></ul>\n<h3 id=\"sec-9\">5) قراءة النتيجة</h3>\n<ul><li class=\"lvl-0\">الرتبة تخبرك بالسلوك المتوقع (صرف، ثبات بناء، حساسية) قبل أي تحليل كيميائي مفصّل — لكنها لا تغني عن التحليل الرقمي للتوصية.</li></ul>\n<h3 id=\"sec-10\">6) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">تصنيف من اللون وحده</td><td class=\"right\">خلط ترب متشابهة الشكل مختلفة السلوك</td></tr><tr><td class=\"right\">نسخ اسم تصنيفي من خريطة قديمة بلا تحقق حقلي</td><td class=\"right\">وحدات خريطة منتهية أو متغيرة بالاستصلاح</td></tr></tbody></table></div>\n<h3 id=\"sec-11\">7) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">وصف آفاق موحد بالمصطلحات القياسية (لون مونسل، قوام، بناء، حدود) قبل أي اسم تصنيفي.</li></ul>\n<h3 id=\"sec-12\">8) التقرير المصغر</h3>\n<blockquote><p>القطاع الطيني المتشقق: رتبة محتملة Vertisol لخصائص الانتفاخ والتشقق والطين العالي. القطاع الرملي الجيري الحديث: Entisol (مع احتمال Aridisol) لغياب أفق تطور واضح — يُحسم بقياسات إضافية موثقة.</p></blockquote>\n<h3 id=\"sec-13\">9) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">رتّب مستويات التصنيف من الأعم للأخص.</li><li class=\"lvl-0\">قطاع بلا B واضح على مادة أم رملية: أي رتبة مرشحة؟</li><li class=\"lvl-0\">ما الفرق بين التصنيف والمسح في جملة واحدة؟</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-14\">الدرس 08.2 — مسح التربة وخرائطها</h2>\n<h3 id=\"sec-15\">1) بطاقة الجلسة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البند</th><th class=\"right\">التفاصيل</th></tr></thead><tbody><tr><td class=\"right\">الوقت</td><td class=\"right\">60 دقيقة</td></tr><tr><td class=\"right\">الهدف</td><td class=\"right\">قراءة خريطة مسح التربة واستخدامها في تخطيط العينات</td></tr><tr><td class=\"right\">المخرج</td><td class=\"right\">تستخرج من الخريطة وحدات المسح وتخطط عينات وقطاعات لكل وحدة</td></tr><tr><td class=\"right\">المتطلبات</td><td class=\"right\">08.1، M00.2</td></tr></tbody></table></div>\n<h3 id=\"sec-16\">2) مهمة اليوم</h3>\n<blockquote><p>خريطة مسح لمزرعة 200 فدان فيها 3 وحدات خرائط (Map Units): لوم رملي جيري شمالًا، طميية وسطًا، وسبخة ملحية جنوبًا. خطط أخذ العينات التحليلية للمزرعة باستخدام الخريطة.</p></blockquote>\n<h3 id=\"sec-17\">3) الأساس النظري</h3>\n<ul><li class=\"lvl-0\"><strong>Soil Survey — مسح التربة:</strong> دراسة منهجية للتربة في منطقة ما بحفر قطاعات موصوفة وتحليلها ورسم توزيعها على خريطة بمقياس مناسب.</li><li class=\"lvl-0\"><strong>Map Unit — وحدة الخريطة:</strong> أصغر مساحة مرسومة بنفس التركيب التصنيفي والسلوكي المتوقع (وقد تضم اختلافات صغيرة معروفة موثقة في دليل الخريطة).</li><li class=\"lvl-0\">مقاييس المسح: استطلاعي واسع النطاق للتخطيط الإقليمي، وتفصيلي لمشروع أو مزرعة (قطاعات وعينات أكثر لكل مساحة).</li><li class=\"lvl-0\"><strong>Soil Series — سلسلة التربة:</strong> مجموعة قطاعات متطابقة في الآفاق والخواص الجوهرية ومختلفة غالبًا في القوام السطحي — هي اسم الوحدة التطبيقية في الخرائط التفصيلية.</li></ul>\n<h3 id=\"sec-18\">4) خطة عملية من الخريطة</h3>\n<ol><li class=\"lvl-0\">رقّم وحدات الخريطة الثلاث وحسب مساحة كل منها.</li><li class=\"lvl-0\">لكل وحدة: قطاع وصفي واحد على الأقل + عينات مركبة بكثافة تناسب مساحتها وهدف التحليل (خصوبة/ملوحة/تصميم ري).</li><li class=\"lvl-0\">لا تخلط عينات الوحدات المختلفة في عينة واحدة أبدًا (نفس قاعدة M00 الطبقية هنا على مستوى الخريطة).</li><li class=\"lvl-0\">سجّل إحداثيات القطاعات والعينات على الخريطة نفسها لتكون قابلة لإعادة الزيارة والمقارنة الموسمية.</li></ol>\n<h3 id=\"sec-19\">5) قراءة النتيجة</h3>\n<ul><li class=\"lvl-0\">الخريطة تنبؤ منظم لا حقيقة مطلقة: حدود الوحدات تقريبية بين القطاعات، والتحقق الحقلي قبل الاستثمار الكبير واجب.</li><li class=\"lvl-0\">اختلاف توقع الخريطة عن واقع حفرة بعينها معلومة جديدة تُحدث الخريطة محليًا، مش خطأ يُخفى.</li></ul>\n<h3 id=\"sec-20\">6) أخطاء شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">النتيجة</th></tr></thead><tbody><tr><td class=\"right\">تخطيط عينات من غير خريطة في مساحة متباينة</td><td class=\"right\">متوسط مضلل يخفي السبخة مثلًا</td></tr><tr><td class=\"right\">تجاهل دليل الخريطة وقراءة الألوان فقط</td><td class=\"right\">توصية على وحدة غير مفهومة التركيب</td></tr></tbody></table></div>\n<h3 id=\"sec-21\">7) ضبط الجودة</h3>\n<ul><li class=\"lvl-0\">مراجعة حدود الوحدات حقليًا بمسبار/أوجر قبل الحفر العميق، وتوثيق كل قطع بالصور والإحداثيات.</li></ul>\n<h3 id=\"sec-22\">8) التقرير المصغر</h3>\n<blockquote><p><strong>خطة مسح المزرعة (200 فدان، 3 وحدات):</strong> قطاع وصفي لكل وحدة، عينات خصوبة مركبة لكل 5 أفدنة داخل كل وحدة منفصلة، وعينات ملوحة بأعماق منفصلة للسبخة الجنوبية مع خريطة إحداثيات لكل نقطة.</p></blockquote>\n<h3 id=\"sec-23\">9) تقييم ذاتي</h3>\n<ol><li class=\"lvl-0\">ما وحدة الخريطة ومتى تضم اختلافات مقبولة؟</li><li class=\"lvl-0\">كيف تختلف كثافة قطاعات المسح الاستطلاعي عن التفصيلي؟</li><li class=\"lvl-0\">خطط باختصار عينات مزرعة 100 فدان بوحدتين (طميية 70 + رملية 30).</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-24\">مفاتيح الإجابات المختصرة</h2>\n<p><strong>الدرس 08.1</strong></p>\n<ol><li class=\"lvl-0\">رتبة ← تحت رتبة ← مجموعة عظمى ← مجموعة فرعية ← عائلة ← سلسلة.</li><li class=\"lvl-0\">Entisol غالبًا (تطور بدائي لغياب B واضح) — تُحسم بالقياسات.</li><li class=\"lvl-0\">التصنيف يسمي التربة، والمسح يرسم توزيعها المكاني.</li></ol>\n<p><strong>الدرس 08.2</strong></p>\n<ol><li class=\"lvl-0\">أصغر مساحة مرسومة بتركيب تصنيفي وسلوك متوقع واحد في حدود دليل الخريطة.</li><li class=\"lvl-0\">الاستطلاعي أقل كثافة لاتساع المساحة، والتفصيلي أعلى كثافة لمشروع محدد.</li><li class=\"lvl-0\">قطاع لكل وحدة + مركبة لكل 5 أفدنة منفصلة داخل كل وحدة (طميية 14 + رملية 6 = 20 عينة خصوبة) مع أعماق ملوحة عند الحاجة.</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-25\">خلاصة الوحدة</h2>\n<ul><li class=\"lvl-0\">التصنيف اشتقاق من آفاق مقاسة بحدود كمية، والمسح هو رسم هذا التصنيف على الأرض.</li><li class=\"lvl-0\">وحدات الخريطة هي طبقات أخذ العينات الأولى في أي مشروع كبير.</li><li class=\"lvl-0\">الاسم التصنيفي بداية الفهم، والتحليل الرقمي هو الحكم النهائي للتوصية.</li></ul>\n<h2 id=\"sec-26\">مخرجات الوحدة</h2>\n<p>بعد M08 يجب أن تكون قادرًا على:</p>\n<ul><li class=\"lvl-0\">تصنيف قطاع موصوف لرتبة USDA محتملة مع تعليل بالآفاق التشخيصية.</li><li class=\"lvl-0\">قراءة خريطة مسح واستخراج وحداتها ومساحاتها.</li><li class=\"lvl-0\">تخطيط عينات وقطاعات مسح على أساس وحدات الخريطة لا على التوزيع العشوائي.</li></ul>",
+      "toc": [
+        {
+          "id": "sec-2",
+          "level": 3,
+          "text": "اختصارات هذه الوحدة"
+        },
+        {
+          "id": "sec-3",
+          "level": 2,
+          "text": "لماذا هذه الوحدة؟"
+        },
+        {
+          "id": "sec-4",
+          "level": 2,
+          "text": "الدرس 08.1 — مبادئ تصنيف التربة (USDA)"
+        },
+        {
+          "id": "sec-5",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-6",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-7",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-8",
+          "level": 3,
+          "text": "4) مثال تصنيفي مبسط"
+        },
+        {
+          "id": "sec-9",
+          "level": 3,
+          "text": "5) قراءة النتيجة"
+        },
+        {
+          "id": "sec-10",
+          "level": 3,
+          "text": "6) أخطاء شائعة"
+        },
+        {
+          "id": "sec-11",
+          "level": 3,
+          "text": "7) ضبط الجودة"
+        },
+        {
+          "id": "sec-12",
+          "level": 3,
+          "text": "8) التقرير المصغر"
+        },
+        {
+          "id": "sec-13",
+          "level": 3,
+          "text": "9) تقييم ذاتي"
+        },
+        {
+          "id": "sec-14",
+          "level": 2,
+          "text": "الدرس 08.2 — مسح التربة وخرائطها"
+        },
+        {
+          "id": "sec-15",
+          "level": 3,
+          "text": "1) بطاقة الجلسة"
+        },
+        {
+          "id": "sec-16",
+          "level": 3,
+          "text": "2) مهمة اليوم"
+        },
+        {
+          "id": "sec-17",
+          "level": 3,
+          "text": "3) الأساس النظري"
+        },
+        {
+          "id": "sec-18",
+          "level": 3,
+          "text": "4) خطة عملية من الخريطة"
+        },
+        {
+          "id": "sec-19",
+          "level": 3,
+          "text": "5) قراءة النتيجة"
+        },
+        {
+          "id": "sec-20",
+          "level": 3,
+          "text": "6) أخطاء شائعة"
+        },
+        {
+          "id": "sec-21",
+          "level": 3,
+          "text": "7) ضبط الجودة"
+        },
+        {
+          "id": "sec-22",
+          "level": 3,
+          "text": "8) التقرير المصغر"
+        },
+        {
+          "id": "sec-23",
+          "level": 3,
+          "text": "9) تقييم ذاتي"
+        },
+        {
+          "id": "sec-24",
+          "level": 2,
+          "text": "مفاتيح الإجابات المختصرة"
+        },
+        {
+          "id": "sec-25",
+          "level": 2,
+          "text": "خلاصة الوحدة"
+        },
+        {
+          "id": "sec-26",
+          "level": 2,
+          "text": "مخرجات الوحدة"
+        }
+      ],
+      "excerpt": "M08 — تصنيف التربة ومسحها بطاقة الوحدة الجزء: 1 — أساسيات علم التربة الوقت: ساعتان الدروس: 2 المتطلبات: M01، M02، M03 المخرج: تصنّف تربة بنظام USDA من آفاقها التشخيصية، وتقرأ خريطة…",
+      "meta": {
+        "id": "m08",
+        "title": "M08 — تصنيف التربة ومسحها",
+        "part": "1",
+        "hours": "2",
+        "lessons": "2"
+      }
     },
     {
       "id": "m09",
@@ -2148,8 +3258,8 @@ window.COURSE = {
     }
   ],
   "stats": {
-    "ready": 5,
-    "soon": 29
+    "ready": 10,
+    "soon": 24
   },
   "basicsHtml": "<h1 id=\"sec-1\">صندوق الأساسيات — اللغة والحساب قبل التحليل</h1>\n<blockquote><p><strong>بطاقة الفصل</strong></p>\n<ul><li class=\"lvl-0\"><strong>لمن؟</strong> لمن يبدأ من الصفر، أو نسِي الرياضيات والكيمياء الأساسية.</li><li class=\"lvl-0\"><strong>الوقت:</strong> 4–5 ساعات قراءة وتدريب.</li><li class=\"lvl-0\"><strong>المتطلبات:</strong> لا شيء.</li><li class=\"lvl-0\"><strong>المخرج:</strong> تقرأ وحدات تقرير التربة، وتحوّل بينها، وتحسب تركيزًا وكثافة ومسامية ومتوسطًا، وتفهم pH وEC وSAR، وتقرأ ورقة تحليل دون أن تخدعك الأرقام.</li></ul></blockquote>\n<h2 id=\"sec-2\">كيف تستخدم هذا الفصل؟</h2>\n<p>هذا الفصل ليس وحدة تُحفظ، بل <strong>صندوق أدوات</strong>. اقرأه مرة كاملة، ثم ارجع إليه كلما قابلت وحدة أو رقمًا غير واضح. كل قسم فيه:</p>\n<ul><li class=\"lvl-0\"><strong>الفكرة ببساطة:</strong> تشبيه من الحياة.</li><li class=\"lvl-0\"><strong>القاعدة:</strong> المعادلة أو التحويل.</li><li class=\"lvl-0\"><strong>مثال محلول:</strong> خطوة بخطوة.</li><li class=\"lvl-0\"><strong>خطأ شائع:</strong> ما يفعله معظم المبتدئين.</li></ul>\n<blockquote><p><strong>قاعدة ذهبية:</strong> لا تحفظ النتيجة، احفظ <strong>طريقة الوصول</strong> إليها. في المعمل تتغير الأرقام كل يوم، لكن القانون لا يتغير.</p></blockquote>\n<hr class=\"section-rule\">\n<h2 id=\"sec-3\">1) خريطة المهارات: ماذا تحتاج قبل أول تحليل؟</h2>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">المهارة</th><th class=\"right\">لماذا تحتاجها؟</th><th class=\"right\">أين تُستخدم؟</th></tr></thead><tbody><tr><td class=\"right\">قراءة الوحدات</td><td class=\"right\">لأن 1% ليست 1 ppm</td><td class=\"right\">كل تقرير</td></tr><tr><td class=\"right\">النسبة والتناسب</td><td class=\"right\">لحساب العينة والمحلول</td><td class=\"right\">التحاليل والحسابات</td></tr><tr><td class=\"right\">الكثافة والمسامية</td><td class=\"right\">لفهم الماء والهواء والانضغاط</td><td class=\"right\">M03، M05، M11</td></tr><tr><td class=\"right\">pH وEC</td><td class=\"right\">لتفسير الحموضة والملوحة</td><td class=\"right\">M04، M16، M17</td></tr><tr><td class=\"right\">قراءة جدول نتائج</td><td class=\"right\">لتمييز الرقم من التفسير</td><td class=\"right\">M25، M26</td></tr><tr><td class=\"right\">السلامة والدقة</td><td class=\"right\">لأن خطأ 1 مل قد يفسد نتيجة</td><td class=\"right\">كل جلسة معمل</td></tr></tbody></table></div>\n<hr class=\"section-rule\">\n<h2 id=\"sec-4\">2) المادة والقياس: من الذرة إلى الفدان</h2>\n<h3 id=\"sec-5\">2.1 مما تتكون التربة؟</h3>\n<p>تخيل كوبًا من التربة. لو نظرت إليه بمجهر، ستجد:</p>\n<ul><li class=\"lvl-0\"><strong>حبيبات معدنية:</strong> رمل (كبير نسبيًا)، سلت (متوسط)، طين (صغير جدًا).</li><li class=\"lvl-0\"><strong>ماء:</strong> يملأ جزءًا من الفراغات، ويحمل الأملاح والعناصر.</li><li class=\"lvl-0\"><strong>هواء:</strong> يملأ الفراغات غير المملوءة بالماء.</li><li class=\"lvl-0\"><strong>مادة عضوية:</strong> بقايا نباتات وكائنات متحللة.</li><li class=\"lvl-0\"><strong>كائنات حية:</strong> بكتيريا وفطريات ودود وديدان.</li></ul>\n<p><strong>تشبيه:</strong> الإسفنجة. الحبيبات هي جسم الإسفنجة، والفراغات هي الثقوب. لو ملأت الثقوب ماءً، طردت الهواء، ولو ضغطت الإسفنجة، صغرت الثقوب. هذا هو جوهر الفيزياء: <strong>المسامية</strong> و<strong>التهوية</strong>.</p>\n<h3 id=\"sec-6\">2.2 الكميات الأساسية</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الكمية</th><th class=\"right\">معناها</th><th class=\"right\">وحدة شائعة</th></tr></thead><tbody><tr><td class=\"right\">الكتلة (Mass)</td><td class=\"right\">كمية المادة</td><td class=\"right\">جرام (g)، كيلوجرام (kg)</td></tr><tr><td class=\"right\">الحجم (Volume)</td><td class=\"right\">الحيز الذي تشغله</td><td class=\"right\">سم³، مل، لتر، م³</td></tr><tr><td class=\"right\">الطول</td><td class=\"right\">المسافة</td><td class=\"right\">سم، مم، ميكرومتر (µm)</td></tr><tr><td class=\"right\">التركيز</td><td class=\"right\">كمية المادة في حجم/كتلة</td><td class=\"right\">%، ppm، mg/L</td></tr><tr><td class=\"right\">الشحنة</td><td class=\"right\">قدرة الأيون على الارتباط</td><td class=\"right\">meq، cmol</td></tr><tr><td class=\"right\">الضغط/الشد</td><td class=\"right\">قوة سحب الماء</td><td class=\"right\">bar، kPa، MPa</td></tr><tr><td class=\"right\">التوصيل الكهربي</td><td class=\"right\">قدرة المحلول على توصيل الكهرباء</td><td class=\"right\">dS/m، µS/cm</td></tr></tbody></table></div>\n<h3 id=\"sec-7\">2.3 البادئات: لماذا 1 مم = 0.001 م؟</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">البادئة</th><th class=\"right\">الرمز</th><th class=\"right\">المعنى</th><th class=\"right\">مثال</th></tr></thead><tbody><tr><td class=\"right\">كيلو</td><td class=\"right\">k</td><td class=\"right\">× 1000</td><td class=\"right\">1 كم = 1000 م</td></tr><tr><td class=\"right\">سنتي</td><td class=\"right\">c</td><td class=\"right\">÷ 100</td><td class=\"right\">1 سم = 0.01 م</td></tr><tr><td class=\"right\">ملي</td><td class=\"right\">m</td><td class=\"right\">÷ 1000</td><td class=\"right\">1 مم = 0.001 م</td></tr><tr><td class=\"right\">ميكرو</td><td class=\"right\">µ</td><td class=\"right\">÷ 1,000,000</td><td class=\"right\">1 µm = 0.001 مم</td></tr><tr><td class=\"right\">نانو</td><td class=\"right\">n</td><td class=\"right\">÷ 1,000,000,000</td><td class=\"right\">1 nm = 0.001 µm</td></tr></tbody></table></div>\n<p><strong>مثال:</strong> قطر حبيبة الطين أقل من 0.002 مم = <strong>2 ميكرومتر</strong>. شعرة الإنسان سمكها نحو 70 ميكرومترًا، أي أن حبيبة الطين أصغر من شعرة بـ 35 مرة تقريبًا.</p>\n<h3 id=\"sec-8\">2.4 الأرقام الصغيرة جدًا</h3>\n<p>بدل كتابة أصفار كثيرة، استخدم الأسس:</p>\n<pre class=\"code-block\"><code class=\"language-text\">0.002 = 2 × 10⁻³\n0.000001 = 1 × 10⁻⁶\n12,000 = 1.2 × 10⁴</code></pre>\n<p>هذه الطريقة تمنعك من عدّ الأصفار خطأً، وهي لغة التقارير العلمية.</p>\n<hr class=\"section-rule\">\n<h2 id=\"sec-9\">3) وحدات تقرير التربة: الدليل الكامل</h2>\n<h3 id=\"sec-10\">3.1 النسبة المئوية (%)</h3>\n<p><strong>1% تعني 1 جزء في 100.</strong></p>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">من</th><th class=\"right\">إلى</th><th class=\"right\">اضرب في</th></tr></thead><tbody><tr><td class=\"right\">%</td><td class=\"right\">g/kg</td><td class=\"right\">10</td></tr><tr><td class=\"right\">%</td><td class=\"right\">mg/kg</td><td class=\"right\">10,000</td></tr><tr><td class=\"right\">g/kg</td><td class=\"right\">%</td><td class=\"right\">0.1</td></tr><tr><td class=\"right\">mg/kg</td><td class=\"right\">%</td><td class=\"right\">0.0001</td></tr></tbody></table></div>\n<p><strong>مثال:</strong> مادة عضوية 0.8% = <strong>8 g/kg</strong> = <strong>8000 mg/kg</strong>.</p>\n<blockquote><p><strong>خطأ شائع:</strong> قراءة 0.8% كأنها 0.8 g/kg. الفرق عشرة أضعاف.</p></blockquote>\n<h3 id=\"sec-11\">3.2 جزء في المليون (ppm)</h3>\n<p><strong>1 ppm = 1 ملليجرام لكل كيلوجرام (mg/kg) في التربة.</strong> <strong>1 ppm = 1 ملليجرام لكل لتر (mg/L) في الماء</strong> (تقريبًا، للمحاليل المخففة).</p>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">من</th><th class=\"right\">إلى</th><th class=\"right\">القاعدة</th></tr></thead><tbody><tr><td class=\"right\">ppm</td><td class=\"right\">mg/kg</td><td class=\"right\">نفس الرقم</td></tr><tr><td class=\"right\">ppm</td><td class=\"right\">mg/L (ماء)</td><td class=\"right\">نفس الرقم تقريبًا</td></tr><tr><td class=\"right\">ppm</td><td class=\"right\">%</td><td class=\"right\">÷ 10,000</td></tr><tr><td class=\"right\">%</td><td class=\"right\">ppm</td><td class=\"right\">× 10,000</td></tr></tbody></table></div>\n<p><strong>مثال:</strong> فسفور متاح 12 ppm = <strong>12 mg/kg</strong>. لو أردت معرفة كميته في فدان: تحتاج كتلة التربة أولًا (القسم 5).</p>\n<h3 id=\"sec-12\">3.3 الميلي مكافئ وcmol</h3>\n<p>هذه الوحدة تقيس <strong>الشحنة</strong>، لا الوزن. تُستخدم في CEC والقواعد المتبادلة.</p>\n<pre class=\"code-block\"><code class=\"language-text\">1 meq/100g = 1 cmol(+) / kg</code></pre>\n<p><strong>مثال:</strong> CEC = 25 meq/100g = <strong>25 cmol(+)/kg</strong>.</p>\n<blockquote><p>لا تحوّل meq إلى mg دون معرفة العنصر ووزنه المكافئ. لكل أيون معامل مختلف.</p></blockquote>\n<h3 id=\"sec-13\">3.4 التوصيل الكهربي — Electrical Conductivity (EC)</h3>\n<p>يقيس تركيز الأملاح الذائبة عن طريق قدرة المحلول على توصيل الكهرباء.</p>\n<pre class=\"code-block\"><code class=\"language-text\">1 dS/m = 1 mmho/cm = 1000 µS/cm\n1 µS/cm = 0.001 dS/m</code></pre>\n<p><strong>مثال:</strong> EC = 2.4 dS/m = <strong>2400 µS/cm</strong>.</p>\n<h3 id=\"sec-14\">3.5 الضغط والشد المائي</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الوحدة</th><th class=\"right\">التحويل</th></tr></thead><tbody><tr><td class=\"right\">1 bar</td><td class=\"right\">100 kPa</td></tr><tr><td class=\"right\">1 MPa</td><td class=\"right\">10 bar = 1000 kPa</td></tr><tr><td class=\"right\">1 atm</td><td class=\"right\">101.3 kPa تقريبًا</td></tr></tbody></table></div>\n<p><strong>السعة الحقلية — Field Capacity (FC):</strong> عند شد نحو <strong>−33 kPa</strong> (0.33 bar). <strong>نقطة الذبول — Permanent Wilting Point (PWP):</strong> عند شد نحو <strong>−1500 kPa</strong> (15 bar).</p>\n<blockquote><p>كلما زاد الشد، تمسك التربة بالماء أقوى، ويصعب على الجذر سحبه.</p></blockquote>\n<h3 id=\"sec-15\">3.6 الفدان والماء: أرقام يجب أن تحفظها</h3>\n<pre class=\"code-block\"><code class=\"language-text\">1 فدان = 4200 م²\n1 م³ = 1000 لتر\n1 مم ماء على فدان = 4.2 م³\n1 م³/فدان = 0.238 مم</code></pre>\n<p><strong>مثال 1:</strong> رية 30 مم = 30 × 4.2 = <strong>126 م³/فدان</strong>.</p>\n<p><strong>مثال 2:</strong> خزان 500 م³ يروي فدانًا بعمق = 500 ÷ 4.2 = <strong>119 مم</strong>.</p>\n<p><strong>مثال 3:</strong> استهلاك 60 م³/فدان = 60 × 0.238 = <strong>14.3 مم</strong>.</p>\n<blockquote><p>هذه الأرقام ستستخدمها في كل حسابات الري والتوصيات.</p></blockquote>\n<h3 id=\"sec-16\">3.7 جدول تحويلات سريع</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">لديك</th><th class=\"right\">تريد</th><th class=\"right\">افعل</th></tr></thead><tbody><tr><td class=\"right\">%</td><td class=\"right\">ppm</td><td class=\"right\">× 10,000</td></tr><tr><td class=\"right\">ppm</td><td class=\"right\">%</td><td class=\"right\">÷ 10,000</td></tr><tr><td class=\"right\">dS/m</td><td class=\"right\">µS/cm</td><td class=\"right\">× 1000</td></tr><tr><td class=\"right\">µS/cm</td><td class=\"right\">dS/m</td><td class=\"right\">÷ 1000</td></tr><tr><td class=\"right\">meq/100g</td><td class=\"right\">cmol/kg</td><td class=\"right\">نفس الرقم</td></tr><tr><td class=\"right\">bar</td><td class=\"right\">kPa</td><td class=\"right\">× 100</td></tr><tr><td class=\"right\">kPa</td><td class=\"right\">bar</td><td class=\"right\">÷ 100</td></tr><tr><td class=\"right\">مم ماء</td><td class=\"right\">م³/فدان</td><td class=\"right\">× 4.2</td></tr><tr><td class=\"right\">م³/فدان</td><td class=\"right\">مم ماء</td><td class=\"right\">× 0.238</td></tr><tr><td class=\"right\">هكتار</td><td class=\"right\">فدان</td><td class=\"right\">× 2.38</td></tr><tr><td class=\"right\">فدان</td><td class=\"right\">هكتار</td><td class=\"right\">× 0.42</td></tr></tbody></table></div>\n<hr class=\"section-rule\">\n<h2 id=\"sec-17\">4) النسبة والتناسب: أقوى أداة في المعمل</h2>\n<h3 id=\"sec-18\">4.1 الضرب التبادلي</h3>\n<p>إذا كانت 50 جم تربة تحتوي 12 جم طينًا، فكم طينًا في 100 جم؟</p>\n<pre class=\"code-block\"><code class=\"language-text\">50 → 12\n100 → س\nس = (100 × 12) ÷ 50 = 24 جم</code></pre>\n<p>هذا كل ما تحتاجه في معظم حسابات المعمل. اكتب المعطيات فوق بعضها، واضرب القطرين.</p>\n<h3 id=\"sec-19\">4.2 المحاليل بالنسبة المئوية</h3>\n<p><strong>5% وزن/حجم (w/v)</strong> تعني 5 جم مادة في 100 مل محلول نهائي.</p>\n<p>لتحضير 500 مل:</p>\n<pre class=\"code-block\"><code class=\"language-text\">5 جم → 100 مل\nس → 500 مل\nس = (5 × 500) ÷ 100 = 25 جم</code></pre>\n<p><strong>الطريقة:</strong> زن 25 جم، ضعها في دورق، أضف ماءً حتى 500 مل (وليس 500 مل ماء فوق المادة).</p>\n<blockquote><p><strong>خطأ شائع:</strong> إضافة 500 مل ماء إلى 25 جم، فيصبح الحجم أكبر من 500 مل والتركيز أقل.</p></blockquote>\n<h3 id=\"sec-20\">4.3 التخفيف: C₁V₁ = C₂V₂</h3>\n<pre class=\"code-block\"><code class=\"language-text\">التركيز الأول × الحجم الأول = التركيز الثاني × الحجم الثاني</code></pre>\n<p><strong>مثال:</strong> لديك 100 مل محلول 1000 mg/L، وتريد 50 mg/L. كم حجم النهائي؟</p>\n<pre class=\"code-block\"><code class=\"language-text\">1000 × 100 = 50 × V₂\nV₂ = 100,000 ÷ 50 = 2000 مل</code></pre>\n<p>أي أضف الماء حتى 2000 مل (أضفت 1900 مل).</p>\n<h3 id=\"sec-21\">4.4 المتوسط العادي والمتوسط المرجح</h3>\n<p><strong>المتوسط العادي:</strong> اجمع واقسم على العدد.</p>\n<p><strong>المتوسط المرجح:</strong> عندما تكون الطبقات مختلفة السماكة، وزن كل قيمة بسماكتها.</p>\n<p><strong>مثال:</strong> EC في 0–20 سم = 2.0، وفي 20–50 سم = 5.0.</p>\n<pre class=\"code-block\"><code class=\"language-text\">المتوسط المرجح = (2.0 × 20 + 5.0 × 30) ÷ (20 + 30)\n               = (40 + 150) ÷ 50\n               = 3.8 dS/m</code></pre>\n<p>المتوسط العادي كان سيعطي 3.5، وهو أقل تمثيلًا لأن الطبقة العميقة أسمك.</p>\n<h3 id=\"sec-22\">4.5 الأرقام المعنوية والتقريب</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">القياس</th><th class=\"right\">عادةً يُكتب</th></tr></thead><tbody><tr><td class=\"right\">pH</td><td class=\"right\">رقم عشري واحد (8.2)</td></tr><tr><td class=\"right\">EC</td><td class=\"right\">رقم عشري واحد أو اثنان (2.4 dS/m)</td></tr><tr><td class=\"right\">نسب القوام</td><td class=\"right\">عدد صحيح (رمل 73%)</td></tr><tr><td class=\"right\">العناصر</td><td class=\"right\">عدد صحيح (12 ppm) أو عشري واحد للصغرى</td></tr><tr><td class=\"right\">الكثافة</td><td class=\"right\">رقم عشري (1.58)</td></tr><tr><td class=\"right\">الماء</td><td class=\"right\">عشري واحد (%)</td></tr></tbody></table></div>\n<blockquote><p>لا تكتب 1.5833333 kg عندما يكون الميزان أصلاً يقيس 0.01 g. الدقة الزائدة توهمك بدقة غير موجودة.</p></blockquote>\n<h3 id=\"sec-23\">4.6 أخطاء حسابية شائعة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الخطأ</th><th class=\"right\">التصحيح</th></tr></thead><tbody><tr><td class=\"right\">خلط الوحدات (جم مع كجم)</td><td class=\"right\">وحّد الوحدات أولًا</td></tr><tr><td class=\"right\">قسمة على 100 بدل 1000</td><td class=\"right\">اكتب الوحدة بجانب كل رقم</td></tr><tr><td class=\"right\">نسيان عامل التخفيف</td><td class=\"right\">اضرب النتيجة في معامل التخفيف</td></tr><tr><td class=\"right\">جمع النسب دون وزن</td><td class=\"right\">استخدم المتوسط المرجح</td></tr><tr><td class=\"right\">تقريب مبكر جدًا</td><td class=\"right\">احتفظ بأرقام إضافية حتى النهاية</td></tr></tbody></table></div>\n<hr class=\"section-rule\">\n<h2 id=\"sec-24\">5) الكثافة والمسامية ببساطة</h2>\n<h3 id=\"sec-25\">5.1 الفكرة ببساطة</h3>\n<p>خذ إسفنجة وكتلة حديد بنفس الحجم. الحديد أثقل بكثير، لأن الفراغات في الإسفنجة أكثر.</p>\n<ul><li class=\"lvl-0\"><strong>الكثافة الظاهرية (BD):</strong> وزن التربة الجافة ÷ <strong>حجمها الكلي</strong> (بما فيه الفراغات).</li><li class=\"lvl-0\"><strong>الكثافة الحقيقية (PD):</strong> وزن الجزء الصلب ÷ <strong>حجمه وحده</strong> (دون فراغات).</li><li class=\"lvl-0\"><strong>المسامية:</strong> نسبة الفراغات من الحجم الكلي.</li></ul>\n<h3 id=\"sec-26\">5.2 القوانين</h3>\n<pre class=\"code-block\"><code class=\"language-text\">BD = الوزن الجاف ÷ الحجم الكلي\nPD = الوزن الجاف ÷ حجم الصلب\nالمسامية % = (1 − BD ÷ PD) × 100\nالماء الحجمي % = الرطوبة الوزنية % × BD\nالهواء % = المسامية − الماء الحجمي</code></pre>\n<h3 id=\"sec-27\">5.3 مثال محلول خطوة بخطوة</h3>\n<p><strong>المعطيات:</strong> أسطوانة حجمها 100 سم³، وزن التربة الجافة 150 جم، PD = 2.65.</p>\n<p><strong>الخطوة 1:</strong> BD = 150 ÷ 100 = <strong>1.50 جم/سم³</strong>.</p>\n<p><strong>الخطوة 2:</strong> المسامية = (1 − 1.50 ÷ 2.65) × 100.</p>\n<pre class=\"code-block\"><code class=\"language-text\">1.50 ÷ 2.65 = 0.566\n1 − 0.566 = 0.434\n0.434 × 100 = 43.4%</code></pre>\n<p><strong>الخطوة 3:</strong> إذا كانت الرطوبة عند FC = 18% وزنيًا:</p>\n<pre class=\"code-block\"><code class=\"language-text\">الماء الحجمي = 18 × 1.50 = 27.0%\nالهواء = 43.4 − 27.0 = 16.4%</code></pre>\n<p><strong>القراءة:</strong> مسامية 43.4% جيدة، وهواء 16.4% كافٍ للجذور (أكثر من 10–15%).</p>\n<h3 id=\"sec-28\">5.4 كتلة التربة في فدان</h3>\n<pre class=\"code-block\"><code class=\"language-text\">الحجم = 4200 م² × 0.30 م = 1260 م³\nالكتلة = 1260 × BD</code></pre>\n<p>عند BD = 1.5: الكتلة = <strong>1890 طنًا</strong>.</p>\n<p><strong>فائدة عملية:</strong> إضافة 1% مادة عضوية على عمق 30 سم تعني:</p>\n<pre class=\"code-block\"><code class=\"language-text\">1890 × 0.01 = 18.9 طن مادة جافة/فدان</code></pre>\n<p>لهذا لا تُرفع المادة العضوية في يوم واحد؛ تحتاج سنوات وإضافات متكررة.</p>\n<h3 id=\"sec-29\">5.5 تمرين محلول</h3>\n<p><strong>عينة:</strong> 100 سم³، وزن جاف 165 جم، PD 2.65، رطوبة FC 14%.</p>\n<pre class=\"code-block\"><code class=\"language-text\">BD = 1.65\nالمسامية = (1 − 1.65/2.65) × 100 = (1 − 0.6226) × 100 = 37.7%\nالماء الحجمي = 14 × 1.65 = 23.1%\nالهواء = 37.7 − 23.1 = 14.6%</code></pre>\n<p><strong>الحكم:</strong> مسامية أقل من المثال السابق، لكن الهواء ما زال مقبولًا. راقب الانضغاط إن زادت BD أكثر.</p>\n<hr class=\"section-rule\">\n<h2 id=\"sec-30\">6) pH ببساطة: لماذا الرقم الصغير فرق كبير؟</h2>\n<h3 id=\"sec-31\">6.1 الفكرة ببساطة</h3>\n<p>pH يقيس تركيز أيون الهيدروجين (H⁺). لكنه <strong>مقياس لوغاريتمي</strong>، أي أن كل وحدة تعني <strong>10 أضعاف</strong>:</p>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">pH</th><th class=\"right\">الحموضة/القلوية</th><th class=\"right\">الفرق عن 7</th></tr></thead><tbody><tr><td class=\"right\">5</td><td class=\"right\">حمضي</td><td class=\"right\">100 ضعف H⁺</td></tr><tr><td class=\"right\">6</td><td class=\"right\">حمضي قليلًا</td><td class=\"right\">10 أضعاف H⁺</td></tr><tr><td class=\"right\">7</td><td class=\"right\">متعادل</td><td class=\"right\">—</td></tr><tr><td class=\"right\">8</td><td class=\"right\">قلوي قليلًا</td><td class=\"right\">10 أضعاف OH⁻ تقريبًا</td></tr><tr><td class=\"right\">9</td><td class=\"right\">قلوي</td><td class=\"right\">100 ضعف OH⁻ تقريبًا</td></tr></tbody></table></div>\n<p><strong>مثال:</strong> pH 8.2 ليس \"أعلى قليلًا\" من 7.2؛ بل أقل حمضية بـ <strong>10 مرات</strong>.</p>\n<h3 id=\"sec-32\">6.2 pH في الماء وKCl</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">القياس</th><th class=\"right\">معناه</th></tr></thead><tbody><tr><td class=\"right\">pH الماء (1:2.5 أو 1:5)</td><td class=\"right\">حموضة المحلول كما هو</td></tr><tr><td class=\"right\">pH KCl (1 M)</td><td class=\"right\">يقيس الحموضة \"المخزنة\" على سطح الطين</td></tr></tbody></table></div>\n<p>الفرق بينهما (ΔpH) يدل على شحنة التربة وقدرتها على مقاومة التغير (Buffering).</p>\n<h3 id=\"sec-33\">6.3 ماذا يعني pH للمحصول؟</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">المدى</th><th class=\"right\">الحالة</th><th class=\"right\">ما يحدث غالبًا</th></tr></thead><tbody><tr><td class=\"right\">&lt; 5.5</td><td class=\"right\">حمضي شديد</td><td class=\"right\">سمية Al/Mn، نقص Ca/Mg</td></tr><tr><td class=\"right\">5.5–6.5</td><td class=\"right\">حمضي</td><td class=\"right\">إتاحة Fe/Mn/Zn جيدة، قد ينقص Mo</td></tr><tr><td class=\"right\">6.5–7.5</td><td class=\"right\">مناسب لمعظم المحاصيل</td><td class=\"right\">توازن جيد</td></tr><tr><td class=\"right\">7.5–8.5</td><td class=\"right\">قلوي/جيري</td><td class=\"right\">نقص P وFe وZn</td></tr><tr><td class=\"right\">&gt; 8.5</td><td class=\"right\">قلوي شديد/صودي</td><td class=\"right\">مشاكل بنية ونفاذية</td></tr></tbody></table></div>\n<blockquote><p><strong>مهم:</strong> pH وحده لا يكفي. تربة pH 8.2 قد تكون جيرية، وقد تكون صودية، والعلاج مختلف تمامًا. اقرأ EC وESP وCaCO3 معه.</p></blockquote>\n<h3 id=\"sec-34\">6.4 خطأ شائع</h3>\n<p>\"التربة pH 8.5، إذن أضيف حمضًا.\" ليس بالضرورة. قد تكون المشكلة صودية تحتاج جبسًا، أو جيرًا يحتاج تحميضًا موضعيًا، أو ملوحة تحتاج غسيلًا. <strong>حدد السبب قبل العلاج.</strong></p>\n<hr class=\"section-rule\">\n<h2 id=\"sec-35\">7) EC والملوحة والصودية ببساطة</h2>\n<h3 id=\"sec-36\">7.1 الفكرة ببساطة</h3>\n<p>الأملاح تذوب في الماء إلى أيونات (Na⁺، Cl⁻، Ca²⁺...). الأيونات تحمل شحنة، فتوصل الكهرباء. كلما زادت الأملاح، زاد التوصيل.</p>\n<p><strong>EC ليس \"سمية\" بحد ذاته؛ هو مؤشر على تركيز الأملاح.</strong> التأثير يعتمد على المحصول ومرحلة النمو وتوزيع الأملاح في القطاع.</p>\n<h3 id=\"sec-37\">7.2 أنواع قياس EC</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الرمز</th><th class=\"right\">كيف يُقاس؟</th><th class=\"right\">متى يُستخدم؟</th></tr></thead><tbody><tr><td class=\"right\">ECe</td><td class=\"right\">عجينة مشبعة، ثم شفط الراشح</td><td class=\"right\">المرجع الأدق للملوحة</td></tr><tr><td class=\"right\">EC 1:5</td><td class=\"right\">تربة: ماء 1:5</td><td class=\"right\">سريع، لكنه أقل تمثيلًا</td></tr><tr><td class=\"right\">ECw</td><td class=\"right\">ماء الري مباشرة</td><td class=\"right\">لتقييم مصدر الماء</td></tr></tbody></table></div>\n<blockquote><p>لا تقارن EC 1:5 بقيم ECe مباشرة. التحويل تقريبي ويتغير بالقوام (غالبًا ×5–10)، والأفضل طلب ECe.</p></blockquote>\n<h3 id=\"sec-38\">7.3 عتبات عامة للملوحة (ECe)</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">ECe (dS/m)</th><th class=\"right\">التصنيف</th><th class=\"right\">الأثر العام</th></tr></thead><tbody><tr><td class=\"right\">&lt; 2</td><td class=\"right\">طبيعي</td><td class=\"right\">معظم المحاصيل</td></tr><tr><td class=\"right\">2–4</td><td class=\"right\">ملحي قليلًا</td><td class=\"right\">حساسية بعض المحاصيل الصغيرة</td></tr><tr><td class=\"right\">4–8</td><td class=\"right\">ملحي</td><td class=\"right\">انخفاض محصول المحاصيل الحساسة</td></tr><tr><td class=\"right\">8–16</td><td class=\"right\">ملحي شديد</td><td class=\"right\">محاصيل متحملة فقط</td></tr><tr><td class=\"right\">&gt; 16</td><td class=\"right\">شديد جدًا</td><td class=\"right\">إدارة خاصة</td></tr></tbody></table></div>\n<h3 id=\"sec-39\">7.4 تقدير الأملاح من EC</h3>\n<pre class=\"code-block\"><code class=\"language-text\">الأملاح الكلية تقريبًا (mg/L) ≈ EC (dS/m) × 640</code></pre>\n<p><strong>مثال:</strong> EC = 3 dS/m → نحو <strong>1920 mg/L</strong> أملاح. هذا تقدير، وليس تحليلًا أيونيًا.</p>\n<h3 id=\"sec-40\">7.5 نسبة الصوديوم المدمص — Sodium Adsorption Ratio (SAR)</h3>\n<pre class=\"code-block\"><code class=\"language-text\">SAR = Na⁺ ÷ √[(Ca²⁺ + Mg²⁺) ÷ 2]</code></pre>\n<p>كل التركيزات بـ <strong>meq/L</strong>.</p>\n<p><strong>مثال:</strong> Na = 10، Ca = 5، Mg = 3.</p>\n<pre class=\"code-block\"><code class=\"language-text\">SAR = 10 ÷ √[(5 + 3) ÷ 2]\n    = 10 ÷ √4\n    = 10 ÷ 2 = 5</code></pre>\n<p><strong>قراءة تقريبية:</strong></p>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">SAR</th><th class=\"right\">الحالة</th></tr></thead><tbody><tr><td class=\"right\">&lt; 6</td><td class=\"right\">منخفض الخطر</td></tr><tr><td class=\"right\">6–9</td><td class=\"right\">متوسط</td></tr><tr><td class=\"right\">9–13</td><td class=\"right\">مرتفع</td></tr><tr><td class=\"right\">&gt; 13</td><td class=\"right\">خطر صودية شديد</td></tr></tbody></table></div>\n<blockquote><p>SAR في الماء ليس ESP في التربة. الماء قد يرفع ESP تدريجيًا، لكن التربة تحتاج قياسًا مباشرًا.</p></blockquote>\n<h3 id=\"sec-41\">7.6 نسبة الصوديوم المتبادل — Exchangeable Sodium Percentage (ESP) من سعة التبادل الكاتيوني — Cation Exchange Capacity (CEC)</h3>\n<pre class=\"code-block\"><code class=\"language-text\">ESP % = (Na المتبادل ÷ CEC) × 100</code></pre>\n<p><strong>مثال:</strong> CEC = 20 cmol/kg، Na = 1 cmol/kg → ESP = 5%.</p>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">ESP</th><th class=\"right\">التصنيف</th></tr></thead><tbody><tr><td class=\"right\">&lt; 15</td><td class=\"right\">غير صودي</td></tr><tr><td class=\"right\">15–30</td><td class=\"right\">صودي</td></tr><tr><td class=\"right\">&gt; 30</td><td class=\"right\">صودي شديد</td></tr></tbody></table></div>\n<hr class=\"section-rule\">\n<h2 id=\"sec-42\">8) كيف تقرأ ورقة تحليل التربة؟</h2>\n<h3 id=\"sec-43\">8.1 تشريح التقرير</h3>\n<p>كل تقرير جيد يجب أن يحتوي:</p>\n<ol><li class=\"lvl-0\"><strong>بيانات العينة:</strong> الرقم، العمق، الموقع، التاريخ.</li><li class=\"lvl-0\"><strong>الطريقة:</strong> كيف قيست كل قيمة (مهم جدًا للمقارنة).</li><li class=\"lvl-0\"><strong>الوحدة:</strong> بجانب كل رقم.</li><li class=\"lvl-0\"><strong>النتيجة:</strong> الرقم.</li><li class=\"lvl-0\"><strong>المرجع/العتبة:</strong> المدى المناسب.</li><li class=\"lvl-0\"><strong>العلم/الملاحظة:</strong> ND، &lt;، مرتفع، منخفض.</li></ol>\n<h3 id=\"sec-44\">8.2 مثال ورقة نتائج</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">القياس</th><th class=\"right\">النتيجة</th><th class=\"right\">الوحدة</th><th class=\"right\">الطريقة</th><th class=\"right\">القراءة الأولية</th></tr></thead><tbody><tr><td class=\"right\">pH</td><td class=\"right\">8.2</td><td class=\"right\">—</td><td class=\"right\">1:2.5 ماء</td><td class=\"right\">قلوي</td></tr><tr><td class=\"right\">ECe</td><td class=\"right\">3.1</td><td class=\"right\">dS/m</td><td class=\"right\">عجينة مشبعة</td><td class=\"right\">ملحي قليلًا</td></tr><tr><td class=\"right\">OM</td><td class=\"right\">0.6</td><td class=\"right\">%</td><td class=\"right\">Walkley-Black</td><td class=\"right\">منخفض جدًا</td></tr><tr><td class=\"right\">CaCO3</td><td class=\"right\">22</td><td class=\"right\">%</td><td class=\"right\">كالسيومتر</td><td class=\"right\">جيري</td></tr><tr><td class=\"right\">P (Olsen)</td><td class=\"right\">6</td><td class=\"right\">mg/kg</td><td class=\"right\">بيكربونات</td><td class=\"right\">منخفض</td></tr><tr><td class=\"right\">K</td><td class=\"right\">180</td><td class=\"right\">mg/kg</td><td class=\"right\">أسيتات أمونيوم</td><td class=\"right\">متوسط</td></tr><tr><td class=\"right\">Fe</td><td class=\"right\">3.2</td><td class=\"right\">mg/kg</td><td class=\"right\">DTPA</td><td class=\"right\">منخفض</td></tr><tr><td class=\"right\">Zn</td><td class=\"right\">0.4</td><td class=\"right\">mg/kg</td><td class=\"right\">DTPA</td><td class=\"right\">منخفض</td></tr><tr><td class=\"right\">SAR</td><td class=\"right\">4.5</td><td class=\"right\">—</td><td class=\"right\">محسوب</td><td class=\"right\">منخفض</td></tr><tr><td class=\"right\">ESP</td><td class=\"right\">5</td><td class=\"right\">%</td><td class=\"right\">محسوب</td><td class=\"right\">غير صودي</td></tr></tbody></table></div>\n<h3 id=\"sec-45\">8.3 خمسة أسئلة قبل أن تفسر أي رقم</h3>\n<ol><li class=\"lvl-0\"><strong>ما الوحدة؟</strong> ppm أم % أم meq؟</li><li class=\"lvl-0\"><strong>ما الطريقة؟</strong> Olsen أم Bray للفسفور؟ ECe أم 1:5؟</li><li class=\"lvl-0\"><strong>ما العمق؟</strong> 0–30 أم 30–60؟</li><li class=\"lvl-0\"><strong>ما العتبة؟</strong> للمحصول المستهدف، لا للمحصول العام.</li><li class=\"lvl-0\"><strong>ما علاقة الرقم بغيره؟</strong> P منخفض مع pH 8.2 وCaCO3 22% له تفسير مختلف عن P منخفض في تربة حمضية.</li></ol>\n<h3 id=\"sec-46\">8.4 رموز ستقابلها</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الرمز</th><th class=\"right\">المعنى</th></tr></thead><tbody><tr><td class=\"right\">ND</td><td class=\"right\">غير مكتشف (Not Detected)</td></tr><tr><td class=\"right\">&lt;</td><td class=\"right\">أقل من حد القياس</td></tr><tr><td class=\"right\">tr</td><td class=\"right\">أثر (Trace)</td></tr><tr><td class=\"right\">dw</td><td class=\"right\">وزن جاف (Dry Weight)</td></tr><tr><td class=\"right\">w/w</td><td class=\"right\">وزن/وزن</td></tr><tr><td class=\"right\">w/v</td><td class=\"right\">وزن/حجم</td></tr><tr><td class=\"right\">ECe</td><td class=\"right\">توصيل مستخلص العجينة المشبعة</td></tr><tr><td class=\"right\">CEC</td><td class=\"right\">سعة التبادل الكاتيوني</td></tr></tbody></table></div>\n<blockquote><p><strong>قاعدة:</strong> لا تقارن نتائج من معملين مختلفين دون التأكد من نفس الطريقة والوحدة والعمق.</p></blockquote>\n<hr class=\"section-rule\">\n<h2 id=\"sec-47\">9) أدوات المعمل والسلامة والدقة</h2>\n<h3 id=\"sec-48\">9.1 الأدوات الأساسية</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الأداة</th><th class=\"right\">الاستخدام</th><th class=\"right\">احتياط</th></tr></thead><tbody><tr><td class=\"right\">كأس زجاجي (Beaker)</td><td class=\"right\">خلط، تسخين</td><td class=\"right\">ليس للمعايرة الدقيقة</td></tr><tr><td class=\"right\">دورق حجمي (Volumetric flask)</td><td class=\"right\">محلول بحجم دقيق</td><td class=\"right\">املأ للعلامة عند عين المستوى</td></tr><tr><td class=\"right\">ماصة (Pipette)</td><td class=\"right\">سحب حجم دقيق</td><td class=\"right\">لا تنفخ السائل</td></tr><tr><td class=\"right\">أسطوانة مدرجة</td><td class=\"right\">قياس حجم تقريبي</td><td class=\"right\">اقرأ عند أسفل التقعرة</td></tr><tr><td class=\"right\">ميزان تحليلي</td><td class=\"right\">وزن 0.0001 g</td><td class=\"right\">معايرة، وليس للعينات الساخنة</td></tr><tr><td class=\"right\">ميزان عادي</td><td class=\"right\">وزن 0.01 g</td><td class=\"right\">كافٍ للتربة</td></tr><tr><td class=\"right\">فرن 105°م</td><td class=\"right\">تجفيف</td><td class=\"right\">لا تفتحه كثيرًا</td></tr><tr><td class=\"right\">مفرغة (Desiccator)</td><td class=\"right\">تبريد بدون رطوبة</td><td class=\"right\">لا تضع العينة ساخنة مباشرة</td></tr><tr><td class=\"right\">pH meter</td><td class=\"right\">قياس الحموضة</td><td class=\"right\">معايرة بمحلولين على الأقل</td></tr><tr><td class=\"right\">EC meter</td><td class=\"right\">قياس الملوحة</td><td class=\"right\">معايرة ومعرفة خلية القياس</td></tr></tbody></table></div>\n<h3 id=\"sec-49\">9.2 الدقة مقابل الضبط</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">المفهوم</th><th class=\"right\">المعنى</th><th class=\"right\">مثال</th></tr></thead><tbody><tr><td class=\"right\">الدقة (Accuracy)</td><td class=\"right\">قرب القياس من القيمة الحقيقية</td><td class=\"right\">ميزان يقرأ 10.02 لوزنة 10.00</td></tr><tr><td class=\"right\">الضبط (Precision)</td><td class=\"right\">تكرار نفس النتيجة</td><td class=\"right\">10.02، 10.02، 10.02</td></tr><tr><td class=\"right\">الحد الأدنى للقياس</td><td class=\"right\">أصغر فرق يمكن قياسه</td><td class=\"right\">0.01 g</td></tr></tbody></table></div>\n<p>قد تكون <strong>مضبوطًا لكن غير دقيق</strong> (تكرر نفس الخطأ). لهذا نستخدم عينة مرجعية.</p>\n<h3 id=\"sec-50\">9.3 أدوات ضبط الجودة</h3>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الأداة</th><th class=\"right\">وظيفتها</th></tr></thead><tbody><tr><td class=\"right\">Blank</td><td class=\"right\">يكشف تلوث الكواشف/الماء</td></tr><tr><td class=\"right\">Duplicate</td><td class=\"right\">يكشف التباين العشوائي</td></tr><tr><td class=\"right\">Standard</td><td class=\"right\">يكشف الخطأ المنهجي</td></tr><tr><td class=\"right\">Spike</td><td class=\"right\">يكشف نسبة الاسترجاع</td></tr><tr><td class=\"right\">Control chart</td><td class=\"right\">يراقب الأداء عبر الزمن</td></tr></tbody></table></div>\n<h3 id=\"sec-51\">9.4 السلامة: قواعد لا تُفاوض</h3>\n<ol><li class=\"lvl-0\">نظارة واقية وقفازات ومعطف في كل وقت.</li><li class=\"lvl-0\">لا تذق أي عينة أو كاشف.</li><li class=\"lvl-0\">أضف <strong>الحمض إلى الماء</strong>، وليس العكس.</li><li class=\"lvl-0\">اشتغل تحت شفاط عند الأحماض المركزة والأمونيا.</li><li class=\"lvl-0\">سمّ كل وعاء باسم العينة والتاريخ.</li><li class=\"lvl-0\">اغسل اليدين قبل مغادرة المعمل.</li><li class=\"lvl-0\">اعرف موقع طفاية الحريق وغطاء العين ومحلول الغسل.</li><li class=\"lvl-0\">تخلص من النفايات حسب اللوائح، لا في الحوض.</li></ol>\n<blockquote><p><strong>قاعدة:</strong> العينة الجيدة نصف التحليل، والسلامة نصف المعمل.</p></blockquote>\n<hr class=\"section-rule\">\n<h2 id=\"sec-52\">10) قاموس الرموز</h2>\n<blockquote><p>اقرأ كل مدخل بالترتيب: <strong>الاسم الإنجليزي الكامل، وتحته الاختصار المستخدم، ثم الترجمة بالعربية</strong>.</p></blockquote>\n<div class=\"table-wrap\"><table><thead><tr><th class=\"right\">الاسم الإنجليزي والاختصار</th><th class=\"right\">الترجمة بالعربية</th><th class=\"right\">الوحدة</th></tr></thead><tbody><tr><td class=\"right\"><strong>Bulk Density</strong><br><strong>(BD)</strong></td><td class=\"right\">الكثافة الظاهرية</td><td class=\"right\">g/cm³</td></tr><tr><td class=\"right\"><strong>Particle Density</strong><br><strong>(PD)</strong></td><td class=\"right\">كثافة الجسيمات الحقيقية</td><td class=\"right\">g/cm³</td></tr><tr><td class=\"right\"><strong>Field Capacity</strong><br><strong>(FC)</strong></td><td class=\"right\">السعة الحقلية</td><td class=\"right\">% أو cm³/cm³</td></tr><tr><td class=\"right\"><strong>Permanent Wilting Point</strong><br><strong>(PWP)</strong></td><td class=\"right\">نقطة الذبول الدائم</td><td class=\"right\">%</td></tr><tr><td class=\"right\"><strong>Available Water</strong><br><strong>(AW)</strong></td><td class=\"right\">الماء المتاح</td><td class=\"right\">% أو mm</td></tr><tr><td class=\"right\"><strong>Organic Matter</strong><br><strong>(OM)</strong></td><td class=\"right\">المادة العضوية</td><td class=\"right\">%</td></tr><tr><td class=\"right\"><strong>Cation Exchange Capacity</strong><br><strong>(CEC)</strong></td><td class=\"right\">سعة التبادل الكاتيوني</td><td class=\"right\">cmol/kg أو meq/100g</td></tr><tr><td class=\"right\"><strong>Sodium Adsorption Ratio</strong><br><strong>(SAR)</strong></td><td class=\"right\">نسبة الصوديوم المدمص</td><td class=\"right\">—</td></tr><tr><td class=\"right\"><strong>Exchangeable Sodium Percentage</strong><br><strong>(ESP)</strong></td><td class=\"right\">نسبة الصوديوم المتبادل</td><td class=\"right\">%</td></tr><tr><td class=\"right\"><strong>Electrical Conductivity</strong><br><strong>(EC)</strong></td><td class=\"right\">التوصيل الكهربائي</td><td class=\"right\">dS/m</td></tr><tr><td class=\"right\"><strong>Electrical Conductivity of Saturated Paste Extract</strong><br><strong>(ECe)</strong></td><td class=\"right\">التوصيل الكهربائي لمستخلص العجينة المشبعة</td><td class=\"right\">dS/m</td></tr><tr><td class=\"right\"><strong>Calcium Carbonate</strong><br><strong>(CaCO3)</strong></td><td class=\"right\">كربونات الكالسيوم</td><td class=\"right\">%</td></tr><tr><td class=\"right\"><strong>Potential of Hydrogen</strong><br><strong>(pH)</strong></td><td class=\"right\">الأس الهيدروجيني / رقم الحموضة</td><td class=\"right\">—</td></tr><tr><td class=\"right\"><strong>Parts Per Million</strong><br><strong>(ppm)</strong></td><td class=\"right\">جزء في المليون</td><td class=\"right\">mg/kg أو mg/L</td></tr><tr><td class=\"right\"><strong>Milliequivalent</strong><br><strong>(meq)</strong></td><td class=\"right\">ميلي مكافئ</td><td class=\"right\">meq/100g</td></tr><tr><td class=\"right\"><strong>Decisiemens per Meter</strong><br><strong>(dS/m)</strong></td><td class=\"right\">ديسيسيمنز لكل متر</td><td class=\"right\">= mmho/cm</td></tr></tbody></table></div>\n<hr class=\"section-rule\">\n<h2 id=\"sec-53\">11) تمارين شاملة محلولة</h2>\n<h3 id=\"sec-54\">تمرين 1: من % إلى mg/kg</h3>\n<p><strong>السؤال:</strong> مادة عضوية 1.2%. كم تساوي بـ mg/kg؟</p>\n<p><strong>الحل:</strong> 1.2 × 10,000 = <strong>12,000 mg/kg</strong>.</p>\n<h3 id=\"sec-55\">تمرين 2: من ppm إلى كتلة في فدان</h3>\n<p><strong>السؤال:</strong> فسفور متاح 15 ppm، عمق 0–30 سم، BD = 1.5. كم كجم فسفور في الفدان؟</p>\n<p><strong>الحل:</strong></p>\n<pre class=\"code-block\"><code class=\"language-text\">كتلة التربة = 4200 × 0.30 × 1.5 = 1890 طن = 1,890,000 kg\nالفسفور = 15 mg/kg × 1,890,000 kg = 28,350,000 mg = 28.35 kg P</code></pre>\n<p><strong>ملاحظة:</strong> هذا مخزون تقديري، وليس كل الفسفور متاحًا للنبات. القيمة المتاحة تحددها الطريقة والعتبة.</p>\n<h3 id=\"sec-56\">تمرين 3: الماء بالملليمتر</h3>\n<p><strong>السؤال:</strong> رية 25 مم. كم م³/فدان؟</p>\n<p><strong>الحل:</strong> 25 × 4.2 = <strong>105 م³/فدان</strong>.</p>\n<h3 id=\"sec-57\">تمرين 4: تحضير محلول</h3>\n<p><strong>السؤال:</strong> حضّر 250 مل محلول 2% (w/v).</p>\n<p><strong>الحل:</strong> 2 جم في 100 مل → س في 250 مل = (2 × 250) ÷ 100 = <strong>5 جم</strong>، ثم أكمل بالماء إلى 250 مل.</p>\n<h3 id=\"sec-58\">تمرين 5: التخفيف</h3>\n<p><strong>السؤال:</strong> لديك 20 مل محلول 500 mg/L، وتريد 25 mg/L. ما الحجم النهائي؟</p>\n<p><strong>الحل:</strong> 500 × 20 = 25 × V₂ → V₂ = 10,000 ÷ 25 = <strong>400 مل</strong>.</p>\n<h3 id=\"sec-59\">تمرين 6: المسامية</h3>\n<p><strong>السؤال:</strong> BD = 1.65، PD = 2.65. احسب المسامية.</p>\n<p><strong>الحل:</strong> (1 − 1.65 ÷ 2.65) × 100 = (1 − 0.6226) × 100 = <strong>37.7%</strong>.</p>\n<h3 id=\"sec-60\">تمرين 7: الهواء</h3>\n<p><strong>السؤال:</strong> المسامية 45%، الماء الحجمي عند FC = 32%. كم الهواء؟</p>\n<p><strong>الحل:</strong> 45 − 32 = <strong>13%</strong>.</p>\n<h3 id=\"sec-61\">تمرين 8: فرق pH</h3>\n<p><strong>السؤال:</strong> pH 8.2 مقابل pH 7.2. كم مرة تختلف الحموضة؟</p>\n<p><strong>الحل:</strong> فرق وحدة واحدة → <strong>10 أضعاف</strong>.</p>\n<h3 id=\"sec-62\">تمرين 9: EC</h3>\n<p><strong>السؤال:</strong> EC = 1.8 dS/m. كم µS/cm؟</p>\n<p><strong>الحل:</strong> 1.8 × 1000 = <strong>1800 µS/cm</strong>.</p>\n<h3 id=\"sec-63\">تمرين 10: SAR</h3>\n<p><strong>السؤال:</strong> Na = 12، Ca = 6، Mg = 2 (meq/L). احسب SAR.</p>\n<p><strong>الحل:</strong></p>\n<pre class=\"code-block\"><code class=\"language-text\">SAR = 12 ÷ √[(6 + 2) ÷ 2] = 12 ÷ √4 = 12 ÷ 2 = 6</code></pre>\n<p><strong>القراءة:</strong> SAR = 6 → خطر منخفض إلى متوسط.</p>\n<h3 id=\"sec-64\">تمرين 11: ESP</h3>\n<p><strong>السؤال:</strong> CEC = 20 cmol/kg، Na المتبادل = 1 cmol/kg. احسب ESP.</p>\n<p><strong>الحل:</strong> (1 ÷ 20) × 100 = <strong>5%</strong> → غير صودي.</p>\n<h3 id=\"sec-65\">تمرين 12: المتوسط المرجح</h3>\n<p><strong>السؤال:</strong> EC 0–20 سم = 2.0، و20–50 سم = 5.0. احسب المتوسط المرجح.</p>\n<p><strong>الحل:</strong> (2×20 + 5×30) ÷ 50 = (40 + 150) ÷ 50 = <strong>3.8 dS/m</strong>.</p>\n<h3 id=\"sec-66\">تمرين 13: الفسفور إلى P₂O₅</h3>\n<p><strong>السؤال:</strong> 28.35 كجم P. كم تعادل P₂O₅؟</p>\n<p><strong>الحل:</strong> معامل التحويل P → P₂O₅ = 2.29.</p>\n<pre class=\"code-block\"><code class=\"language-text\">28.35 × 2.29 = 64.9 kg P₂O₅</code></pre>\n<h3 id=\"sec-67\">تمرين 14: م³ إلى مم</h3>\n<p><strong>السؤال:</strong> 84 م³/فدان. كم مم؟</p>\n<p><strong>الحل:</strong> 84 × 0.238 = <strong>20 مم</strong>.</p>\n<h3 id=\"sec-68\">تمرين 15: كتلة التربة</h3>\n<p><strong>السؤال:</strong> عمق 0–20 سم، BD = 1.6، فدان. كم طنًا؟</p>\n<p><strong>الحل:</strong> 4200 × 0.20 × 1.6 = <strong>1344 طنًا</strong>.</p>\n<hr class=\"section-rule\">\n<h2 id=\"sec-69\">12) ماذا بعد؟</h2>\n<p>إذا فهمت هذا الفصل، فأنت جاهز للوحدات:</p>\n<ul><li class=\"lvl-0\"><strong>M01:</strong> ما هي التربة وكيف تتكون.</li><li class=\"lvl-0\"><strong>M02:</strong> أنواع التربة ومميزاتها وعيوبها.</li><li class=\"lvl-0\"><strong>M03:</strong> القوام والبناء والكثافات.</li><li class=\"lvl-0\"><strong>M04:</strong> كيمياء التربة (pH، EC، CEC، SAR).</li></ul>\n<blockquote><p><strong>تذكير:</strong> لا تمر على وحدة وأنت غير قادر على شرح معادلتها بجملتك. ارجع إلى الصندوق، أعد التمرين بأرقام مختلفة، ثم أكمل.</p></blockquote>",
   "basicsToc": [
@@ -2494,7 +3604,7 @@ window.COURSE = {
       "text": "12) ماذا بعد؟"
     }
   ],
-  "notesHtml": "<h1 id=\"sec-1\">نوتة أخصائي تحليل التربة</h1>\n<blockquote><p>دي نوتتك الشخصية: أهم المعلومات اللي لازم تكون عارفها وحافظها كأخصائي تحليل تربة، متقسمة حسب الدروس. راجعها قبل أي شغل معملي، وقبل أي تقرير.</p></blockquote>\n<h2 id=\"sec-2\">القواعد الذهبية العشرة (احفظها قبل أي حاجة)</h2>\n<ol><li class=\"lvl-0\"><strong>العينة قبل الجهاز:</strong> خطأ أخذ العينة أكبر من خطأ التحليل. عينة غير ممثلة = نتيجة بلا قيمة مهما كان الجهاز دقيقًا.</li><li class=\"lvl-0\"><strong>الوحدة والطريقة قبل الرقم:</strong> أي رقم من غير وحدة وطريقة (ECe ولا EC 1:5؟) مالوش معنى ولا يتصلح عليه قرار.</li><li class=\"lvl-0\"><strong>بلا هوية لا تحليل:</strong> عينة مجهولة الموقع أو العمق أو التاريخ تُرفض أو تُعلَّق — متخمّنش بياناتها أبدًا.</li><li class=\"lvl-0\"><strong>التركيز المطلوب للتهوية:</strong> معظم مشاكل التربة في مصر ملوحة + صودية + جير، مش نقص عنصر واحد.</li><li class=\"lvl-0\"><strong>التخفيف لا يغيّر المولات:</strong> يغيّر التركيز بس — وبعدين نرجع للتركيز الأصلي بمعامل التخفيف.</li><li class=\"lvl-0\"><strong>الهواء شريك الجذر:</strong> تربة مشبعة بالماء = جذور مخنوقة. المسامية والتهوية فيزياء قبل ما تكون كيمياء.</li><li class=\"lvl-0\"><strong>البلانك والتكرار والمرجعي:</strong> أي دفعة تحليل من غير Blank وDuplicate وReference مفيهاش ضبط جودة.</li><li class=\"lvl-0\"><strong>التوثيق يحمي النتيجة ويحميك:</strong> ALCOA+ — من سجّل، واضح، في وقته، أصلي، دقيق، كامل ومتاح.</li><li class=\"lvl-0\"><strong>السلامة شرط عمل مش اختيار:</strong> قفازات ونظارة وشفاط وSDS وغسالة عيون، والحمض يُضاف للماء مش العكس.</li><li class=\"lvl-0\"><strong>النتيجة غير المنطقية تتوقف قبل التقرير:</strong> راجع المصدر والطريقة والجهاز، وأعد التحليل — لا تُنشر رقمًا شاكك فيه.</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-3\">الأساسيات: الوحدات والحساب</h2>\n<h3 id=\"sec-4\">الوحدات الأساسية</h3>\n<ul><li class=\"lvl-0\"><strong>Electrical Conductivity (EC) — التوصيل الكهربائي:</strong> مؤشر الأملاح الذائبة، وحدته <strong>dS/m</strong> = mS/cm = 1000 µS/cm.</li><li class=\"lvl-0\"><strong>Electrical Conductivity of Saturated Paste Extract (ECe) — توصيل العجينة المشبعة:</strong> المرجع الحقيقي لتصنيف ملوحة التربة، <strong>لا يُقارن</strong> بـ EC 1:5 مباشرة.</li><li class=\"lvl-0\"><strong>Potential of Hydrogen (pH) — الأس الهيدروجيني:</strong> كل درجة فرق = 10 أضعاف في الحموضة/القلوية (لوغاريتمي).</li><li class=\"lvl-0\"><strong>Parts Per Million (ppm) — جزء في المليون:</strong> 1 ppm = 1 mg/kg في التربة، و1% = 10,000 ppm = 10 g/kg.</li><li class=\"lvl-0\"><strong>Milliequivalent (meq) — ميلي مكافئ:</strong> وحدة شحنة لا وزن: 1 meq/100g = 1 cmol(+)/kg، وتتحول للأوزان بمعامل خاص بكل أيون.</li></ul>\n<h3 id=\"sec-5\">معادلات SAR وESP</h3>\n<ul><li class=\"lvl-0\"><strong>Sodium Adsorption Ratio (SAR) — نسبة الصوديوم المدمص</strong> = Na ÷ √[(Ca+Mg)÷2]، وتركيزات المستخلص بـ meq/L.</li><li class=\"lvl-0\"><strong>Exchangeable Sodium Percentage (ESP) — نسبة الصوديوم المتبادل</strong> = (Na المتبادل ÷ CEC) × 100.</li></ul>\n<h3 id=\"sec-6\">Cation Exchange Capacity (CEC) — سعة التبادل الكاتيوني</h3>\n<ul><li class=\"lvl-0\">هي «مخزن» التربة للعناصر الموجبة (Ca, Mg, K, Na) على سطح الطين والدبال.</li><li class=\"lvl-0\">تربة طينية/عضوية = CEC عالية لوحدة الوزن؛ رملية فقيرة = CEC منخفضة — ودايما فسّر P وK المتاحين على ضوء CEC.</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-7\">M00 — التربة والعينة</h2>\n<h3 id=\"sec-8\">00.1 ما هي التربة؟</h3>\n<ul><li class=\"lvl-0\">التربة جسم طبيعي حي ذو <strong>آفاق (Horizon)</strong> وبناء ومسام — مش مجرد تراب. التراب مادة أُزيلت من سياقها، والعينة الجيدة ترجع بالسياق (موقع + عمق + تاريخ).</li><li class=\"lvl-0\">المكونات الحجمية النموذجية: معادن <strong>45%</strong>، مادة عضوية <strong>5%</strong>، ماء <strong>25%</strong>، هواء <strong>25%</strong> — دي نسب مرجعية مش ثوابت.</li><li class=\"lvl-0\">الآفاق بالحروف والإنجليزي: <strong>Organic horizon (O)</strong> عضوي، <strong>Surface mineral horizon (A)</strong> سطحي، <strong>Eluvial horizon (E)</strong> غسيل، <strong>Subsurface horizon (B)</strong> تحت سطحي/تراكم، <strong>Parent material horizon (C)</strong> مادة أم، <strong>Bedrock (R)</strong> صخر صلب. لاحقة صغيرة = صفة غالبة: k كربونات، y جبس، z أملاح.</li><li class=\"lvl-0\">معادلة التكوين عند <strong>Jenny</strong>: التربة Soil (S) دالة في <strong>Climate (Cl)</strong> المناخ، <strong>Organisms (o)</strong> الكائنات، <strong>Relief (r)</strong> التضاريس، <strong>Parent Material (p)</strong> المادة الأم، <strong>Time (t)</strong> الزمن.</li><li class=\"lvl-0\"><strong>Disturbed Sample — عينة مقلقلة:</strong> للكيمياء والقوام. <strong>Undisturbed Sample — عينة غير مقلقلة:</strong> للكثافة والمسامية والتوصيل المائي، ولازم تحافظ على بنائها.</li></ul>\n<h3 id=\"sec-9\">00.2 أخذ العينات</h3>\n<ul><li class=\"lvl-0\">الهدف: <strong>عينة ممثلة (Representative Sample)</strong> من وحدة متجانسة — الخلطة من مناطق مختلفة (رملية/طينية/ملحية) تخفي المشكلة برقم متوسط مضلل.</li><li class=\"lvl-0\"><strong>Composite Sample — عينة مركبة:</strong> 15–20 نقطة في الحقل المتجانس، تُخلط وتُقسّم بالربع لحوالي 1–2 كجم، وعمق 0–30 سم للخصوبة الروتينية.</li><li class=\"lvl-0\">الأعماق المنفصلة للملوحة: 0–15، 15–30، 30–60 سم — لا تخلط أعماقًا أبدًا.</li><li class=\"lvl-0\"><strong>Duplicate — عينة مكررة (QC):</strong> 5–10% من العينات بحد أدنى واحدة؛ الحقلية من نفس النقطة، والمعملية جزء تاني من نفس العينة.</li><li class=\"lvl-0\">تجنّب: قرب أكياس السماد، مسار المعدات، بعد التسميد مباشرة، وأدوات صدئة أو ملوثة. وللمعادن الثقيلة: أدوات ستانلس/بلاستيك وعبوات مخصصة.</li><li class=\"lvl-0\">أرقام كثافة العينات (عينة لكل 5 أفدنة...) <strong>ممارسات شائعة قابلة للتعديل</strong> حسب التجانس وبروتوكول المشروع، مش معايير ثابتة.</li><li class=\"lvl-0\">سلامة الحفر: متدخلش حفرة أعمق من 1.2 متر من غير تدعيم — خطر انهيار الجدار حقيقي.</li></ul>\n<h3 id=\"sec-10\">00.3 أنواع المعامل</h3>\n<ul><li class=\"lvl-0\">خصوبة: العناصر المتاحة. ملوحة وصودية: EC والعجينة المشبعة والأيونات وSAR/ESP. مياه: EC وSAR والبورون والمعادن. بيئي: معادن ثقيلة ومبيدات.</li><li class=\"lvl-0\">دورة العمل: طلب ← خطة عينات ← أخذ وتوثيق ← استلام وتجهيز ← تحليل وضبط جودة ← تقرير وتوصية ← أرشفة.</li><li class=\"lvl-0\">كل نتيجة ليها «صاحب»: مين وزن، مين قرأ، مين راجع.</li><li class=\"lvl-0\">النتيجة المتأخرة عن الموسم فقدت قيمتها حتى لو دقيقة.</li></ul>\n<h3 id=\"sec-11\">00.4 رحلة العينة</h3>\n<ul><li class=\"lvl-0\">الملصق <strong>داخل الكيس وخارجه</strong> برقم موحّد (جهة/منطقة/وحدة معاينة/عمق/تاريخ/تسلسل) — الخارجي يتلف، الداخلي بيحفظ الهوية.</li><li class=\"lvl-0\">ناقصة الهوية تُعزل برقم استلام داخلي فقط، ولا يُنسب لها موقع أو عمق إلا بتأكيد كتابي — تخمين البيانات أخطر من رفض العينة.</li><li class=\"lvl-0\">الحفظ حسب التحليل — <strong>عبوات منفصلة دايمًا</strong>: ميكروبيولوجيا ونيتروجين معدني = عينة طازجة مبردة 4°م وتحليل سريع؛ التحاليل الروتينية = تجفيف هوائي ثم نخل 2 مم؛ النيتروجين الكلي والمادة العضوية = طحن 0.5 مم.</li><li class=\"lvl-0\">مياه المعادن الثقيلة: عبوة مغسولة بالحمض + تثبيت حمضي حسب الطريقة. مياه الميكروبيولوجيا: عبوة معقمة وزمن قصير. ومن البئر: شغّل المضخة وصرّف الماء الراكد الأول وسجّل ده.</li><li class=\"lvl-0\">فرن 105°م <strong>ميحرقش</strong> المادة العضوية، لكنه بيغيّرها وبيطيّر مكونات — عشان كده التقديرات القياسية بتفترض تجفيفًا هوائيًا.</li><li class=\"lvl-0\">اسأل دايمًا: النيتروجين المطلوب <strong>كلي ولا معدني</strong>؟ الإجابة بتحدد التجهيز والحفظ كله.</li></ul>\n<h3 id=\"sec-12\">00.5 السلامة والتوثيق</h3>\n<ul><li class=\"lvl-0\">ثاني كرومات البوتاسيوم فيه <strong>كروم سداسي التكافؤ (Cr VI)</strong>: سام ومسرطن — منفصلًا عن المواد العضوية، نفاياته في حاوية موسومة لجهة مرخصة، ممنوع تخفيفه في الصرف.</li><li class=\"lvl-0\">ترتيب السلامة: اقرأ <strong>Safety Data Sheet (SDS)</strong> قبل أي مادة، غسالة عيون ودش طوارئ في المتناول، وإضافة الحمض للماء مش العكس.</li><li class=\"lvl-0\"><strong>ALCOA+:</strong> Attributable (من سجّل؟) Legible (واضح) Contemporaneous (في وقت الحدث) Original (الأصل) Accurate (دقيق) + Complete/Consistent/Enduring/Available.</li><li class=\"lvl-0\">تصحيح الدفتر: خط واحد فوق الخطأ، الصحيح بجانبه، توقيع وتاريخ وسبب — ممنوع الشطب الكثيف والمصحح وتمزيق الصفحات.</li><li class=\"lvl-0\">أخلاقيات: لا تفبرك نتيجة، لا تحذف قيمة شاذة من غير سبب موثق، ولا تختار العينة اللي «بتدي الرقم المطلوب».</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-13\">M01 — المكونات والتكوّن والقطاع: تعميق</h2>\n<h3 id=\"sec-14\">01.1 المكونات والوظائف بحسابات</h3>\n<ul><li class=\"lvl-0\">نفس توزيع M00 الحجمي (45/5/25/25) لكن افهمه كنسب مئوية من حجم كلي: لو عرفت اتنين احسب الباقي من الفراغات.</li><li class=\"lvl-0\">وظائف التربة الست: وسط نمو، مخزن ماء، مخزن عناصر، تهوية، حياة دقيقة، ترشيح وحماية — أي خلل فيها بيظهر في المحصول.</li></ul>\n<h3 id=\"sec-15\">01.2 تكوين تربة الدلتا الجديدة</h3>\n<ul><li class=\"lvl-0\">عوامل جيني الخمسة في الدلتا الجديدة: مناخ صحراوي حار (Cl)، مادة أم رملية/جيرية (p)، تضاريس شبه مستوية ومنخفضات (r)، كائنات قليلة طبيعيًا ثم تزيد بالزراعة (o)، زمن قصير (t) = تربة شابة بآفاق ضعيفة التمايز.</li><li class=\"lvl-0\">النتيجة العملية: قوام رملي/لوم رملي، كربونات كالسيوم مرتفعة، مادة عضوية أقل من 1% غالبًا، وخطورة ملوحة من المياه الجوفية والصرف.</li></ul>\n<h3 id=\"sec-16\">01.3 القطاع والاختيار</h3>\n<ul><li class=\"lvl-0\">اقرأ القطاع دايمًا: لون (Munsell Color Chart)، قوام، بناء، جذور، تفاعل مع <strong>Hydrochloric Acid (HCl)</strong> للكربونات، وحدود الآفاق، ومنسوب الماء.</li><li class=\"lvl-0\">آفاق تشخيصية: Calcic كربونات، Gypsic جبس، Salic أملاح، Argillic طين، Cambic تغيّر طفيف.</li><li class=\"lvl-0\">اختيار عمق العينة من القطاع: لكل عمق عينة مستقلة؛ الخلط بين عمقين = متوسط مضلل.</li><li class=\"lvl-0\"><strong>المتوسط المرجح (Weighted Average):</strong> مجموع (القيمة × سماكة العمق) ÷ مجموع السماكات — هو الصح عند دمج نتائج أعماق لأي حساب لمنطقة الجذور الكلية.</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-17\">M02 — أنواع التربة</h2>\n<h3 id=\"sec-18\">02.1 قراءة نوع التربة</h3>\n<ul><li class=\"lvl-0\">«النوع» حكم مركب: قوام + معدنية/عضوية + لون + بناء + ملوحة/جير + تاريخ ماء — مش كلمة واحدة.</li><li class=\"lvl-0\">أي نوع له مميزات وعيوب وإدارة تناسبه؛ مفيش نوع «سيئ بالمطلق».</li></ul>\n<h3 id=\"sec-19\">02.2 التربة الرملية (Sandy)</h3>\n<ul><li class=\"lvl-0\">سريعة التصريف، تتهوى كويس، لكن فقيرة في الماء والعناصر (CEC منخفض).</li><li class=\"lvl-0\">إدارتها: ري متكرر بكمية صغيرة، تسميد مجزأ، إضافة مادة عضوية.</li></ul>\n<h3 id=\"sec-20\">02.3 التربة الطينية (Clayey)</h3>\n<ul><li class=\"lvl-0\">تحتفظ بالماء والعناصر (CEC عالية) لكن بطيئة الصرف والتهوية، وتتشقق وتتضغط بسهولة.</li><li class=\"lvl-0\">إدارتها: حرث في رطوبة مناسبة، صرف، وتجنب العمل وهي طرية زيادة.</li></ul>\n<h3 id=\"sec-21\">02.4 التربة اللومية والطميية (Silty &amp; Loamy)</h3>\n<ul><li class=\"lvl-0\">اللوم (خليط رمل/طين/سلت متوازن) هو الأفضل زراعيًا غالبًا: توازن ماء وهواء وعناصر.</li><li class=\"lvl-0\">الطميية ناعمة وتحتفظ بالماء لكن ممكن تتقشر على السطح بعد الري.</li></ul>\n<h3 id=\"sec-22\">02.5 التربة الجيرية (Calcareous)</h3>\n<ul><li class=\"lvl-0\">غنية بكربونات الكالسيوم وpH مرتفع (7.5–8.5)، وتثبّت الفسفور والحديد والزنك.</li><li class=\"lvl-0\">إدارتها: صور أسمدة مناسبة للجيري، وحديد مخلّبي EDDHA عند النقص.</li></ul>\n<h3 id=\"sec-23\">02.6 أنواع أخرى والدلتا الجديدة</h3>\n<ul><li class=\"lvl-0\">عضوية: غنية بالمادة العضوية وCEC عالية لكنها ممكن تكون حمضية أو غدقة.</li><li class=\"lvl-0\">جبسية وصحراوية: فقيرة عضويًا، معادن مثبتة، ومشاكلها ملوحة وري أكتر من نقص عناصر.</li></ul>\n<h3 id=\"sec-24\">02.7 الأطلس المقارن</h3>\n<ul><li class=\"lvl-0\">قبل ما تكتب توصية اسأل 4 أسئلة: النوع إيه؟ الماء والصرف؟ الملوحة/الجير؟ إيه القيد الأول فعليًا؟</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-25\">M03 — الخصائص الفيزيائية</h2>\n<h3 id=\"sec-26\">03.1 القوام وحبيبات التربة</h3>\n<ul><li class=\"lvl-0\">القوام = نسب الرمل والسلت والطين (حجم الحبيبات): رمل &gt; سلت &gt; طين.</li><li class=\"lvl-0\"><strong>Soil Texture Triangle — مثلث قوام التربة:</strong> حدد النسبتين (رمل، طين) ونقطة التقاطع تديك اسم القوام (Sand, Loam, Clay...) بلا حفظ جداول.</li><li class=\"lvl-0\">التحليل بالهيدروميتر (Hydrometer) بيقدّر الطين والسلت من سرعة الترسيب بعد تشتيت العينة.</li></ul>\n<h3 id=\"sec-27\">03.2 البناء (Soil Structure)</h3>\n<ul><li class=\"lvl-0\"><strong>Water-Stable Aggregates (WSA) — التجمعات المستقرة مائيًا</strong> و<strong>Mean Weight Diameter (MWD) — متوسط القطر الموزون</strong> يقيسوا ثبات البناء ضد الماء.</li><li class=\"lvl-0\">بناء مستقر = مسام كبيرة للتهوية والصرف + مسام صغيرة لحفظ الماء — مادة عضوية وجذور وكالسيوم بيثبتوا التجمعات.</li></ul>\n<h3 id=\"sec-28\">03.3 الكثافات والمسامية</h3>\n<ul><li class=\"lvl-0\"><strong>Bulk Density (BD) — الكثافة الظاهرية</strong> = الوزن الجاف ÷ الحجم الكلي (g/cm³)، وبتنقاس بعينة غير مقلقلة أسطوانية.</li><li class=\"lvl-0\"><strong>Particle Density (PD) — كثافة الجسيمات</strong> = الوزن ÷ حجم الجسيمات الصلبة (حوالي 2.65 للكوارتز).</li><li class=\"lvl-0\"><strong>Total Porosity — المسامية الكلية</strong> = (1 − BD/PD) × 100%.</li><li class=\"lvl-0\"><strong>Air-Filled Porosity (AFP) — المسامية المملوءة بالهواء</strong> = المسامية الكلية − المحتوى المائي الحجمي. لو قلت عن 10% الجذور تختنق.</li><li class=\"lvl-0\"><strong>Field Capacity (FC) — السعة الحقلية</strong> و<strong>Permanent Wilting Point (PWP) — نقطة الذبول الدائم</strong> و<strong>Available Water (AW) — الماء المتاح</strong> = FC − PWP.</li><li class=\"lvl-0\">BD عالية + مسامية قليلة = انضغاط (Compaction): الحل فك الانضغاط ومادة عضوية، مش سماد زيادة.</li></ul>\n<h3 id=\"sec-29\">03.4 اللون والاتساق والحرارة</h3>\n<ul><li class=\"lvl-0\">اللون بـ<strong>Munsell Color Chart</strong>: Hue/Value/Chroma — غامق = عضوي/رطب، أحمر/أصفر = حديد مؤكسد، رمادي = غدق وقلّة تهوية.</li><li class=\"lvl-0\">حدود أتربرج: <strong>Liquid Limit (LL) — حد السيولة</strong>، <strong>Plastic Limit (PL) — حد اللدونة</strong>، <strong>Plasticity Index (PI) — مؤشر اللدونة</strong> = LL − PL.</li><li class=\"lvl-0\">الحرارة تحكم سرعة التحلل ونمو الميكروبات والجذور — باردة زيادة = بطء كل شيء، وحارة زيادة = فقد ماء سريع.</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-30\">M26 — تحليل النتائج والعلاج</h2>\n<h3 id=\"sec-31\">26.1 من الرقم إلى المعنى</h3>\n<ul><li class=\"lvl-0\">أي رقم يُقرأ ثلاثي: <strong>قيمة + وحدة + طريقة + عتبة للمقارنة</strong> — من غير عتبة الرقم صامت.</li><li class=\"lvl-0\">ترتيب الأسئلة قبل التفسير: الوحدة؟ الطريقة؟ العمق؟ هل العينة ممثلة؟ هل النتيجة منطقية مع باقي المؤشرات؟</li></ul>\n<h3 id=\"sec-32\">26.2 بطاقات المؤشرات (العتبات المهمة)</h3>\n<ul><li class=\"lvl-0\"><strong>ECe:</strong> أقل من 2 غير ملحية، 2–4 خفيفة، 4–8 متوسطة، 8–16 شديدة، أكثر من 16 شديدة جدًا (حسب المحصول).</li><li class=\"lvl-0\"><strong>pH:</strong> 6–7.5 مثالي لمعظم المحاصيل ومصر غالبًا قلوية 7.5–8.5؛ قلوية عالية تثبّت P والعناصر الصغرى.</li><li class=\"lvl-0\"><strong>Organic Matter (OM):</strong> أقل من 1% فقيرة — وحالة الدلتا الجديدة غالبًا أقل من كده فالمادة العضوية أولوية دائمة.</li><li class=\"lvl-0\"><strong>Calcium Carbonate (CaCO3):</strong> أكثر من 10–15% = تربة جيرية تعامل بعناية مع الفسفور والحديد.</li><li class=\"lvl-0\"><strong>Available Phosphorus (P) وAvailable Potassium (K) المتاحان:</strong> يُفسّران بـmg/kg حسب طريقة الاستخلاص والمنطقة، وبالتحول لـP₂O₅ وK₂O عند التوصية السمادية.</li><li class=\"lvl-0\">العناصر الصغرى بـ<strong>Diethylenetriaminepentaacetic Acid (DTPA)</strong>: نقص الحديد الشائع في الجيري يعالج بـ<strong>EDDHA</strong> أو رش ورقي.</li></ul>\n<h3 id=\"sec-33\">26.3 ربط النتائج ببعضها</h3>\n<ul><li class=\"lvl-0\">الرقم الواحد بيكذب: EC عالية + ESP عالية = صودية خطيرة؛ EC عالية + ESP منخفضة = ملحية أبسط (غسيل يكفي).</li><li class=\"lvl-0\"><strong>Carbon-to-Nitrogen Ratio (C/N):</strong> نسبة كربون لنيتروجين عالية في بقايا عضوية = تثبيت نيتروجين مؤقت وتعطيل نمو.</li></ul>\n<h3 id=\"sec-34\">26.4 قالب التحليل الرباعي والعلاج</h3>\n<ul><li class=\"lvl-0\">لكل مؤشر: <strong>ماذا يقول الرقم → الميزة → العيب → العلاج</strong>، وبعدين رتّب الأولويات.</li><li class=\"lvl-0\">الأملاح: غسيل بصرف شغال أولًا — من غير صرف الغسيل بيحرّك المشكلة لتحت بس.</li><li class=\"lvl-0\">الصودية: جبس (كالسيوم يستبدل الصوديوم) + غسيل، مش غسيل وحده لأن الغسيل لوحده يزود التشتت.</li><li class=\"lvl-0\">متطلب الغسيل <strong>Leaching Requirement (LR)</strong>: كمية ماء إضافية محسوبة فوق احتياج المحصول عشان الأملاح متتراكمش في منطقة الجذور.</li></ul>\n<h3 id=\"sec-35\">26.5 حالات تطبيقية</h3>\n<ul><li class=\"lvl-0\">اربط كل حالة بأربعة أسئلة: نوع التربة؟ ماء الري؟ صرف؟ تاريخ سماد؟ — من غير دول التوصية ناقصة.</li><li class=\"lvl-0\">اختم أي تقرير بـ3 أولويات علاج مرتبة وسبب كل واحدة، وموعد إعادة التحليل.</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-36\">مراجعة سريعة قبل النوم (5 دقائق)</h2>\n<ul><li class=\"lvl-0\">[ ] أقدر أفرق بين ECe وEC 1:5 وأقول ليه لا يُقارنان؟</li><li class=\"lvl-0\">[ ] حافظ معادلة Jenny وعواملها الخمسة بالإنجليزي والرمز؟</li><li class=\"lvl-0\">[ ] حافظ رموز الآفاق O, A, E, B, C, R بالإنجليزي؟</li><li class=\"lvl-0\">[ ] أعرف أطلع BD والمسامية وAW من بعض؟</li><li class=\"lvl-0\">[ ] أعرف خطوات المعايرة قبل/بعد التخفيف ومعامل التخفيف؟</li><li class=\"lvl-0\">[ ] أعرف أقرأ تقرير كامل وأطلع الميزة والعيب والعلاج لكل مؤشر؟</li></ul>",
+  "notesHtml": "<h1 id=\"sec-1\">نوتة أخصائي تحليل التربة</h1>\n<blockquote><p>دي نوتتك الشخصية: أهم المعلومات اللي لازم تكون عارفها وحافظها كأخصائي تحليل تربة، متقسمة حسب الدروس. راجعها قبل أي شغل معملي، وقبل أي تقرير.</p></blockquote>\n<h2 id=\"sec-2\">القواعد الذهبية العشرة (احفظها قبل أي حاجة)</h2>\n<ol><li class=\"lvl-0\"><strong>العينة قبل الجهاز:</strong> خطأ أخذ العينة أكبر من خطأ التحليل. عينة غير ممثلة = نتيجة بلا قيمة مهما كان الجهاز دقيقًا.</li><li class=\"lvl-0\"><strong>الوحدة والطريقة قبل الرقم:</strong> أي رقم من غير وحدة وطريقة (ECe ولا EC 1:5؟) مالوش معنى ولا يتصلح عليه قرار.</li><li class=\"lvl-0\"><strong>بلا هوية لا تحليل:</strong> عينة مجهولة الموقع أو العمق أو التاريخ تُرفض أو تُعلَّق — متخمّنش بياناتها أبدًا.</li><li class=\"lvl-0\"><strong>التركيز المطلوب للتهوية:</strong> معظم مشاكل التربة في مصر ملوحة + صودية + جير، مش نقص عنصر واحد.</li><li class=\"lvl-0\"><strong>التخفيف لا يغيّر المولات:</strong> يغيّر التركيز بس — وبعدين نرجع للتركيز الأصلي بمعامل التخفيف.</li><li class=\"lvl-0\"><strong>الهواء شريك الجذر:</strong> تربة مشبعة بالماء = جذور مخنوقة. المسامية والتهوية فيزياء قبل ما تكون كيمياء.</li><li class=\"lvl-0\"><strong>البلانك والتكرار والمرجعي:</strong> أي دفعة تحليل من غير Blank وDuplicate وReference مفيهاش ضبط جودة.</li><li class=\"lvl-0\"><strong>التوثيق يحمي النتيجة ويحميك:</strong> ALCOA+ — من سجّل، واضح، في وقته، أصلي، دقيق، كامل ومتاح.</li><li class=\"lvl-0\"><strong>السلامة شرط عمل مش اختيار:</strong> قفازات ونظارة وشفاط وSDS وغسالة عيون، والحمض يُضاف للماء مش العكس.</li><li class=\"lvl-0\"><strong>النتيجة غير المنطقية تتوقف قبل التقرير:</strong> راجع المصدر والطريقة والجهاز، وأعد التحليل — لا تُنشر رقمًا شاكك فيه.</li></ol>\n<hr class=\"section-rule\">\n<h2 id=\"sec-3\">الأساسيات: الوحدات والحساب</h2>\n<h3 id=\"sec-4\">الوحدات الأساسية</h3>\n<ul><li class=\"lvl-0\"><strong>Electrical Conductivity (EC) — التوصيل الكهربائي:</strong> مؤشر الأملاح الذائبة، وحدته <strong>dS/m</strong> = mS/cm = 1000 µS/cm.</li><li class=\"lvl-0\"><strong>Electrical Conductivity of Saturated Paste Extract (ECe) — توصيل العجينة المشبعة:</strong> المرجع الحقيقي لتصنيف ملوحة التربة، <strong>لا يُقارن</strong> بـ EC 1:5 مباشرة.</li><li class=\"lvl-0\"><strong>Potential of Hydrogen (pH) — الأس الهيدروجيني:</strong> كل درجة فرق = 10 أضعاف في الحموضة/القلوية (لوغاريتمي).</li><li class=\"lvl-0\"><strong>Parts Per Million (ppm) — جزء في المليون:</strong> 1 ppm = 1 mg/kg في التربة، و1% = 10,000 ppm = 10 g/kg.</li><li class=\"lvl-0\"><strong>Milliequivalent (meq) — ميلي مكافئ:</strong> وحدة شحنة لا وزن: 1 meq/100g = 1 cmol(+)/kg، وتتحول للأوزان بمعامل خاص بكل أيون.</li></ul>\n<h3 id=\"sec-5\">معادلات SAR وESP</h3>\n<ul><li class=\"lvl-0\"><strong>Sodium Adsorption Ratio (SAR) — نسبة الصوديوم المدمص</strong> = Na ÷ √[(Ca+Mg)÷2]، وتركيزات المستخلص بـ meq/L.</li><li class=\"lvl-0\"><strong>Exchangeable Sodium Percentage (ESP) — نسبة الصوديوم المتبادل</strong> = (Na المتبادل ÷ CEC) × 100.</li></ul>\n<h3 id=\"sec-6\">Cation Exchange Capacity (CEC) — سعة التبادل الكاتيوني</h3>\n<ul><li class=\"lvl-0\">هي «مخزن» التربة للعناصر الموجبة (Ca, Mg, K, Na) على سطح الطين والدبال.</li><li class=\"lvl-0\">تربة طينية/عضوية = CEC عالية لوحدة الوزن؛ رملية فقيرة = CEC منخفضة — ودايما فسّر P وK المتاحين على ضوء CEC.</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-7\">M00 — التربة والعينة</h2>\n<h3 id=\"sec-8\">00.1 ما هي التربة؟</h3>\n<ul><li class=\"lvl-0\">التربة جسم طبيعي حي ذو <strong>آفاق (Horizon)</strong> وبناء ومسام — مش مجرد تراب. التراب مادة أُزيلت من سياقها، والعينة الجيدة ترجع بالسياق (موقع + عمق + تاريخ).</li><li class=\"lvl-0\">المكونات الحجمية النموذجية: معادن <strong>45%</strong>، مادة عضوية <strong>5%</strong>، ماء <strong>25%</strong>، هواء <strong>25%</strong> — دي نسب مرجعية مش ثوابت.</li><li class=\"lvl-0\">الآفاق بالحروف والإنجليزي: <strong>Organic horizon (O)</strong> عضوي، <strong>Surface mineral horizon (A)</strong> سطحي، <strong>Eluvial horizon (E)</strong> غسيل، <strong>Subsurface horizon (B)</strong> تحت سطحي/تراكم، <strong>Parent material horizon (C)</strong> مادة أم، <strong>Bedrock (R)</strong> صخر صلب. لاحقة صغيرة = صفة غالبة: k كربونات، y جبس، z أملاح.</li><li class=\"lvl-0\">معادلة التكوين عند <strong>Jenny</strong>: التربة Soil (S) دالة في <strong>Climate (Cl)</strong> المناخ، <strong>Organisms (o)</strong> الكائنات، <strong>Relief (r)</strong> التضاريس، <strong>Parent Material (p)</strong> المادة الأم، <strong>Time (t)</strong> الزمن.</li><li class=\"lvl-0\"><strong>Disturbed Sample — عينة مقلقلة:</strong> للكيمياء والقوام. <strong>Undisturbed Sample — عينة غير مقلقلة:</strong> للكثافة والمسامية والتوصيل المائي، ولازم تحافظ على بنائها.</li></ul>\n<h3 id=\"sec-9\">00.2 أخذ العينات</h3>\n<ul><li class=\"lvl-0\">الهدف: <strong>عينة ممثلة (Representative Sample)</strong> من وحدة متجانسة — الخلطة من مناطق مختلفة (رملية/طينية/ملحية) تخفي المشكلة برقم متوسط مضلل.</li><li class=\"lvl-0\"><strong>Composite Sample — عينة مركبة:</strong> 15–20 نقطة في الحقل المتجانس، تُخلط وتُقسّم بالربع لحوالي 1–2 كجم، وعمق 0–30 سم للخصوبة الروتينية.</li><li class=\"lvl-0\">الأعماق المنفصلة للملوحة: 0–15، 15–30، 30–60 سم — لا تخلط أعماقًا أبدًا.</li><li class=\"lvl-0\"><strong>Duplicate — عينة مكررة (QC):</strong> 5–10% من العينات بحد أدنى واحدة؛ الحقلية من نفس النقطة، والمعملية جزء تاني من نفس العينة.</li><li class=\"lvl-0\">تجنّب: قرب أكياس السماد، مسار المعدات، بعد التسميد مباشرة، وأدوات صدئة أو ملوثة. وللمعادن الثقيلة: أدوات ستانلس/بلاستيك وعبوات مخصصة.</li><li class=\"lvl-0\">أرقام كثافة العينات (عينة لكل 5 أفدنة...) <strong>ممارسات شائعة قابلة للتعديل</strong> حسب التجانس وبروتوكول المشروع، مش معايير ثابتة.</li><li class=\"lvl-0\">سلامة الحفر: متدخلش حفرة أعمق من 1.2 متر من غير تدعيم — خطر انهيار الجدار حقيقي.</li></ul>\n<h3 id=\"sec-10\">00.3 أنواع المعامل</h3>\n<ul><li class=\"lvl-0\">خصوبة: العناصر المتاحة. ملوحة وصودية: EC والعجينة المشبعة والأيونات وSAR/ESP. مياه: EC وSAR والبورون والمعادن. بيئي: معادن ثقيلة ومبيدات.</li><li class=\"lvl-0\">دورة العمل: طلب ← خطة عينات ← أخذ وتوثيق ← استلام وتجهيز ← تحليل وضبط جودة ← تقرير وتوصية ← أرشفة.</li><li class=\"lvl-0\">كل نتيجة ليها «صاحب»: مين وزن، مين قرأ، مين راجع.</li><li class=\"lvl-0\">النتيجة المتأخرة عن الموسم فقدت قيمتها حتى لو دقيقة.</li></ul>\n<h3 id=\"sec-11\">00.4 رحلة العينة</h3>\n<ul><li class=\"lvl-0\">الملصق <strong>داخل الكيس وخارجه</strong> برقم موحّد (جهة/منطقة/وحدة معاينة/عمق/تاريخ/تسلسل) — الخارجي يتلف، الداخلي بيحفظ الهوية.</li><li class=\"lvl-0\">ناقصة الهوية تُعزل برقم استلام داخلي فقط، ولا يُنسب لها موقع أو عمق إلا بتأكيد كتابي — تخمين البيانات أخطر من رفض العينة.</li><li class=\"lvl-0\">الحفظ حسب التحليل — <strong>عبوات منفصلة دايمًا</strong>: ميكروبيولوجيا ونيتروجين معدني = عينة طازجة مبردة 4°م وتحليل سريع؛ التحاليل الروتينية = تجفيف هوائي ثم نخل 2 مم؛ النيتروجين الكلي والمادة العضوية = طحن 0.5 مم.</li><li class=\"lvl-0\">مياه المعادن الثقيلة: عبوة مغسولة بالحمض + تثبيت حمضي حسب الطريقة. مياه الميكروبيولوجيا: عبوة معقمة وزمن قصير. ومن البئر: شغّل المضخة وصرّف الماء الراكد الأول وسجّل ده.</li><li class=\"lvl-0\">فرن 105°م <strong>ميحرقش</strong> المادة العضوية، لكنه بيغيّرها وبيطيّر مكونات — عشان كده التقديرات القياسية بتفترض تجفيفًا هوائيًا.</li><li class=\"lvl-0\">اسأل دايمًا: النيتروجين المطلوب <strong>كلي ولا معدني</strong>؟ الإجابة بتحدد التجهيز والحفظ كله.</li></ul>\n<h3 id=\"sec-12\">00.5 السلامة والتوثيق</h3>\n<ul><li class=\"lvl-0\">ثاني كرومات البوتاسيوم فيه <strong>كروم سداسي التكافؤ (Cr VI)</strong>: سام ومسرطن — منفصلًا عن المواد العضوية، نفاياته في حاوية موسومة لجهة مرخصة، ممنوع تخفيفه في الصرف.</li><li class=\"lvl-0\">ترتيب السلامة: اقرأ <strong>Safety Data Sheet (SDS)</strong> قبل أي مادة، غسالة عيون ودش طوارئ في المتناول، وإضافة الحمض للماء مش العكس.</li><li class=\"lvl-0\"><strong>ALCOA+:</strong> Attributable (من سجّل؟) Legible (واضح) Contemporaneous (في وقت الحدث) Original (الأصل) Accurate (دقيق) + Complete/Consistent/Enduring/Available.</li><li class=\"lvl-0\">تصحيح الدفتر: خط واحد فوق الخطأ، الصحيح بجانبه، توقيع وتاريخ وسبب — ممنوع الشطب الكثيف والمصحح وتمزيق الصفحات.</li><li class=\"lvl-0\">أخلاقيات: لا تفبرك نتيجة، لا تحذف قيمة شاذة من غير سبب موثق، ولا تختار العينة اللي «بتدي الرقم المطلوب».</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-13\">M01 — المكونات والتكوّن والقطاع: تعميق</h2>\n<h3 id=\"sec-14\">01.1 المكونات والوظائف بحسابات</h3>\n<ul><li class=\"lvl-0\">نفس توزيع M00 الحجمي (45/5/25/25) لكن افهمه كنسب مئوية من حجم كلي: لو عرفت اتنين احسب الباقي من الفراغات.</li><li class=\"lvl-0\">وظائف التربة الست: وسط نمو، مخزن ماء، مخزن عناصر، تهوية، حياة دقيقة، ترشيح وحماية — أي خلل فيها بيظهر في المحصول.</li></ul>\n<h3 id=\"sec-15\">01.2 تكوين تربة الدلتا الجديدة</h3>\n<ul><li class=\"lvl-0\">عوامل جيني الخمسة في الدلتا الجديدة: مناخ صحراوي حار (Cl)، مادة أم رملية/جيرية (p)، تضاريس شبه مستوية ومنخفضات (r)، كائنات قليلة طبيعيًا ثم تزيد بالزراعة (o)، زمن قصير (t) = تربة شابة بآفاق ضعيفة التمايز.</li><li class=\"lvl-0\">النتيجة العملية: قوام رملي/لوم رملي، كربونات كالسيوم مرتفعة، مادة عضوية أقل من 1% غالبًا، وخطورة ملوحة من المياه الجوفية والصرف.</li></ul>\n<h3 id=\"sec-16\">01.3 القطاع والاختيار</h3>\n<ul><li class=\"lvl-0\">اقرأ القطاع دايمًا: لون (Munsell Color Chart)، قوام، بناء، جذور، تفاعل مع <strong>Hydrochloric Acid (HCl)</strong> للكربونات، وحدود الآفاق، ومنسوب الماء.</li><li class=\"lvl-0\">آفاق تشخيصية: Calcic كربونات، Gypsic جبس، Salic أملاح، Argillic طين، Cambic تغيّر طفيف.</li><li class=\"lvl-0\">اختيار عمق العينة من القطاع: لكل عمق عينة مستقلة؛ الخلط بين عمقين = متوسط مضلل.</li><li class=\"lvl-0\"><strong>المتوسط المرجح (Weighted Average):</strong> مجموع (القيمة × سماكة العمق) ÷ مجموع السماكات — هو الصح عند دمج نتائج أعماق لأي حساب لمنطقة الجذور الكلية.</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-17\">M02 — أنواع التربة</h2>\n<h3 id=\"sec-18\">02.1 قراءة نوع التربة</h3>\n<ul><li class=\"lvl-0\">«النوع» حكم مركب: قوام + معدنية/عضوية + لون + بناء + ملوحة/جير + تاريخ ماء — مش كلمة واحدة.</li><li class=\"lvl-0\">أي نوع له مميزات وعيوب وإدارة تناسبه؛ مفيش نوع «سيئ بالمطلق».</li></ul>\n<h3 id=\"sec-19\">02.2 التربة الرملية (Sandy)</h3>\n<ul><li class=\"lvl-0\">سريعة التصريف، تتهوى كويس، لكن فقيرة في الماء والعناصر (CEC منخفض).</li><li class=\"lvl-0\">إدارتها: ري متكرر بكمية صغيرة، تسميد مجزأ، إضافة مادة عضوية.</li></ul>\n<h3 id=\"sec-20\">02.3 التربة الطينية (Clayey)</h3>\n<ul><li class=\"lvl-0\">تحتفظ بالماء والعناصر (CEC عالية) لكن بطيئة الصرف والتهوية، وتتشقق وتتضغط بسهولة.</li><li class=\"lvl-0\">إدارتها: حرث في رطوبة مناسبة، صرف، وتجنب العمل وهي طرية زيادة.</li></ul>\n<h3 id=\"sec-21\">02.4 التربة اللومية والطميية (Silty &amp; Loamy)</h3>\n<ul><li class=\"lvl-0\">اللوم (خليط رمل/طين/سلت متوازن) هو الأفضل زراعيًا غالبًا: توازن ماء وهواء وعناصر.</li><li class=\"lvl-0\">الطميية ناعمة وتحتفظ بالماء لكن ممكن تتقشر على السطح بعد الري.</li></ul>\n<h3 id=\"sec-22\">02.5 التربة الجيرية (Calcareous)</h3>\n<ul><li class=\"lvl-0\">غنية بكربونات الكالسيوم وpH مرتفع (7.5–8.5)، وتثبّت الفسفور والحديد والزنك.</li><li class=\"lvl-0\">إدارتها: صور أسمدة مناسبة للجيري، وحديد مخلّبي EDDHA عند النقص.</li></ul>\n<h3 id=\"sec-23\">02.6 أنواع أخرى والدلتا الجديدة</h3>\n<ul><li class=\"lvl-0\">عضوية: غنية بالمادة العضوية وCEC عالية لكنها ممكن تكون حمضية أو غدقة.</li><li class=\"lvl-0\">جبسية وصحراوية: فقيرة عضويًا، معادن مثبتة، ومشاكلها ملوحة وري أكتر من نقص عناصر.</li></ul>\n<h3 id=\"sec-24\">02.7 الأطلس المقارن</h3>\n<ul><li class=\"lvl-0\">قبل ما تكتب توصية اسأل 4 أسئلة: النوع إيه؟ الماء والصرف؟ الملوحة/الجير؟ إيه القيد الأول فعليًا؟</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-25\">M03 — الخصائص الفيزيائية</h2>\n<h3 id=\"sec-26\">03.1 القوام وحبيبات التربة</h3>\n<ul><li class=\"lvl-0\">القوام = نسب الرمل والسلت والطين (حجم الحبيبات): رمل &gt; سلت &gt; طين.</li><li class=\"lvl-0\"><strong>Soil Texture Triangle — مثلث قوام التربة:</strong> حدد النسبتين (رمل، طين) ونقطة التقاطع تديك اسم القوام (Sand, Loam, Clay...) بلا حفظ جداول.</li><li class=\"lvl-0\">التحليل بالهيدروميتر (Hydrometer) بيقدّر الطين والسلت من سرعة الترسيب بعد تشتيت العينة.</li></ul>\n<h3 id=\"sec-27\">03.2 البناء (Soil Structure)</h3>\n<ul><li class=\"lvl-0\"><strong>Water-Stable Aggregates (WSA) — التجمعات المستقرة مائيًا</strong> و<strong>Mean Weight Diameter (MWD) — متوسط القطر الموزون</strong> يقيسوا ثبات البناء ضد الماء.</li><li class=\"lvl-0\">بناء مستقر = مسام كبيرة للتهوية والصرف + مسام صغيرة لحفظ الماء — مادة عضوية وجذور وكالسيوم بيثبتوا التجمعات.</li></ul>\n<h3 id=\"sec-28\">03.3 الكثافات والمسامية</h3>\n<ul><li class=\"lvl-0\"><strong>Bulk Density (BD) — الكثافة الظاهرية</strong> = الوزن الجاف ÷ الحجم الكلي (g/cm³)، وبتنقاس بعينة غير مقلقلة أسطوانية.</li><li class=\"lvl-0\"><strong>Particle Density (PD) — كثافة الجسيمات</strong> = الوزن ÷ حجم الجسيمات الصلبة (حوالي 2.65 للكوارتز).</li><li class=\"lvl-0\"><strong>Total Porosity — المسامية الكلية</strong> = (1 − BD/PD) × 100%.</li><li class=\"lvl-0\"><strong>Air-Filled Porosity (AFP) — المسامية المملوءة بالهواء</strong> = المسامية الكلية − المحتوى المائي الحجمي. لو قلت عن 10% الجذور تختنق.</li><li class=\"lvl-0\"><strong>Field Capacity (FC) — السعة الحقلية</strong> و<strong>Permanent Wilting Point (PWP) — نقطة الذبول الدائم</strong> و<strong>Available Water (AW) — الماء المتاح</strong> = FC − PWP.</li><li class=\"lvl-0\">BD عالية + مسامية قليلة = انضغاط (Compaction): الحل فك الانضغاط ومادة عضوية، مش سماد زيادة.</li></ul>\n<h3 id=\"sec-29\">03.4 اللون والاتساق والحرارة</h3>\n<ul><li class=\"lvl-0\">اللون بـ<strong>Munsell Color Chart</strong>: Hue/Value/Chroma — غامق = عضوي/رطب، أحمر/أصفر = حديد مؤكسد، رمادي = غدق وقلّة تهوية.</li><li class=\"lvl-0\">حدود أتربرج: <strong>Liquid Limit (LL) — حد السيولة</strong>، <strong>Plastic Limit (PL) — حد اللدونة</strong>، <strong>Plasticity Index (PI) — مؤشر اللدونة</strong> = LL − PL.</li><li class=\"lvl-0\">الحرارة تحكم سرعة التحلل ونمو الميكروبات والجذور — باردة زيادة = بطء كل شيء، وحارة زيادة = فقد ماء سريع.</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-30\">M04 — كيمياء التربة</h2>\n<h3 id=\"sec-31\">04.1 الغرويات والتبادل الأيوني وCEC</h3>\n<ul><li class=\"lvl-0\">أسطح الطين والدبال سالبة الشحنة تمسك الكاتيونات في صورة متبادلة قابلة للتحرر.</li><li class=\"lvl-0\"><strong>Cation Exchange Capacity (CEC) — سعة التبادل الكاتيوني</strong> = مجموع الكاتيونات المتبادلة (cmol(+)/kg)، وتزيد مع الطين المتمدد والدبال وارتفاع pH.</li><li class=\"lvl-0\">ترتيب قوة الإمساك: Al³⁺ &gt; Ca²⁺ &gt; Mg²⁺ &gt; K⁺ ≈ NH₄⁺ &gt; Na⁺.</li><li class=\"lvl-0\">التشبع القاعدي المنخفض في الحمضية يعني H⁺ وAl³⁺ على السطح — مؤشر حاجة للجير قبل أي توصية.</li></ul>\n<h3 id=\"sec-32\">04.2 pH والحاجة للجير</h3>\n<ul><li class=\"lvl-0\">احفظ الفرق: <strong>حموضة نشطة</strong> في المحلول (يقيسها pH) و<strong>حموضة احتياطية</strong> مدمصة (هي اللي تحدد الجير).</li><li class=\"lvl-0\">كل درجة pH = 10 أضعاف فرق تركيز H⁺.</li><li class=\"lvl-0\">جير نظري لهكتار: الحموضة (cmol/kg) × 0.5 جم/كجم × كتلة طبقة الحرث (~2 مليون كجم) — واذكر الافتراضات دايمًا (نقاوة، نعومة، عمق خلط).</li><li class=\"lvl-0\">تربة فيها CaCO3 حر pHها حوالين 7.3–8.4 ولا تنزل عن 7 بوجود الجير.</li></ul>\n<h3 id=\"sec-33\">04.3 EC والملوحة ومتطلب الغسيل</h3>\n<ul><li class=\"lvl-0\"><strong>Electrical Conductivity of Saturated Paste Extract (ECe) — توصيل العجينة المشبعة</strong> هو مرجع تصنيف الملوحة؛ EC 1:5 رقم تاني لا يُقارن به.</li><li class=\"lvl-0\">حدود كلاسيكية: &lt;2 غير ملحية، 2–4 خفيفة، 4–8 متوسطة، 8–16 شديدة، &gt;16 شديدة جدًا (مع عتبة خاصة لكل محصول).</li><li class=\"lvl-0\"><strong>Leaching Requirement (LR) — متطلب الغسيل</strong> = ECw ÷ (5×ECe الهدف − ECw)، ولا غسيل نافع من غير صرف شغال.</li></ul>\n<h3 id=\"sec-34\">04.4 SAR وESP والصودية</h3>\n<ul><li class=\"lvl-0\"><strong>Sodium Adsorption Ratio (SAR) — نسبة الصوديوم المدمص</strong> = Na ÷ √[(Ca+Mg)÷2] من مستخلص العجينة (meq/L).</li><li class=\"lvl-0\"><strong>Exchangeable Sodium Percentage (ESP) — نسبة الصوديوم المتبادل</strong> = Na المتبادل ÷ CEC × 100؛ فوق 15% = صودية.</li><li class=\"lvl-0\">الصودية علاجها كالسيوم (جبس) ثم غسيل، مش غسيل وحده (يشتت الطين ويقفل المسام).</li><li class=\"lvl-0\">جبس نظري يحتاج حسابًا معلن الافتراضات: (ESP حالي − هدف) × CEC ← صوديوم واجب إزاحته ← × 86 جم/مول شحنة × كتلة الطبقة.</li></ul>\n<h3 id=\"sec-35\">04.5 العضوي والجير والجبس معًا</h3>\n<ul><li class=\"lvl-0\"><strong>Organic Matter (OM) — المادة العضوية:</strong> OM = OC × 1.724؛ أقل من 1% فقيرة — وحالة الاستصلاح الغالبة.</li><li class=\"lvl-0\"><strong>Calcium Carbonate (CaCO3) — كربونات الكالسيوم:</strong> أكثر من 10–15% = جيرية تثبّت P والحديد والزنك وpH قلوي.</li><li class=\"lvl-0\">الجبس ذوبانيته محدودة: أرضية جبسية ECe عندها لا تقل عن ~2.2 dS/m من الجبس وحده — ميّزها عن الملوحة الضارة قبل الغسيل العبثي.</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-36\">M05 — ماء التربة</h2>\n<h3 id=\"sec-37\">05.1 جهود الماء</h3>\n<ul><li class=\"lvl-0\"><strong>Matric Potential — الجهد الماتريك:</strong> مسك التربة للماء (سالب)، الأسموزي: خفض الأملاح لطاقة الماء (سالب) — نبات في تربة مالحة رطبة يعطش طاقيًا.</li><li class=\"lvl-0\">1 bar = 100 kPa = 0.1 MPa؛ التنسومتر يقيس الماتريك حتى حوالي −80 kPa فقط.</li></ul>\n<h3 id=\"sec-38\">05.2 منحنى الاحتفاظ والماء المتاح</h3>\n<ul><li class=\"lvl-0\"><strong>Field Capacity (FC) — السعة الحقلية</strong> عند −33 kPa تقريبًا (الرملية −10 في بعض البروتوكولات)، <strong>Permanent Wilting Point (PWP) — نقطة الذبول الدائم</strong> عند −1500 kPa.</li><li class=\"lvl-0\"><strong>Available Water (AW) — الماء المتاح</strong> حجميًا = (FC − PWP) وزنًا ÷ 100 × الكثافة الظاهرية؛ والمخزون مم = AW × عمق الجذور بالمليمتر.</li><li class=\"lvl-0\">لا تستنزف كل الـAW قبل الري — ابدأ الري عند حوالي نصف الاستنفاد المأمون حسب المحصول والطقس.</li></ul>\n<h3 id=\"sec-39\">05.3 التسرب والنفاذية</h3>\n<ul><li class=\"lvl-0\"><strong>Infiltration — التسرب:</strong> معدل أولي عالٍ ثم مستقر يقترب من <strong>Saturated Hydraulic Conductivity (Ksat) — التوصيل المائي المشبع</strong>.</li><li class=\"lvl-0\">الصودية والطين المشتت يهدمان التسرب — زمن الري يُبنى على المعدل المستقر لا الأولي.</li></ul>\n<h3 id=\"sec-40\">05.4 قياس الرطوبة عمليًا</h3>\n<ul><li class=\"lvl-0\"><strong>Gravimetric Method — الطريقة الوزنية:</strong> (رطب − جاف 105°م) ÷ جاف = وزنًا؛ الحجمي = الوزني × BD.</li><li class=\"lvl-0\">تنسومتر لقرار الري الرطب، <strong>Time Domain Reflectometry (TDR) — الانعكاس الزمني</strong> ومجسات سعة للقراءات الحجمية بشرط معايرتها وملوحة التربة.</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-41\">M06 — الخصوبة وتغذية النبات</h2>\n<h3 id=\"sec-42\">06.1 العناصر الأساسية والنقص</h3>\n<ul><li class=\"lvl-0\">قانون ليبيغ: الحاصل محصور بالعنصر الأقل تيسيرًا نسبة للاحتياج.</li><li class=\"lvl-0\">متحرك (N, P, K, Mg) نقصه يبان على الأوراق القديمة أولًا؛ غير متحرك عمليًا (Ca, B, Fe) على النموات الحديثة.</li><li class=\"lvl-0\">التربية: التربة لا تُسمَّد من شكل عرض وحده — أكّد بتحليل قبل أي توصية.</li></ul>\n<h3 id=\"sec-43\">06.2 النيتروجين</h3>\n<ul><li class=\"lvl-0\">أمونيوم مدمص قليل الغسيل، نترات متحركة سريعة التغسل.</li><li class=\"lvl-0\">يوريا سطحية في القلوية تتطاير أمونيا — ادفن أو اسقِ فورًا.</li><li class=\"lvl-0\">كمية المنتج = جرعة N ÷ نسبة N في السماد، ومجزأة على دفعات.</li></ul>\n<h3 id=\"sec-44\">06.3 الفسفور</h3>\n<ul><li class=\"lvl-0\">قليل الحركة: المكان الموضعي قرب الجذر أهم من الكمية أحيانًا.</li><li class=\"lvl-0\">في الجيري مثبت بالكالسيوم، وفي الحمضي بالحديد والألومنيوم؛ التقدير بـ Olsen-P في القلوي والجيري.</li><li class=\"lvl-0\">التوصية تُكتب بـ P₂O₅ والتحويل: P × 2.29.</li></ul>\n<h3 id=\"sec-45\">06.4 البوتاسيوم</h3>\n<ul><li class=\"lvl-0\">فسّره مع CEC والطين: رقم واحد في رملية وطينية له معنيان مختلفان.</li><li class=\"lvl-0\">صوره: ذائب سريع، متبادل احتياطي، مثبت في معادن 2:1 بطيء التحرير.</li><li class=\"lvl-0\">التحويل: K × 1.20 = K₂O.</li></ul>\n<h3 id=\"sec-46\">06.5 العناصر الصغرى</h3>\n<ul><li class=\"lvl-0\">القلوية العالية تثبّط Fe وZn وMn رغم وفرتها الكلية — المشكلة تيسير لا كمية.</li><li class=\"lvl-0\">حديد جيري: مخلب EDDHA أو رش ورقي؛ كبريتات أرضية وحدها ضعيفة في الجير.</li><li class=\"lvl-0\">البورون: هامش ضيق بين النقص والسمية — جرعات محسوبة بالميزان فقط.</li></ul>\n<h3 id=\"sec-47\">06.6 التوصية السمادية</h3>\n<ul><li class=\"lvl-0\">الدرجة مثل 15-15-15 نسب N وP₂O₅ وK₂O — احسب المنتج من العنصر المحتاج واحسب فائض/نقص الباقي منه.</li><li class=\"lvl-0\">التوصية الجيدة: عنصر وجرعة ومنتج وتوقيت ومكان وسبب تعديل — وتُراجع بعد موسم بإعادة التحليل.</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-48\">M07 — المادة العضوية والأحياء الدقيقة</h2>\n<h3 id=\"sec-49\">07.1 المادة العضوية ونسبة C/N</h3>\n<ul><li class=\"lvl-0\"><strong>Carbon-to-Nitrogen Ratio (C/N) — نسبة الكربون للنيتروجين:</strong> أقل من ~20:1 تحلل يحرّر N، وأكثر من ~30:1 يثبّته الميكروبات مؤقتًا وتنافس النبات.</li><li class=\"lvl-0\">البقايا عالية الكربون (نشارة/قش) قبل الزراعة بأسابيع أو مع نيتروجين تعويضي محسوب.</li><li class=\"lvl-0\">OM تُبنى على سنوات منتظمة وتُقاس سنويًا — لا تُتوقع في موسم.</li></ul>\n<h3 id=\"sec-50\">07.2 أحياء التربة</h3>\n<ul><li class=\"lvl-0\">الريزوبيوم في عقد البقوليات شرطاه سلالة مناسبة ووسط غير قاتل (ملوحة/حموضة شديدة تعطل) — والنيتروجين المعدني الثقيل يثبط التعقد.</li><li class=\"lvl-0\">النترة أكسدة حيوية للأمونيوم لنترات تحتاج تهوية ودفء؛ الميكوريزا توسّع امتصاص الفسفور.</li><li class=\"lvl-0\">العينات الحيوية طازجة مبردة وسريعة — عكس التحاليل الكيميائية الجافة.</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-51\">M08 — تصنيف التربة ومسحها</h2>\n<h3 id=\"sec-52\">08.1 تصنيف USDA</h3>\n<ul><li class=\"lvl-0\">هرمية: رتبة ← تحت رتبة ← مجموعة عظمى ← مجموعة فرعية ← عائلة ← سلسلة.</li><li class=\"lvl-0\">التصنيف من آفاق تشخيصية مقاسة بحدود كمية، مش من اللون وحده.</li><li class=\"lvl-0\">رتب شائعة عندنا: Entisols حديثة، Aridisols صحراوية، Vertisols طينية متشققة — وكل اسم يُشتق من دليله لا من توقع جغرافي.</li></ul>\n<h3 id=\"sec-53\">08.2 مسح التربة</h3>\n<ul><li class=\"lvl-0\"><strong>Soil Survey — مسح التربة:</strong> دراسة بقطاعات موصوفة تُرسم وحداتها على خريطة.</li><li class=\"lvl-0\"><strong>Map Unit — وحدة الخريطة:</strong> تخطط العينات والقطاعات لكل وحدة على حدة، ولا تخلط وحدات مختلفة في عينة واحدة أبدًا.</li><li class=\"lvl-0\">حدود الخريطة تقريبية بين القطاعات والتحقق الحقلي واجب قبل الاستثمارات الكبيرة.</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-54\">M26 — تحليل النتائج والعلاج</h2>\n<h3 id=\"sec-55\">26.1 من الرقم إلى المعنى</h3>\n<ul><li class=\"lvl-0\">أي رقم يُقرأ ثلاثي: <strong>قيمة + وحدة + طريقة + عتبة للمقارنة</strong> — من غير عتبة الرقم صامت.</li><li class=\"lvl-0\">ترتيب الأسئلة قبل التفسير: الوحدة؟ الطريقة؟ العمق؟ هل العينة ممثلة؟ هل النتيجة منطقية مع باقي المؤشرات؟</li></ul>\n<h3 id=\"sec-56\">26.2 بطاقات المؤشرات (العتبات المهمة)</h3>\n<ul><li class=\"lvl-0\"><strong>ECe:</strong> أقل من 2 غير ملحية، 2–4 خفيفة، 4–8 متوسطة، 8–16 شديدة، أكثر من 16 شديدة جدًا (حسب المحصول).</li><li class=\"lvl-0\"><strong>pH:</strong> 6–7.5 مثالي لمعظم المحاصيل ومصر غالبًا قلوية 7.5–8.5؛ قلوية عالية تثبّت P والعناصر الصغرى.</li><li class=\"lvl-0\"><strong>Organic Matter (OM):</strong> أقل من 1% فقيرة — وحالة الدلتا الجديدة غالبًا أقل من كده فالمادة العضوية أولوية دائمة.</li><li class=\"lvl-0\"><strong>Calcium Carbonate (CaCO3):</strong> أكثر من 10–15% = تربة جيرية تعامل بعناية مع الفسفور والحديد.</li><li class=\"lvl-0\"><strong>Available Phosphorus (P) وAvailable Potassium (K) المتاحان:</strong> يُفسّران بـmg/kg حسب طريقة الاستخلاص والمنطقة، وبالتحول لـP₂O₅ وK₂O عند التوصية السمادية.</li><li class=\"lvl-0\">العناصر الصغرى بـ<strong>Diethylenetriaminepentaacetic Acid (DTPA)</strong>: نقص الحديد الشائع في الجيري يعالج بـ<strong>EDDHA</strong> أو رش ورقي.</li></ul>\n<h3 id=\"sec-57\">26.3 ربط النتائج ببعضها</h3>\n<ul><li class=\"lvl-0\">الرقم الواحد بيكذب: EC عالية + ESP عالية = صودية خطيرة؛ EC عالية + ESP منخفضة = ملحية أبسط (غسيل يكفي).</li><li class=\"lvl-0\"><strong>Carbon-to-Nitrogen Ratio (C/N):</strong> نسبة كربون لنيتروجين عالية في بقايا عضوية = تثبيت نيتروجين مؤقت وتعطيل نمو.</li></ul>\n<h3 id=\"sec-58\">26.4 قالب التحليل الرباعي والعلاج</h3>\n<ul><li class=\"lvl-0\">لكل مؤشر: <strong>ماذا يقول الرقم → الميزة → العيب → العلاج</strong>، وبعدين رتّب الأولويات.</li><li class=\"lvl-0\">الأملاح: غسيل بصرف شغال أولًا — من غير صرف الغسيل بيحرّك المشكلة لتحت بس.</li><li class=\"lvl-0\">الصودية: جبس (كالسيوم يستبدل الصوديوم) + غسيل، مش غسيل وحده لأن الغسيل لوحده يزود التشتت.</li><li class=\"lvl-0\">متطلب الغسيل <strong>Leaching Requirement (LR)</strong>: كمية ماء إضافية محسوبة فوق احتياج المحصول عشان الأملاح متتراكمش في منطقة الجذور.</li></ul>\n<h3 id=\"sec-59\">26.5 حالات تطبيقية</h3>\n<ul><li class=\"lvl-0\">اربط كل حالة بأربعة أسئلة: نوع التربة؟ ماء الري؟ صرف؟ تاريخ سماد؟ — من غير دول التوصية ناقصة.</li><li class=\"lvl-0\">اختم أي تقرير بـ3 أولويات علاج مرتبة وسبب كل واحدة، وموعد إعادة التحليل.</li></ul>\n<hr class=\"section-rule\">\n<h2 id=\"sec-60\">مراجعة سريعة قبل النوم (5 دقائق)</h2>\n<ul><li class=\"lvl-0\">[ ] أقدر أفرق بين ECe وEC 1:5 وأقول ليه لا يُقارنان؟</li><li class=\"lvl-0\">[ ] حافظ معادلة Jenny وعواملها الخمسة بالإنجليزي والرمز؟</li><li class=\"lvl-0\">[ ] حافظ رموز الآفاق O, A, E, B, C, R بالإنجليزي؟</li><li class=\"lvl-0\">[ ] أعرف أطلع BD والمسامية وAW من بعض؟</li><li class=\"lvl-0\">[ ] أعرف خطوات المعايرة قبل/بعد التخفيف ومعامل التخفيف؟</li><li class=\"lvl-0\">[ ] أعرف أقرأ تقرير كامل وأطلع الميزة والعيب والعلاج لكل مؤشر؟</li></ul>",
   "notesToc": [
     {
       "id": "sec-2",
@@ -2639,35 +3749,155 @@ window.COURSE = {
     {
       "id": "sec-30",
       "level": 2,
-      "text": "M26 — تحليل النتائج والعلاج"
+      "text": "M04 — كيمياء التربة"
     },
     {
       "id": "sec-31",
       "level": 3,
-      "text": "26.1 من الرقم إلى المعنى"
+      "text": "04.1 الغرويات والتبادل الأيوني وCEC"
     },
     {
       "id": "sec-32",
       "level": 3,
-      "text": "26.2 بطاقات المؤشرات (العتبات المهمة)"
+      "text": "04.2 pH والحاجة للجير"
     },
     {
       "id": "sec-33",
       "level": 3,
-      "text": "26.3 ربط النتائج ببعضها"
+      "text": "04.3 EC والملوحة ومتطلب الغسيل"
     },
     {
       "id": "sec-34",
       "level": 3,
-      "text": "26.4 قالب التحليل الرباعي والعلاج"
+      "text": "04.4 SAR وESP والصودية"
     },
     {
       "id": "sec-35",
       "level": 3,
-      "text": "26.5 حالات تطبيقية"
+      "text": "04.5 العضوي والجير والجبس معًا"
     },
     {
       "id": "sec-36",
+      "level": 2,
+      "text": "M05 — ماء التربة"
+    },
+    {
+      "id": "sec-37",
+      "level": 3,
+      "text": "05.1 جهود الماء"
+    },
+    {
+      "id": "sec-38",
+      "level": 3,
+      "text": "05.2 منحنى الاحتفاظ والماء المتاح"
+    },
+    {
+      "id": "sec-39",
+      "level": 3,
+      "text": "05.3 التسرب والنفاذية"
+    },
+    {
+      "id": "sec-40",
+      "level": 3,
+      "text": "05.4 قياس الرطوبة عمليًا"
+    },
+    {
+      "id": "sec-41",
+      "level": 2,
+      "text": "M06 — الخصوبة وتغذية النبات"
+    },
+    {
+      "id": "sec-42",
+      "level": 3,
+      "text": "06.1 العناصر الأساسية والنقص"
+    },
+    {
+      "id": "sec-43",
+      "level": 3,
+      "text": "06.2 النيتروجين"
+    },
+    {
+      "id": "sec-44",
+      "level": 3,
+      "text": "06.3 الفسفور"
+    },
+    {
+      "id": "sec-45",
+      "level": 3,
+      "text": "06.4 البوتاسيوم"
+    },
+    {
+      "id": "sec-46",
+      "level": 3,
+      "text": "06.5 العناصر الصغرى"
+    },
+    {
+      "id": "sec-47",
+      "level": 3,
+      "text": "06.6 التوصية السمادية"
+    },
+    {
+      "id": "sec-48",
+      "level": 2,
+      "text": "M07 — المادة العضوية والأحياء الدقيقة"
+    },
+    {
+      "id": "sec-49",
+      "level": 3,
+      "text": "07.1 المادة العضوية ونسبة C/N"
+    },
+    {
+      "id": "sec-50",
+      "level": 3,
+      "text": "07.2 أحياء التربة"
+    },
+    {
+      "id": "sec-51",
+      "level": 2,
+      "text": "M08 — تصنيف التربة ومسحها"
+    },
+    {
+      "id": "sec-52",
+      "level": 3,
+      "text": "08.1 تصنيف USDA"
+    },
+    {
+      "id": "sec-53",
+      "level": 3,
+      "text": "08.2 مسح التربة"
+    },
+    {
+      "id": "sec-54",
+      "level": 2,
+      "text": "M26 — تحليل النتائج والعلاج"
+    },
+    {
+      "id": "sec-55",
+      "level": 3,
+      "text": "26.1 من الرقم إلى المعنى"
+    },
+    {
+      "id": "sec-56",
+      "level": 3,
+      "text": "26.2 بطاقات المؤشرات (العتبات المهمة)"
+    },
+    {
+      "id": "sec-57",
+      "level": 3,
+      "text": "26.3 ربط النتائج ببعضها"
+    },
+    {
+      "id": "sec-58",
+      "level": 3,
+      "text": "26.4 قالب التحليل الرباعي والعلاج"
+    },
+    {
+      "id": "sec-59",
+      "level": 3,
+      "text": "26.5 حالات تطبيقية"
+    },
+    {
+      "id": "sec-60",
       "level": 2,
       "text": "مراجعة سريعة قبل النوم (5 دقائق)"
     }
