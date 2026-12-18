@@ -684,6 +684,59 @@
     content.innerHTML =
       COURSE.notesHtml ||
       '<p class="muted">النوتة غير متاحة حاليًا. أعد بناء بيانات الموقع.</p>';
+
+    // تحويل كل درس لورقة كراسة متدبّسة بدبوس، مع تأثير تصغير الورقة السابقة عند التمرير
+    const papers = [];
+    let currentPaper = null;
+    Array.from(content.children).forEach((node) => {
+      const isGolden = node.tagName === "H2" && /الذهبية/.test(node.textContent || "");
+      if (node.tagName === "H3" || isGolden) {
+        currentPaper = document.createElement("article");
+        currentPaper.className = "note-paper";
+        currentPaper.innerHTML = '<span class="note-pin" aria-hidden="true"></span>';
+        content.insertBefore(currentPaper, node);
+        currentPaper.appendChild(node);
+        papers.push(currentPaper);
+      } else if (currentPaper && node.tagName !== "H2") {
+        currentPaper.appendChild(node);
+      } else {
+        currentPaper = null;
+      }
+    });
+    document.documentElement.classList.add("notes-snap");
+    // سكرول ثلاثي الأبعاد على الورق: الورقة الداخلة تلف من تحت، والسابقة تلف وتصغر وتبهت لفوق
+    if (papers.length) {
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      let ticking = false;
+      const updatePapers = () => {
+        const vh = window.innerHeight || 800;
+        papers.forEach((paper) => {
+          const r = paper.getBoundingClientRect();
+          const center = r.top + r.height / 2;
+          const rel = (center - vh * 0.55) / vh; // موجب = لسه داخلة من تحت، سالب = خرجت فوق
+          const enter = clamp01(rel * 1.6);
+          const leave = clamp01(-rel * 1.35);
+          const rx = enter * 16 - leave * 12;
+          const ty = enter * 54 - leave * 28;
+          const sc = 1 - enter * 0.05 - leave * 0.07;
+          const op = 1 - enter * 0.55 - leave * 0.42;
+          const blur = Math.max(enter, leave) * 2.2;
+          paper.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) translateY(${ty.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+          paper.style.opacity = op.toFixed(2);
+          paper.style.filter = blur > 0.15 ? `blur(${blur.toFixed(1)}px)` : "";
+        });
+        ticking = false;
+      };
+      const onScrollPapers = () => {
+        if (!ticking) {
+          requestAnimationFrame(updatePapers);
+          ticking = true;
+        }
+      };
+      window.addEventListener("scroll", onScrollPapers, { passive: true });
+      window.addEventListener("resize", onScrollPapers);
+      updatePapers();
+    }
     const tocList = $("#tocList");
     if (tocList) {
       tocList.innerHTML = (COURSE.notesToc || [])
@@ -1013,7 +1066,6 @@
     const items = [
       ["mailto:ahmednagahbadr@gmail.com", "البريد الإلكتروني", "sl-mail", "✉", false],
       ["https://www.linkedin.com/in/ahmed-nagah-160342373/", "LinkedIn", "sl-li", "in", true],
-      ["https://www.facebook.com/ahmed.badr.712714", "Facebook", "sl-fb", "f", true],
       ["https://wa.me/201280888527", "واتساب", "sl-wa", "✆", true],
     ];
     const rail = document.createElement("nav");
