@@ -700,6 +700,80 @@
         currentPaper = null;
       }
     });
+
+    // كل معلومة: سطر مختصر ظاهر، وشرحها الكامل يفتح عند الضغط عليه
+    $$(".note-paper", content).forEach((paper) => {
+      $$("li", paper).forEach((li) => {
+        const strong = li.querySelector("strong");
+        let head = "";
+        let bodyNodes = [];
+        if (strong) {
+          head = strong.textContent.trim();
+          let seenStrong = false;
+          Array.from(li.childNodes).forEach((n) => {
+            if (n === strong) {
+              seenStrong = true;
+              return;
+            }
+            if (seenStrong || n !== strong) bodyNodes.push(n.cloneNode(true));
+          });
+          const firstText = bodyNodes.find((n) => n.nodeType === 3);
+          if (firstText)
+            firstText.textContent = firstText.textContent.replace(/^\s*[:—–-]\s*/, "");
+        } else {
+          const text = li.textContent.trim().replace(/\s+/g, " ");
+          const m = text.match(/^(.{10,70}?)(?::\s| — |\. )/);
+          head = m ? m[1].trim() : text.slice(0, 70);
+          bodyNodes = [document.createTextNode(m ? text.slice(m[0].length) : text)];
+        }
+        if (!head) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "note-head";
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = head;
+        const body = document.createElement("div");
+        body.className = "note-body";
+        const inner = document.createElement("div");
+        inner.className = "note-body-inner";
+        bodyNodes
+          .filter((n) => !(n.nodeType === 3 && !n.textContent.trim()))
+          .forEach((n) => inner.appendChild(n));
+        body.appendChild(inner);
+        li.classList.add("note-item");
+        li.innerHTML = "";
+        li.appendChild(btn);
+        li.appendChild(body);
+        btn.addEventListener("click", () => {
+          const open = li.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open)
+            $$(".note-item.open", paper).forEach((o) => {
+              if (o !== li) {
+                o.classList.remove("open");
+                const b = o.querySelector(".note-head");
+                if (b) b.setAttribute("aria-expanded", "false");
+              }
+            });
+        });
+      });
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "note-expand-all";
+      allBtn.textContent = "عرض شرح الكل";
+      allBtn.addEventListener("click", () => {
+        const items = $$(".note-item", paper);
+        const anyClosed = items.some((i) => !i.classList.contains("open"));
+        items.forEach((i) => {
+          i.classList.toggle("open", anyClosed);
+          const b = i.querySelector(".note-head");
+          if (b) b.setAttribute("aria-expanded", anyClosed ? "true" : "false");
+        });
+        allBtn.textContent = anyClosed ? "إخفاء الشرح" : "عرض شرح الكل";
+      });
+      paper.appendChild(allBtn);
+    });
+
     const tocList = $("#tocList");
     if (tocList) {
       tocList.innerHTML = (COURSE.notesToc || [])
