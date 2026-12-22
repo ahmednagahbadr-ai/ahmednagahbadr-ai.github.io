@@ -96,10 +96,27 @@
   function migrateGuestProgress(email) {
     try {
       const key = `turba_progress_${email}`;
-      if (!localStorage.getItem(key)) {
-        const guest = localStorage.getItem(GUEST_KEY);
-        if (guest) localStorage.setItem(key, guest);
+      const guestRaw = localStorage.getItem(GUEST_KEY);
+      if (!guestRaw) return;
+      const guest = JSON.parse(guestRaw);
+      const existingRaw = localStorage.getItem(key);
+      if (!existingRaw) {
+        localStorage.setItem(key, guestRaw);
+        return;
       }
+      // دمج فعلي بدل التجاهل الصامت: اتحاد المكتملات، وأفضل نتيجة اختبار لكل وحدة
+      const existing = JSON.parse(existingRaw);
+      const merged = {
+        completed: { ...(guest.completed || {}) },
+        quiz: { ...(guest.quiz || {}) },
+      };
+      Object.entries(existing.completed || {}).forEach(([id, at]) => {
+        if (!merged.completed[id] || at < merged.completed[id]) merged.completed[id] = at;
+      });
+      Object.entries(existing.quiz || {}).forEach(([id, rec]) => {
+        if (!merged.quiz[id] || (rec && rec.percent > (merged.quiz[id].percent || 0))) merged.quiz[id] = rec;
+      });
+      localStorage.setItem(key, JSON.stringify(merged));
     } catch (error) {
       /* تجاهل */
     }
@@ -166,10 +183,58 @@
     const toggle = $("#navToggle");
     const nav = $("#siteNav");
     if (toggle && nav) {
-      toggle.addEventListener("click", () => nav.classList.toggle("open"));
+      toggle.setAttribute("aria-expanded", nav.classList.contains("open") ? "true" : "false");
+      toggle.setAttribute("aria-controls", "siteNav");
+      toggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      nav.addEventListener("click", (e) => {
+        if (e.target.closest("a")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+      });
     }
     const version = $("#versionText");
     if (version) version.textContent = COURSE.version || "2.0";
+  }
+
+  // ------------------------------------------------------------ home search
+  function initSiteSearch() {
+    const input = $("#siteSearchInput");
+    const box = $("#siteSearchResults");
+    if (!input || !box) return;
+    const norm = (s) => (s || "").toString().toLowerCase().replace(/[\u064B-\u0652]/g, "");
+    input.addEventListener("input", () => {
+      const q = norm(input.value.trim());
+      if (q.length < 2) { box.innerHTML = ""; return; }
+      const out = [];
+      const push = (label, title, href) => { if (out.length < 14) out.push({ label, title, href }); };
+      (COURSE.modules || []).forEach((m) => {
+        if (norm(m.title).includes(q)) push("وحدة", m.title, `module.html?id=${m.id}`);
+        (m.toc || []).forEach((t) => {
+          if (norm(t.text).includes(q)) push("درس", `${m.id.replace("m", "M")} — ${t.text}`, `module.html?id=${m.id}#${t.id}`);
+        });
+      });
+      (COURSE.notesToc || []).forEach((t) => {
+        if (norm(t.text).includes(q)) push("النوتة", t.text, `notes.html#${t.id}`);
+      });
+      (COURSE.referencesToc || []).forEach((t) => {
+        if (norm(t.text).includes(q)) push("المصادر", t.text, `references.html#${t.id}`);
+      });
+      ((window.EXPERIMENTS || {}).experiments || []).forEach((e) => {
+        if (norm(e.title).includes(q)) push("تجربة", e.title, "experiments.html");
+      });
+      Object.entries((window.VIDEOS || {}).lessons || {}).forEach(([code, arr]) => {
+        (arr || []).forEach((v) => {
+          if (norm(v.title).includes(q)) push(`فيديو درس ${code}`, v.title, `video.html?id=${v.id}`);
+        });
+      });
+      box.innerHTML = out.length
+        ? out.map((r) => `<a class="btn btn-outline btn-sm" style="justify-content:flex-start;text-align:right" href="${esc(r.href)}"><strong>${esc(r.label)}:</strong>&nbsp;${esc(r.title)}</a>`).join("")
+        : '<span class="muted">لا نتائج مطابقة — جرّب مصطلحًا إنجليزيًّا (SAR, EC, pH) أو كلمة أقصر.</span>';
+    });
   }
 
   // ------------------------------------------------------------ home
@@ -337,7 +402,7 @@
         vids
           .map(
             (v) =>
-              `<a class="lesson-video-link" href="video.html?id=${esc(v.id)}" target="_blank" rel="noopener">▶ ${esc(v.title)}</a>` +
+              `<a class="lesson-video-link" href="video.html?id=${esc(v.id)}">▶ ${esc(v.title)}</a>` +
               (v.about ? `<span class="lesson-video-about">${esc(v.about)}</span>` : "")
           )
           .join("");
@@ -801,7 +866,7 @@
 
   // ------------------------------------------------------------ videos
   function videoCard(v, lessonLabel) {
-    return `<a class="video-card" href="video.html?id=${esc(v.id)}" target="_blank" rel="noopener">
+    return `<a class="video-card" href="video.html?id=${esc(v.id)}">
       <span class="video-play">▶</span>
       <span class="video-title">${esc(v.title)}</span>
       ${v.about ? `<span class="video-about">${esc(v.about)}</span>` : ""}
@@ -882,7 +947,7 @@
       const videos = (e.videos || [])
         .map(
           (v) =>
-            `<a class="lesson-video-link" href="video.html?id=${esc(v.id)}" target="_blank" rel="noopener">▶ ${esc(v.title)}</a>` +
+            `<a class="lesson-video-link" href="video.html?id=${esc(v.id)}">▶ ${esc(v.title)}</a>` +
             (v.about ? `<span class="lesson-video-about">${esc(v.about)}</span>` : "")
         )
         .join("");
@@ -1287,7 +1352,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     initHeader();
     const page = document.body.dataset.page;
-    if (page === "home") renderHome();
+    if (page === "home") { renderHome(); initSiteSearch(); }
     if (page === "module") renderModulePage();
     if (page === "quiz") renderQuizPage();
     if (page === "progress") renderProgressPage();
