@@ -783,6 +783,22 @@
     }
   }
 
+  // ------------------------------------------------------------ references
+  function renderReferencesPage() {
+    const content = $("#refsContent");
+    if (!content) return;
+    content.innerHTML =
+      COURSE.referencesHtml ||
+      '<p class="muted">المراجع غير متاحة حاليًا. أعد بناء بيانات الموقع.</p>';
+    const tocList = $("#tocList");
+    if (tocList) {
+      tocList.innerHTML = (COURSE.referencesToc || [])
+        .filter((item) => item.level === 2)
+        .map((item) => `<li><a href="#${item.id}">${esc(item.text)}</a></li>`)
+        .join("");
+    }
+  }
+
   // ------------------------------------------------------------ videos
   function videoCard(v, lessonLabel) {
     return `<a class="video-card" href="video.html?id=${esc(v.id)}" target="_blank" rel="noopener">
@@ -1278,6 +1294,7 @@
     if (page === "basics") renderBasicsPage();
     if (page === "videos") renderVideosPage();
     if (page === "notes") renderNotesPage();
+    if (page === "references") renderReferencesPage();
     if (page === "experiments") renderExperimentsPage();
     if (page === "video") renderVideoPage();
     initScrollPolish();
