@@ -6,13 +6,13 @@
   --bg-soft: #efe9dc;
   --card: #fffdf8;
   --ink: #1e2a23;
-  --muted: #66736a;
+  --muted: #55645a;
   --green: #2f6b4f;
   --green-d: #173d2c;
   --green-l: #e4efe8;
   --gold: #c39a3b;
   --gold-l: #f6ecd3;
-  --clay: #a9673f;
+  --clay: #8a4f27;
   --line: #e3dccb;
   --danger: #b3453a;
   --danger-l: #f8e7e4;
@@ -30,7 +30,18 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
+.skip-link {
+  position: absolute; top: -60px; inset-inline-start: 16px; z-index: 200;
+  background: var(--green-d); color: #fff; padding: 10px 18px; border-radius: 0 0 12px 12px;
+  font-weight: 800; text-decoration: none;
+}
+.skip-link:focus { top: 0; }
 html { scrollbar-width: thin; scrollbar-color: var(--green) var(--bg-soft); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg-soft); }

@@ -21,7 +21,9 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;")
+      .replace(/`/g, "&#96;");
 
   const getParam = (name) => new URLSearchParams(window.location.search).get(name);
 
@@ -62,7 +64,9 @@
 
   function getUsers() {
     try {
-      return JSON.parse(localStorage.getItem(USERS_KEY) || "{}") || {};
+      const parsed = JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
+      // تخزين تالف (مصفوفة/قيمة غير متوقعة) لا يجب أن يعطّل التسجيل
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
     } catch (error) {
       return {};
     }
@@ -337,7 +341,11 @@
     const percent = Math.min(100, Math.round((done / total) * 100));
     const bar = $("#progressBar");
     const text = $("#progressText");
-    if (bar) bar.style.width = percent + "%";
+    if (bar) {
+      bar.style.width = percent + "%";
+      const wrap = bar.closest("[role='progressbar']") || bar.parentElement;
+      if (wrap) wrap.setAttribute("aria-valuenow", String(percent));
+    }
     if (text) text.textContent = `${done} / ${total}`;
   }
 
@@ -712,7 +720,8 @@
       .join("");
 
     const reset = $("#resetProgress");
-    if (reset) {
+    if (reset && !reset.dataset.bound) {
+      reset.dataset.bound = "1";
       reset.addEventListener("click", () => {
         if (!window.confirm("هل تريد مسح كل سجل التقدم والاختبارات من هذا المتصفح؟")) return;
         state = { completed: {}, quiz: {} };
@@ -1059,7 +1068,7 @@
     root.innerHTML = `
       <div class="breadcrumb"><a href="index.html">الرئيسية</a> / <a href="videos.html">الفيديوهات</a> / شرح فيديو</div>
       <h1 class="video-detail-title">${esc(found.title)}</h1>
-      <div class="video-embed-wrap"><iframe src="https://www.youtube.com/embed/${esc(vid)}" title="${esc(found.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="video-embed-wrap"><iframe src="https://www.youtube.com/embed/${esc(vid)}" title="${esc(found.title)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       <div class="video-detail-actions">
         <a class="btn btn-primary" href="https://www.youtube.com/watch?v=${esc(vid)}" target="_blank" rel="noopener">شاهد على يوتيوب مباشرة ↗</a>
         <a class="btn btn-outline" href="videos.html">كل الفيديوهات</a>
@@ -1240,7 +1249,7 @@
           <p class="auth-error" id="loginError"></p>
           <button class="btn btn-primary btn-wide" type="submit">دخول</button>
         </form>
-        <p class="auth-note">الحسابات بتتخزن على جهازك (متصفحك) في النسخة المجانية الحالية من الموقع.</p>
+        <p class="auth-note">تنبيه صريح: الحسابات والتقدم يُحفظان على هذا الجهاز فقط (متصفحك) ببصمة بسيطة لا تحمي كلمة المرور من شخص يصل للجهاز — لا تستخدم كلمة مرور مهمة، ولا تتوقع مزامنة أو استردادًا بين الأجهزة.</p>
       </div>`;
     document.body.appendChild(overlay);
 
