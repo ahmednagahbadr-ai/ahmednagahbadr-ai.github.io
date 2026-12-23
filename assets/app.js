@@ -1469,6 +1469,6 @@
     initScrollPolish();
     initSocialRail();
     initAuth();
-    initLang();
+    // الواجهة عربية فقط (RTL) — أُلغي مبدّل اللغة بطلب المالك
   });
 })();
