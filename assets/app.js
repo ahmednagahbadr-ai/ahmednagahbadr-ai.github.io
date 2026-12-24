@@ -255,13 +255,13 @@
     }
 
     const CAREER_BRANCHES = [
-      { id: "soil", icon: "🌍", title: "تحليل التربة والمياه", en: "Soil & Water Analysis", desc: "الكورس الكامل المنجز: من العينة والتجهيز للتحليلات الفيزيائية والكيميائية والتفسير والتوصية والجودة.", href: "module.html?id=m00", cta: "افتح كورس التربة الكامل (34 وحدة)", parts: ["p0", "p1", "p2", "p3", "p4", "p5", "p6"] },
-      { id: "crops", icon: "🌾", title: "المحاصيل الحقلية والاستراتيجية", en: "Field & Strategic Crops", desc: "وحدات مستقلة بعقيدة التربة: القمح والذرة وبنجر السكر والبطاطس من الزراعة للحصاد والجودة.", href: "module.html?id=c01", cta: "افتح فرع المحاصيل", parts: ["p8"] },
-      { id: "horti", icon: "🍊", title: "البساتين والخضر والصوب", en: "Horticulture & Greenhouses", desc: "موالح وفاكهة وخضر وصوب ومشاتل — يُبنى تباعًا بنفس مستوى التربة والمحاصيل.", href: "module.html?id=a00", cta: "الأساس الجامع أولًا", parts: [] },
-      { id: "animal", icon: "🐄", title: "الإنتاج الحيواني والألبان", en: "Animal Production & Dairy", desc: "تغذية وإنتاج ماشية ودواجن وأسماك وسيلاج وأعلاف — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
-      { id: "food", icon: "🧴", title: "جودة الأغذية وسلامتها", en: "Food Quality & Safety", desc: "تصنيع وحفظ ورقابة جودة واعتماد غذائي — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
-      { id: "biotech", icon: "🧬", title: "التكنولوجيا الحيوية الزراعية", en: "Agricultural Biotechnology", desc: "كيمياء حيوية ووراثة وميكروبيولوجي تطبيقية وأنسجة نباتية — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
-      { id: "econ", icon: "📈", title: "الاقتصاد الزراعي والإرشاد", en: "Agricultural Economics & Extension", desc: "إدارة مزرعة وتسويق وتمويل وسلاسل إمداد — أساسها في وحدة A00 وتُعمَّق لاحقًا.", href: "module.html?id=a00", cta: "افتح وحدة الأساس الجامع", parts: [] },
+      { id: "soil", icon: "🌍", title: "الأراضي والمياه", en: "Soils & Water", depts: "قسم الأراضي والمياه — تحليل تربة ومياه، استصلاح، خصوبة، ري وصرف", desc: "الكورس الكامل المنجز: من العينة والتجهيز للتحليلات الفيزيائية والكيميائية والتفسير والتوصية والجودة.", href: "module.html?id=m00", cta: "افتح كورس التربة الكامل (34 وحدة)", parts: ["p0", "p1", "p2", "p3", "p4", "p5", "p6"] },
+      { id: "plantprod", icon: "🌾", title: "الإنتاج النباتي", en: "Plant Production", depts: "المحاصيل · البساتين (فاكهة) · الخضر · النبات الزراعي · بساتين الزينة", desc: "محاصيل استراتيجية وبساتين وصوب: وحدات قائمة للقمح والذرة والبنجر والبطاطس، وتُبنى الموالح والخضر تباعًا.", href: "module.html?id=c01", cta: "افتح فرع الإنتاج النباتي", parts: ["p8"] },
+      { id: "protection", icon: "🛡️", title: "وقاية النبات وأمراضه", en: "Plant Protection & Pathology", depts: "أمراض النبات · الحشرات الاقتصادية والمبيدات · النيماتولوجيا", desc: "تشخيص ومكافحة متكاملة للآفات والأمراض والمبيدات — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
+      { id: "animal", icon: "🐄", title: "الإنتاج الحيواني والألبان", en: "Animal Production & Dairy", depts: "الإنتاج الحيواني · الدواجن · الألبان ومنتجاتها · الثروة السمكية", desc: "تغذية وإنتاج ماشية ودواجن وأسماك وألبان وسيلاج وأعلاف — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
+      { id: "food", icon: "🧴", title: "سلامة الأغذية والألبان وجودتها", en: "Food Safety, Dairy & Quality", depts: "علوم وتكنولوجيا الأغذية · الصناعات الغذائية · الألبان · سلامة الغذاء والجودة", desc: "تصنيع وحفظ وسلامة ورقابة جودة واعتماد غذائي — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
+      { id: "biotech", icon: "🧬", title: "التكنولوجيا الحيوية الزراعية", en: "Agricultural Biotechnology", depts: "الكيمياء الحيوية الزراعية · الوراثة · الميكروبيولوجيا الزراعية", desc: "كيمياء حيوية ووراثة وميكروبيولوجي تطبيقية وأنسجة نباتية — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
+      { id: "econ", icon: "📈", title: "الاقتصاد والإرشاد والهندسة الزراعية", en: "Agri Economics, Extension & Engineering", depts: "الاقتصاد الزراعي · المجتمع الريفي والإرشاد الزراعي · الهندسة الزراعية والميكنة", desc: "إدارة مزرعة وتسويق وتمويل وسلاسل إمداد وميكنة — أساسها في وحدة A00 وتُعمَّق لاحقًا.", href: "module.html?id=a00", cta: "افتح وحدة الأساس الجامع", parts: [] },
     ];
     const branchesBox = $("#careerBranches");
     if (branchesBox) {
@@ -273,6 +273,7 @@
         const state = modObjs.length ? `${modObjs.length} وحدة · ${lessons} درسًا · ${hours} ساعة` : "قيد البناء على نفس مستوى التربة";
         return `<article class="part-card branch-card" data-branch="${b.id}">
           <div class="part-top"><span class="part-num">${b.icon}</span><div><h3>${esc(b.title)}</h3><p class="part-sub" dir="ltr" style="text-align:left">${esc(b.en)}</p></div><span class="part-meta">${esc(state)}</span></div>
+          <p class="dept-line">📚 الأقسام الجامعية: ${esc(b.depts)}</p>
           <p>${esc(b.desc)}</p>
           <div class="branch-actions"><a class="btn btn-primary btn-sm" href="${b.href}">${esc(b.cta)}</a><a class="btn btn-outline btn-sm" href="module.html?id=a00">الأساس الجامع A00</a></div>
         </article>`;

@@ -438,6 +438,7 @@ a:hover { color: var(--green-d); }
 .tree-root-badge small { display: block; font-size: 12px; font-weight: 600; color: var(--gold-l); margin-top: 3px; }
 .tree-trunk { width: 6px; height: 38px; background: linear-gradient(var(--gold), var(--green)); margin: 0 auto; border-radius: 3px; }
 .branch-card { border-top: 5px solid var(--gold); }
+.dept-line { font-size: 13px; font-weight: 700; color: var(--green-d); background: var(--green-l); border: 1px solid #cfe3d6; border-radius: 10px; padding: 8px 12px; }
 .branch-card .part-num { font-size: 22px; background: var(--gold-l); border: 1px solid var(--gold); }
 .branch-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 #careerBranches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
