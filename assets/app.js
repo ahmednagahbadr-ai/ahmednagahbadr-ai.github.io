@@ -405,9 +405,30 @@
       if (!vids.length) return;
       const box = document.createElement("div");
       box.className = "lesson-videos";
+      const cats = [
+        ["theory-ar", "📘 نظري — بالعربية"],
+        ["practical-ar", "🧪 عملي (التجربة) — بالعربية"],
+        ["theory-en", "📘 Theory — English"],
+        ["practical-en", "🧪 Practical (experiment) — English"],
+      ];
+      const grouped = cats
+        .map(([key, label]) => {
+          const arr = vids.filter((v) => (v.cat || "theory-ar") === key);
+          if (!arr.length) return "";
+          return `<div class="lesson-videos-cat">${label}</div>` + arr
+            .map(
+              (v) =>
+                `<a class="lesson-video-link" href="video.html?id=${esc(v.id)}">▶ ${esc(v.title)}</a>` +
+                (v.about ? `<span class="lesson-video-about">${esc(v.about)}</span>` : "")
+            )
+            .join("");
+        })
+        .join("");
+      const rest = vids.filter((v) => !cats.some(([k]) => k === (v.cat || "theory-ar")));
       box.innerHTML =
-        `<div class="lesson-videos-title">🎬 فيديوهات هذا الدرس على يوتيوب</div>` +
-        vids
+        `<div class="lesson-videos-title">🎬 فيديوهات هذا الدرس — نظري وعملي بالعربي والإنجليزي</div>` +
+        grouped +
+        rest
           .map(
             (v) =>
               `<a class="lesson-video-link" href="video.html?id=${esc(v.id)}">▶ ${esc(v.title)}</a>` +

@@ -537,13 +537,8 @@ a:hover { color: var(--green-d); }
 .article-card h3 { font-size: 19px; margin: 28px 0 10px; color: var(--green-d); scroll-margin-top: 92px; }
 .article-card h4 { font-size: 16.5px; margin: 22px 0 8px; color: var(--clay); }
 .article-card p { margin: 0 0 14px; direction: rtl; text-align: right; }
-.infographic {
-  display: block; width: 100%; max-width: 880px; height: auto; margin: 18px auto;
-  border: 1px solid var(--line); border-radius: 16px; background: #fffdf8;
-  box-shadow: var(--shadow-sm);
-}
-.poster-band { margin: 26px 0; }
-.poster-band img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.lesson-videos-cats { display: grid; gap: 6px; margin-bottom: 8px; }
+.lesson-videos-cat { font-size: 12.5px; font-weight: 800; color: var(--green-d); background: var(--green-l); border: 1px solid #cfe3d6; border-radius: 8px; padding: 5px 10px; }
 .article-card ul, .article-card ol { margin: 0 0 16px; padding-right: 22px; }
 .article-card li { margin-bottom: 7px; }
 .article-card li.lvl-1 { margin-right: 18px; list-style: circle; }
