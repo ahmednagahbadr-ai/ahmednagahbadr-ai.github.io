@@ -171,14 +171,14 @@
   // كل فرع له صفحاته الخاصة: أساسيات/فيديوهات/نوتة/مصادر/تجارب/خريطة/وحدات — التربة فرع مكتمل، والباقي تُبنى تباعًا
   const BRANCHES = {
     soil: { title: "الأراضي والمياه", en: "Soils & Water", partIds: ["p0", "p1", "p2", "p3", "p4", "p5", "p6"], exp: true },
-    plantprod: { title: "الإنتاج النباتي", en: "Plant Production", partIds: ["p8"], exp: false },
+    plantprod: { title: "الإنتاج النباتي", en: "Plant Production", partIds: ["p8", "p9"], exp: false },
     protection: { title: "وقاية النبات وأمراضه", en: "Plant Protection & Pathology", partIds: [], exp: false },
     animal: { title: "الإنتاج الحيواني والألبان", en: "Animal Production & Dairy", partIds: [], exp: false },
     food: { title: "سلامة الأغذية والألبان وجودتها", en: "Food Safety & Quality", partIds: [], exp: false },
     biotech: { title: "التكنولوجيا الحيوية الزراعية", en: "Agricultural Biotechnology", partIds: [], exp: false },
     econ: { title: "الاقتصاد والإرشاد والهندسة الزراعية", en: "Agri Economics, Extension & Engineering", partIds: [], exp: false },
   };
-  const LESSON_PREFIX = { a00: "A0", c01: "C1", c02: "C2", c03: "C3", c04: "C4" };
+  const LESSON_PREFIX = { a00: "A0", c01: "C1", c02: "C2", c03: "C3", c04: "C4", p00: "P00", p01: "P01", p02: "P02", p03: "P03", p04: "P04", p05: "P05", p06: "P06", p07: "P07", p08: "P08", p09: "P09", p10: "P10", p11: "P11" };
   const prefixFor = (mid) => mid && LESSON_PREFIX[mid] ? LESSON_PREFIX[mid] : String(mid || "").slice(1);
   const moduleForCode = (code) => {
     const p = String(code || "").split(".")[0];
@@ -312,7 +312,7 @@
 
     const CAREER_BRANCHES = [
       { id: "soil", icon: "🌍", title: "الأراضي والمياه", en: "Soils & Water", depts: "قسم الأراضي والمياه — تحليل تربة ومياه، استصلاح، خصوبة، ري وصرف", desc: "الكورس الكامل المنجز: من العينة والتجهيز للتحليلات الفيزيائية والكيميائية والتفسير والتوصية والجودة.", href: "branch.html?branch=soil", cta: "افتح فرع الأراضي والمياه (34 وحدة)", parts: ["p0", "p1", "p2", "p3", "p4", "p5", "p6"] },
-      { id: "plantprod", icon: "🌾", title: "الإنتاج النباتي", en: "Plant Production", depts: "المحاصيل · البساتين (فاكهة) · الخضر · النبات الزراعي · بساتين الزينة", desc: "محاصيل استراتيجية وبساتين وصوب: وحدات قائمة للقمح والذرة والبنجر والبطاطس، وتُبنى الموالح والخضر تباعًا.", href: "branch.html?branch=plantprod", cta: "افتح فرع الإنتاج النباتي", parts: ["p8"] },
+      { id: "plantprod", icon: "🌾", title: "الإنتاج النباتي", en: "Plant Production", depts: "المحاصيل · البساتين (فاكهة) · الخضر · النبات الزراعي · بساتين الزينة", desc: "فرع كامل P00–P11: تشخيص قطعة وتجهيز وتسوية بالليزر وري وتغذية وحبوب وبقوليات وخضر وفاكهة وحشائش وحصاد وتخزين وميكنة وإدارة وتصدير — مرجع ميداني بنفس كفاءة التربة.", href: "branch.html?branch=plantprod", cta: "افتح فرع الإنتاج النباتي الكامل", parts: ["p8", "p9"] },
       { id: "protection", icon: "🛡️", title: "وقاية النبات وأمراضه", en: "Plant Protection & Pathology", depts: "أمراض النبات · الحشرات الاقتصادية والمبيدات · النيماتولوجيا", desc: "تشخيص ومكافحة متكاملة للآفات والأمراض والمبيدات — في خارطة الطريق التالية.", href: "branch.html?branch=protection", cta: "افتح فرع الوقاية", parts: [] },
       { id: "animal", icon: "🐄", title: "الإنتاج الحيواني والألبان", en: "Animal Production & Dairy", depts: "الإنتاج الحيواني · الدواجن · الألبان ومنتجاتها · الثروة السمكية", desc: "تغذية وإنتاج ماشية ودواجن وأسماك وألبان وسيلاج وأعلاف — في خارطة الطريق التالية.", href: "branch.html?branch=animal", cta: "افتح فرع الإنتاج الحيواني", parts: [] },
       { id: "food", icon: "🧴", title: "سلامة الأغذية والألبان وجودتها", en: "Food Safety, Dairy & Quality", depts: "علوم وتكنولوجيا الأغذية · الصناعات الغذائية · الألبان · سلامة الغذاء والجودة", desc: "تصنيع وحفظ وسلامة ورقابة جودة واعتماد غذائي — في خارطة الطريق التالية.", href: "branch.html?branch=food", cta: "افتح فرع سلامة الأغذية", parts: [] },
