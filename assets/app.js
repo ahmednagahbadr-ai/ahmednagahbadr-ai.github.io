@@ -254,9 +254,34 @@
         <div class="stat"><b>${ready}</b><span>وحدات متاحة الآن</span></div>`;
     }
 
-    const parts = $("#partsGrid");
+    const CAREER_BRANCHES = [
+      { id: "soil", icon: "🌍", title: "تحليل التربة والمياه", en: "Soil & Water Analysis", desc: "الكورس الكامل المنجز: من العينة والتجهيز للتحليلات الفيزيائية والكيميائية والتفسير والتوصية والجودة.", href: "module.html?id=m00", cta: "افتح كورس التربة الكامل (34 وحدة)", parts: ["p0", "p1", "p2", "p3", "p4", "p5", "p6"] },
+      { id: "crops", icon: "🌾", title: "المحاصيل الحقلية والاستراتيجية", en: "Field & Strategic Crops", desc: "وحدات مستقلة بعقيدة التربة: القمح والذرة وبنجر السكر والبطاطس من الزراعة للحصاد والجودة.", href: "module.html?id=c01", cta: "افتح فرع المحاصيل", parts: ["p8"] },
+      { id: "horti", icon: "🍊", title: "البساتين والخضر والصوب", en: "Horticulture & Greenhouses", desc: "موالح وفاكهة وخضر وصوب ومشاتل — يُبنى تباعًا بنفس مستوى التربة والمحاصيل.", href: "module.html?id=a00", cta: "الأساس الجامع أولًا", parts: [] },
+      { id: "animal", icon: "🐄", title: "الإنتاج الحيواني والألبان", en: "Animal Production & Dairy", desc: "تغذية وإنتاج ماشية ودواجن وأسماك وسيلاج وأعلاف — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
+      { id: "food", icon: "🧴", title: "جودة الأغذية وسلامتها", en: "Food Quality & Safety", desc: "تصنيع وحفظ ورقابة جودة واعتماد غذائي — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
+      { id: "biotech", icon: "🧬", title: "التكنولوجيا الحيوية الزراعية", en: "Agricultural Biotechnology", desc: "كيمياء حيوية ووراثة وميكروبيولوجي تطبيقية وأنسجة نباتية — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
+      { id: "econ", icon: "📈", title: "الاقتصاد الزراعي والإرشاد", en: "Agricultural Economics & Extension", desc: "إدارة مزرعة وتسويق وتمويل وسلاسل إمداد — أساسها في وحدة A00 وتُعمَّق لاحقًا.", href: "module.html?id=a00", cta: "افتح وحدة الأساس الجامع", parts: [] },
+    ];
+    const branchesBox = $("#careerBranches");
+    if (branchesBox) {
+      branchesBox.innerHTML = CAREER_BRANCHES.map((b) => {
+        const mods = (b.parts || []).flatMap((pid) => ((COURSE.parts || []).find((p) => p.id === pid) || {}).modules || []);
+        const modObjs = mods.map((mid) => moduleById(mid)).filter(Boolean);
+        const hours = modObjs.reduce((s, m) => s + (m.hours || 0), 0);
+        const lessons = modObjs.reduce((s, m) => s + (m.lessons || 0), 0);
+        const state = modObjs.length ? `${modObjs.length} وحدة · ${lessons} درسًا · ${hours} ساعة` : "قيد البناء على نفس مستوى التربة";
+        return `<article class="part-card branch-card" data-branch="${b.id}">
+          <div class="part-top"><span class="part-num">${b.icon}</span><div><h3>${esc(b.title)}</h3><p class="part-sub" dir="ltr" style="text-align:left">${esc(b.en)}</p></div><span class="part-meta">${esc(state)}</span></div>
+          <p>${esc(b.desc)}</p>
+          <div class="branch-actions"><a class="btn btn-primary btn-sm" href="${b.href}">${esc(b.cta)}</a><a class="btn btn-outline btn-sm" href="module.html?id=a00">الأساس الجامع A00</a></div>
+        </article>`;
+      }).join("");
+    }
+
+    const parts = $("#soilPartsGrid") || $("#partsGrid");
     if (parts) {
-      parts.innerHTML = (COURSE.parts || [])
+      parts.innerHTML = (COURSE.parts || []).filter((p) => p.id !== "p8")
         .map((part, index) => {
           const modules = (part.modules || []).map((id) => moduleById(id)).filter(Boolean);
           const readyCount = modules.filter((m) => m.status === "ready").length;
