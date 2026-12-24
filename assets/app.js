@@ -167,6 +167,48 @@
     return (COURSE.modules || []).find((item) => String(item.id || "").toLowerCase() === want);
   }
 
+  // ------------------------------------------------------------ branches (الفروع المهنية)
+  // كل فرع له صفحاته الخاصة: أساسيات/فيديوهات/نوتة/مصادر/تجارب/خريطة/وحدات — التربة فرع مكتمل، والباقي تُبنى تباعًا
+  const BRANCHES = {
+    soil: { title: "تحليل التربة والمياه", en: "Soil & Water Analysis", prefix: "", partIds: ["p0", "p1", "p2", "p3", "p4", "p5", "p6"], exp: true },
+    crops: { title: "المحاصيل الحقلية والاستراتيجية", en: "Field Crops", prefix: "c", partIds: ["p8"], exp: false },
+    protection: { title: "وقاية النبات وأمراضه", en: "Plant Protection & Pathology", prefix: "p", partIds: [], exp: false },
+    animal: { title: "الإنتاج الحيواني والألبان", en: "Animal Production & Dairy", prefix: "n", partIds: [], exp: false },
+    food: { title: "سلامة الأغذية والألبان وجودتها", en: "Food Safety & Quality", prefix: "f", partIds: [], exp: false },
+    biotech: { title: "التكنولوجيا الحيوية الزراعية", en: "Agricultural Biotechnology", prefix: "b", partIds: [], exp: false },
+    econ: { title: "الاقتصاد والإرشاد والهندسة الزراعية", en: "Agri Economics & Extension", prefix: "e", partIds: [], exp: false },
+  };
+  function currentBranch() {
+    const b = (getParam("branch") || "soil").toLowerCase();
+    return BRANCHES[b] ? b : "soil";
+  }
+  function branchModules(branchId) {
+    const b = BRANCHES[branchId];
+    if (!b) return [];
+    const ids = new Set((b.partIds || []).flatMap((pid) => ((COURSE.parts || []).find((p) => p.id === pid) || {}).modules || []));
+    return (COURSE.modules || []).filter((m) => ids.has(m.id));
+  }
+  function branchHref(page, branchId) {
+    const b = branchId || currentBranch();
+    return b === "soil" ? page : `${page}?branch=${b}`;
+  }
+  function initBranchBar() {
+    const nav = $("#siteNav");
+    if (!nav) return;
+    const cur = currentBranch();
+    const bar = document.createElement("div");
+    bar.className = "branch-bar";
+    bar.innerHTML = `<span class="branch-bar-label">الفرع الحالي:</span><select id="branchSelect" aria-label="اختر الفرع المهني">${Object.entries(BRANCHES).map(([id, b]) => `<option value="${id}" ${id === cur ? "selected" : ""}>${esc(b.title)}${branchModules(id).length ? " (" + branchModules(id).length + " وحدة)" : ""}</option>`).join("")}</select><a class="btn btn-outline btn-sm" href="index.html#career-tree">كل الفروع ↑ الشجرة</a>`;
+    const header = $(".site-header");
+    if (header) header.after(bar);
+    const sel = bar.querySelector("#branchSelect");
+    if (sel) sel.addEventListener("change", () => {
+      const page = location.pathname.split("/").pop() || "index.html";
+      const target = sel.value === "soil" ? page : `${page}?branch=${sel.value}`;
+      window.location.href = target;
+    });
+  }
+
   function partById(id) {
     return (COURSE.parts || []).find((item) => item.id === id);
   }
@@ -256,7 +298,7 @@
 
     const CAREER_BRANCHES = [
       { id: "soil", icon: "🌍", title: "الأراضي والمياه", en: "Soils & Water", depts: "قسم الأراضي والمياه — تحليل تربة ومياه، استصلاح، خصوبة، ري وصرف", desc: "الكورس الكامل المنجز: من العينة والتجهيز للتحليلات الفيزيائية والكيميائية والتفسير والتوصية والجودة.", href: "module.html?id=m00", cta: "افتح كورس التربة الكامل (34 وحدة)", parts: ["p0", "p1", "p2", "p3", "p4", "p5", "p6"] },
-      { id: "plantprod", icon: "🌾", title: "الإنتاج النباتي", en: "Plant Production", depts: "المحاصيل · البساتين (فاكهة) · الخضر · النبات الزراعي · بساتين الزينة", desc: "محاصيل استراتيجية وبساتين وصوب: وحدات قائمة للقمح والذرة والبنجر والبطاطس، وتُبنى الموالح والخضر تباعًا.", href: "module.html?id=c01", cta: "افتح فرع الإنتاج النباتي", parts: ["p8"] },
+      { id: "plantprod", icon: "🌾", title: "الإنتاج النباتي", en: "Plant Production", depts: "المحاصيل · البساتين (فاكهة) · الخضر · النبات الزراعي · بساتين الزينة", desc: "محاصيل استراتيجية وبساتين وصوب: وحدات قائمة للقمح والذرة والبنجر والبطاطس، وتُبنى الموالح والخضر تباعًا.", href: "videos.html?branch=plantprod", cta: "افتح فرع الإنتاج النباتي", parts: ["p8"] },
       { id: "protection", icon: "🛡️", title: "وقاية النبات وأمراضه", en: "Plant Protection & Pathology", depts: "أمراض النبات · الحشرات الاقتصادية والمبيدات · النيماتولوجيا", desc: "تشخيص ومكافحة متكاملة للآفات والأمراض والمبيدات — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
       { id: "animal", icon: "🐄", title: "الإنتاج الحيواني والألبان", en: "Animal Production & Dairy", depts: "الإنتاج الحيواني · الدواجن · الألبان ومنتجاتها · الثروة السمكية", desc: "تغذية وإنتاج ماشية ودواجن وأسماك وألبان وسيلاج وأعلاف — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
       { id: "food", icon: "🧴", title: "سلامة الأغذية والألبان وجودتها", en: "Food Safety, Dairy & Quality", depts: "علوم وتكنولوجيا الأغذية · الصناعات الغذائية · الألبان · سلامة الغذاء والجودة", desc: "تصنيع وحفظ وسلامة ورقابة جودة واعتماد غذائي — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
@@ -934,15 +976,16 @@
   function renderVideosPage() {
     const root = $("#videosRoot");
     if (!root) return;
+    const branchId = currentBranch();
     const lessons = VIDEOS.lessons || {};
-    const basics = VIDEOS.basics || [];
+    const basics = branchId === "soil" ? VIDEOS.basics || [] : [];
     let html = "";
     if (basics.length) {
       html += `<section class="videos-group"><h2>فيديوهات صندوق الأساسيات</h2><div class="video-grid">${basics
         .map((v) => videoCard(v, ""))
         .join("")}</div></section>`;
     }
-    (COURSE.modules || [])
+    branchModules(branchId)
       .filter((m) => m.status === "ready")
       .forEach((mod) => {
         const codes = Object.keys(lessons)
@@ -982,6 +1025,11 @@
   function renderExperimentsPage() {
     const root = $("#experimentsRoot");
     if (!root) return;
+    if (!BRANCHES[currentBranch()].exp) {
+      root.innerHTML = `<p class="muted">لا توجد تجارب بعد لفرع «${esc(BRANCHES[currentBranch()].title)}» — تُبنى تباعًا بنفس منهج فرع التربة. <a href="${branchHref("experiments.html", "soil")}">جرّب تجارب فرع التربة</a></p>`;
+      const toc0 = $("#tocList"); if (toc0) toc0.innerHTML = "";
+      return;
+    }
     const tocList = $("#tocList");
     if (tocList) {
       tocList.innerHTML = EXPERIMENTS.map(
@@ -1413,6 +1461,7 @@
   // ------------------------------------------------------------ init
   document.addEventListener("DOMContentLoaded", () => {
     initHeader();
+    initBranchBar();
     const page = document.body.dataset.page;
     if (page === "home") { renderHome(); initSiteSearch(); }
     if (page === "module") renderModulePage();
