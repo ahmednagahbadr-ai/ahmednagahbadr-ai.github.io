@@ -417,7 +417,18 @@ a:hover { color: var(--green-d); }
 }
 
 /* roadmap */
-.parts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.parts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+html { overflow-x: clip; }
+.hero-branch-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 14px; border-top: 1px solid var(--line); font-weight: 800; font-size: 14px; }
+.hero-branch-row small { color: var(--muted); font-weight: 600; font-size: 12px; text-align: left; }
+.mc-top, .part-top { flex-wrap: wrap; }
+.mc-top > *, .part-top > * { min-width: 0; }
+.part-meta { white-space: normal; }
+.module-chip { max-width: 100%; overflow-wrap: anywhere; }
+.mc-badge, .mc-state { flex: none; }
+.part-card { display: flex; flex-direction: column; }
+.part-card .branch-actions, .part-card .small { margin-top: auto; }
+.module-card p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .part-card {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 20px 22px; box-shadow: var(--shadow-sm);
@@ -451,7 +462,7 @@ a:hover { color: var(--green-d); }
 .dept-line { font-size: 13px; font-weight: 700; color: var(--green-d); background: var(--green-l); border: 1px solid #cfe3d6; border-radius: 10px; padding: 8px 12px; }
 .branch-card .part-num { font-size: 22px; background: var(--gold-l); border: 1px solid var(--gold); }
 .branch-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-#careerBranches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+#careerBranches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 @media (max-width: 820px) { #careerBranches { grid-template-columns: 1fr; } }
 .part-card h3 { margin: 0; font-size: 18px; }
 .part-card .part-sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
@@ -466,7 +477,8 @@ a:hover { color: var(--green-d); }
 .module-chip.soon { opacity: 0.72; }
 
 /* modules cards */
-.modules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.modules-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.modules-grid > *, .parts-grid > *, #careerBranches > * { min-width: 0; }
 .module-card {
   position: relative; background: var(--card); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm);

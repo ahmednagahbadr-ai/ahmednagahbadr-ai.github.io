@@ -170,13 +170,20 @@
   // ------------------------------------------------------------ branches (الفروع المهنية)
   // كل فرع له صفحاته الخاصة: أساسيات/فيديوهات/نوتة/مصادر/تجارب/خريطة/وحدات — التربة فرع مكتمل، والباقي تُبنى تباعًا
   const BRANCHES = {
-    soil: { title: "تحليل التربة والمياه", en: "Soil & Water Analysis", prefix: "", partIds: ["p0", "p1", "p2", "p3", "p4", "p5", "p6"], exp: true },
-    crops: { title: "المحاصيل الحقلية والاستراتيجية", en: "Field Crops", prefix: "c", partIds: ["p8"], exp: false },
-    protection: { title: "وقاية النبات وأمراضه", en: "Plant Protection & Pathology", prefix: "p", partIds: [], exp: false },
-    animal: { title: "الإنتاج الحيواني والألبان", en: "Animal Production & Dairy", prefix: "n", partIds: [], exp: false },
-    food: { title: "سلامة الأغذية والألبان وجودتها", en: "Food Safety & Quality", prefix: "f", partIds: [], exp: false },
-    biotech: { title: "التكنولوجيا الحيوية الزراعية", en: "Agricultural Biotechnology", prefix: "b", partIds: [], exp: false },
-    econ: { title: "الاقتصاد والإرشاد والهندسة الزراعية", en: "Agri Economics & Extension", prefix: "e", partIds: [], exp: false },
+    soil: { title: "الأراضي والمياه", en: "Soils & Water", partIds: ["p0", "p1", "p2", "p3", "p4", "p5", "p6"], exp: true },
+    plantprod: { title: "الإنتاج النباتي", en: "Plant Production", partIds: ["p8"], exp: false },
+    protection: { title: "وقاية النبات وأمراضه", en: "Plant Protection & Pathology", partIds: [], exp: false },
+    animal: { title: "الإنتاج الحيواني والألبان", en: "Animal Production & Dairy", partIds: [], exp: false },
+    food: { title: "سلامة الأغذية والألبان وجودتها", en: "Food Safety & Quality", partIds: [], exp: false },
+    biotech: { title: "التكنولوجيا الحيوية الزراعية", en: "Agricultural Biotechnology", partIds: [], exp: false },
+    econ: { title: "الاقتصاد والإرشاد والهندسة الزراعية", en: "Agri Economics, Extension & Engineering", partIds: [], exp: false },
+  };
+  const LESSON_PREFIX = { a00: "A0", c01: "C1", c02: "C2", c03: "C3", c04: "C4" };
+  const prefixFor = (mid) => mid && LESSON_PREFIX[mid] ? LESSON_PREFIX[mid] : String(mid || "").slice(1);
+  const moduleForCode = (code) => {
+    const p = String(code || "").split(".")[0];
+    const hit = Object.entries(LESSON_PREFIX).find(([, v]) => v === p);
+    return hit ? hit[1] : "m" + p;
   };
   function currentBranch() {
     const b = (getParam("branch") || "soil").toLowerCase();
@@ -198,14 +205,21 @@
     const cur = currentBranch();
     const bar = document.createElement("div");
     bar.className = "branch-bar";
-    bar.innerHTML = `<span class="branch-bar-label">الفرع الحالي:</span><select id="branchSelect" aria-label="اختر الفرع المهني">${Object.entries(BRANCHES).map(([id, b]) => `<option value="${id}" ${id === cur ? "selected" : ""}>${esc(b.title)}${branchModules(id).length ? " (" + branchModules(id).length + " وحدة)" : ""}</option>`).join("")}</select><a class="btn btn-outline btn-sm" href="index.html#career-tree">كل الفروع ↑ الشجرة</a>`;
+    bar.innerHTML = `<span class="branch-bar-label">الفرع الحالي:</span><select id="branchSelect" aria-label="اختر الفرع المهني">${Object.entries(BRANCHES).map(([id, b]) => `<option value="${id}" ${id === cur ? "selected" : ""}>${esc(b.title)}${branchModules(id).length ? " (" + branchModules(id).length + " وحدة)" : " — قيد البناء"}</option>`).join("")}</select><a class="btn btn-outline btn-sm" href="index.html#career-tree">كل الفروع ↑ الشجرة</a>`;
     const header = $(".site-header");
     if (header) header.after(bar);
     const sel = bar.querySelector("#branchSelect");
     if (sel) sel.addEventListener("change", () => {
+      const u = new URL(location.href);
+      if (sel.value === "soil") u.searchParams.delete("branch");
+      else u.searchParams.set("branch", sel.value);
+      // أي تبديل فرع من صفحة محتوى يذهب لمركز الفرع الجديد حفاظًا على id والمراسي
       const page = location.pathname.split("/").pop() || "index.html";
-      const target = sel.value === "soil" ? page : `${page}?branch=${sel.value}`;
-      window.location.href = target;
+      if (["module.html", "quiz.html", "video.html"].includes(page)) {
+        window.location.href = sel.value === "soil" ? "branch.html?branch=soil" : `branch.html?branch=${sel.value}`;
+      } else {
+        window.location.href = u.toString();
+      }
     });
   }
 
@@ -297,13 +311,13 @@
     }
 
     const CAREER_BRANCHES = [
-      { id: "soil", icon: "🌍", title: "الأراضي والمياه", en: "Soils & Water", depts: "قسم الأراضي والمياه — تحليل تربة ومياه، استصلاح، خصوبة، ري وصرف", desc: "الكورس الكامل المنجز: من العينة والتجهيز للتحليلات الفيزيائية والكيميائية والتفسير والتوصية والجودة.", href: "module.html?id=m00", cta: "افتح كورس التربة الكامل (34 وحدة)", parts: ["p0", "p1", "p2", "p3", "p4", "p5", "p6"] },
-      { id: "plantprod", icon: "🌾", title: "الإنتاج النباتي", en: "Plant Production", depts: "المحاصيل · البساتين (فاكهة) · الخضر · النبات الزراعي · بساتين الزينة", desc: "محاصيل استراتيجية وبساتين وصوب: وحدات قائمة للقمح والذرة والبنجر والبطاطس، وتُبنى الموالح والخضر تباعًا.", href: "videos.html?branch=plantprod", cta: "افتح فرع الإنتاج النباتي", parts: ["p8"] },
-      { id: "protection", icon: "🛡️", title: "وقاية النبات وأمراضه", en: "Plant Protection & Pathology", depts: "أمراض النبات · الحشرات الاقتصادية والمبيدات · النيماتولوجيا", desc: "تشخيص ومكافحة متكاملة للآفات والأمراض والمبيدات — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
-      { id: "animal", icon: "🐄", title: "الإنتاج الحيواني والألبان", en: "Animal Production & Dairy", depts: "الإنتاج الحيواني · الدواجن · الألبان ومنتجاتها · الثروة السمكية", desc: "تغذية وإنتاج ماشية ودواجن وأسماك وألبان وسيلاج وأعلاف — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
-      { id: "food", icon: "🧴", title: "سلامة الأغذية والألبان وجودتها", en: "Food Safety, Dairy & Quality", depts: "علوم وتكنولوجيا الأغذية · الصناعات الغذائية · الألبان · سلامة الغذاء والجودة", desc: "تصنيع وحفظ وسلامة ورقابة جودة واعتماد غذائي — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
-      { id: "biotech", icon: "🧬", title: "التكنولوجيا الحيوية الزراعية", en: "Agricultural Biotechnology", depts: "الكيمياء الحيوية الزراعية · الوراثة · الميكروبيولوجيا الزراعية", desc: "كيمياء حيوية ووراثة وميكروبيولوجي تطبيقية وأنسجة نباتية — في خارطة الطريق التالية.", href: "module.html?id=a00", cta: "راجع الأساس الجامع", parts: [] },
-      { id: "econ", icon: "📈", title: "الاقتصاد والإرشاد والهندسة الزراعية", en: "Agri Economics, Extension & Engineering", depts: "الاقتصاد الزراعي · المجتمع الريفي والإرشاد الزراعي · الهندسة الزراعية والميكنة", desc: "إدارة مزرعة وتسويق وتمويل وسلاسل إمداد وميكنة — أساسها في وحدة A00 وتُعمَّق لاحقًا.", href: "module.html?id=a00", cta: "افتح وحدة الأساس الجامع", parts: [] },
+      { id: "soil", icon: "🌍", title: "الأراضي والمياه", en: "Soils & Water", depts: "قسم الأراضي والمياه — تحليل تربة ومياه، استصلاح، خصوبة، ري وصرف", desc: "الكورس الكامل المنجز: من العينة والتجهيز للتحليلات الفيزيائية والكيميائية والتفسير والتوصية والجودة.", href: "branch.html?branch=soil", cta: "افتح فرع الأراضي والمياه (34 وحدة)", parts: ["p0", "p1", "p2", "p3", "p4", "p5", "p6"] },
+      { id: "plantprod", icon: "🌾", title: "الإنتاج النباتي", en: "Plant Production", depts: "المحاصيل · البساتين (فاكهة) · الخضر · النبات الزراعي · بساتين الزينة", desc: "محاصيل استراتيجية وبساتين وصوب: وحدات قائمة للقمح والذرة والبنجر والبطاطس، وتُبنى الموالح والخضر تباعًا.", href: "branch.html?branch=plantprod", cta: "افتح فرع الإنتاج النباتي", parts: ["p8"] },
+      { id: "protection", icon: "🛡️", title: "وقاية النبات وأمراضه", en: "Plant Protection & Pathology", depts: "أمراض النبات · الحشرات الاقتصادية والمبيدات · النيماتولوجيا", desc: "تشخيص ومكافحة متكاملة للآفات والأمراض والمبيدات — في خارطة الطريق التالية.", href: "branch.html?branch=protection", cta: "افتح فرع الوقاية", parts: [] },
+      { id: "animal", icon: "🐄", title: "الإنتاج الحيواني والألبان", en: "Animal Production & Dairy", depts: "الإنتاج الحيواني · الدواجن · الألبان ومنتجاتها · الثروة السمكية", desc: "تغذية وإنتاج ماشية ودواجن وأسماك وألبان وسيلاج وأعلاف — في خارطة الطريق التالية.", href: "branch.html?branch=animal", cta: "افتح فرع الإنتاج الحيواني", parts: [] },
+      { id: "food", icon: "🧴", title: "سلامة الأغذية والألبان وجودتها", en: "Food Safety, Dairy & Quality", depts: "علوم وتكنولوجيا الأغذية · الصناعات الغذائية · الألبان · سلامة الغذاء والجودة", desc: "تصنيع وحفظ وسلامة ورقابة جودة واعتماد غذائي — في خارطة الطريق التالية.", href: "branch.html?branch=food", cta: "افتح فرع سلامة الأغذية", parts: [] },
+      { id: "biotech", icon: "🧬", title: "التكنولوجيا الحيوية الزراعية", en: "Agricultural Biotechnology", depts: "الكيمياء الحيوية الزراعية · الوراثة · الميكروبيولوجيا الزراعية", desc: "كيمياء حيوية ووراثة وميكروبيولوجي تطبيقية وأنسجة نباتية — في خارطة الطريق التالية.", href: "branch.html?branch=biotech", cta: "افتح فرع التكنولوجيا الحيوية", parts: [] },
+      { id: "econ", icon: "📈", title: "الاقتصاد والإرشاد والهندسة الزراعية", en: "Agri Economics, Extension & Engineering", depts: "الاقتصاد الزراعي · المجتمع الريفي والإرشاد الزراعي · الهندسة الزراعية والميكنة", desc: "إدارة مزرعة وتسويق وتمويل وسلاسل إمداد وميكنة — أساسها في وحدة A00 وتُعمَّق لاحقًا.", href: "branch.html?branch=econ", cta: "افتح فرع الاقتصاد والإرشاد والهندسة", parts: [] },
     ];
     const branchesBox = $("#careerBranches");
     if (branchesBox) {
@@ -468,7 +482,7 @@
 
     // فيديوهات الدرس: بلوك رابط مباشر ليوتيوب بعد عنوان كل درس له فيديو
     $$("h2[id]", content).forEach((heading) => {
-      const match = (heading.textContent || "").match(/(\d{2}\.\d)/);
+      const match = (heading.textContent || "").match(/([A-Za-z]\d\.\d|\d{2}\.\d)/);
       if (!match) return;
       const vids = (VIDEOS.lessons || {})[match[1]] || [];
       if (!vids.length) return;
@@ -823,9 +837,16 @@
   }
 
   // ------------------------------------------------------------ basics
+  function branchPending(el, label) {
+    const b = BRANCHES[currentBranch()];
+    el.innerHTML = `<p class="muted">${label} فرع «${esc(b.title)}» قيد البناء على نفس مستوى فرع الأراضي والمياه (التربة). <a href="branch.html?branch=${currentBranch()}">ارجع لمركز الفرع</a> أو <a href="index.html#career-tree">تصفّح الشجرة</a>.</p>`;
+    const tic = $("#tocList"); if (tic) tic.innerHTML = "";
+    return true;
+  }
   function renderBasicsPage() {
     const content = $("#basicsContent");
     if (!content) return;
+    if (currentBranch() !== "soil") { branchPending(content, "أساسيات"); return; }
     content.innerHTML =
       COURSE.basicsHtml ||
       '<p class="muted">صندوق الأساسيات غير متاح. أعد بناء بيانات الموقع.</p>';
@@ -845,6 +866,7 @@
   function renderNotesPage() {
     const content = $("#notesContent");
     if (!content) return;
+    if (currentBranch() !== "soil") { branchPending(content, "نوتة"); return; }
     content.innerHTML =
       COURSE.notesHtml ||
       '<p class="muted">النوتة غير متاحة حاليًا. أعد بناء بيانات الموقع.</p>';
@@ -951,6 +973,7 @@
   function renderReferencesPage() {
     const content = $("#refsContent");
     if (!content) return;
+    if (currentBranch() !== "soil") { branchPending(content, "مراجع"); return; }
     content.innerHTML =
       COURSE.referencesHtml ||
       '<p class="muted">المراجع غير متاحة حاليًا. أعد بناء بيانات الموقع.</p>';
@@ -989,12 +1012,12 @@
       .filter((m) => m.status === "ready")
       .forEach((mod) => {
         const codes = Object.keys(lessons)
-          .filter((code) => code.startsWith(mod.id.slice(1)))
+          .filter((code) => code === prefixFor(mod.id) || code.startsWith(prefixFor(mod.id) + "."))
           .sort();
         if (!codes.length) return;
         const tocByCode = {};
         (mod.toc || []).forEach((item) => {
-          const mm = (item.text || "").match(/(\d{2}\.\d)/);
+          const mm = (item.text || "").match(/([A-Za-z]\d\.\d|\d{2}\.\d)/);
           if (mm && item.level === 2) tocByCode[mm[1]] = item;
         });
         html += `<section class="videos-group"><h2><a href="module.html?id=${esc(mod.id)}">${esc(mod.id.toUpperCase())} — ${esc(mod.title)}</a></h2>`;
@@ -1120,7 +1143,7 @@
 
     let lessonHtml = "";
     if (lessonCode) {
-      const modId = "m" + lessonCode.slice(0, 2);
+      const modId = moduleForCode(lessonCode);
       const mod = moduleById(modId);
       if (mod) {
         const item = (mod.toc || []).find(
@@ -1218,7 +1241,7 @@
       ".article-card h2, .article-card h3, .article-card .table-wrap, .article-card blockquote, .module-card, .video-card, .stat, .lesson-videos, .experiment-card .experiment"
     );
     if (!reduced && "IntersectionObserver" in window && els.length) {
-      const variants = ["reveal-up", "reveal-l", "reveal-r", "reveal-z"];
+      const variants = ["reveal-up"];
       const io = new IntersectionObserver(
         (entries) =>
           entries.forEach((entry) => {
@@ -1274,7 +1297,7 @@
           const r = card.getBoundingClientRect();
           const px = (e.clientX - r.left) / r.width - 0.5;
           const py = (e.clientY - r.top) / r.height - 0.5;
-          card.style.transform = `perspective(900px) rotateY(${px * -6}deg) rotateX(${py * 6}deg) translateY(-4px)`;
+          card.style.transform = `perspective(900px) rotateY(${px * -2}deg) rotateX(${py * 2}deg) translateY(-2px)`;
         });
         card.addEventListener("pointerleave", () => {
           card.style.transform = "";
