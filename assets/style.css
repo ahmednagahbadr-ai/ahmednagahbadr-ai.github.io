@@ -446,6 +446,7 @@ a:hover { color: var(--green-d); }
   font-family: var(--font); font-size: 14px; font-weight: 700; padding: 7px 12px;
   border-radius: 999px; border: 1px solid var(--gold); background: #fff; color: var(--green-d);
 }
+.branch-hub-links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 18px; padding-bottom: 6px; }
 .branch-card { border-top: 5px solid var(--gold); }
 .dept-line { font-size: 13px; font-weight: 700; color: var(--green-d); background: var(--green-l); border: 1px solid #cfe3d6; border-radius: 10px; padding: 8px 12px; }
 .branch-card .part-num { font-size: 22px; background: var(--gold-l); border: 1px solid var(--gold); }

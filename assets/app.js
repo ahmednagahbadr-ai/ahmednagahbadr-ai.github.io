@@ -1458,6 +1458,35 @@
   document.documentElement.lang = "ar";
   document.documentElement.dir = "rtl";
 
+  // ------------------------------------------------------------ branch hub page (صفحة الفرع)
+  function renderBranchPage() {
+    const root = $("#branchRoot");
+    if (!root) return;
+    const branchId = currentBranch();
+    const b = BRANCHES[branchId];
+    document.title = `${b.title} | المهندس الزراعي`;
+    const mods = branchModules(branchId);
+    const hours = mods.reduce((s, m) => s + (m.hours || 0), 0);
+    const lessons = mods.reduce((s, m) => s + (m.lessons || 0), 0);
+    const cards = mods.map((m) => `<article class="module-card"><div class="mc-top"><span class="mc-badge">${m.id.toUpperCase()}</span><span class="small muted">${esc((partById(m.partId) || {}).title || "")}</span><span class="mc-state">${isComplete(m.id) ? "مكتملة" : "متاحة"}</span></div><h3>${esc(m.title)}</h3><p>${esc(m.excerpt || "")}</p><div class="mc-foot"><span class="mc-meta"><span>⏱ ${m.hours} ساعة</span><span>📚 ${m.lessons} دروس</span></span><a class="btn btn-primary btn-sm" href="module.html?id=${esc(m.id)}">افتح الوحدة</a></div></article>`).join("");
+    root.innerHTML = `
+      <div class="module-hero"><div class="container">
+        <div class="breadcrumb"><a href="index.html">الرئيسية</a> / <a href="index.html#career-tree">شجرة التخصصات</a> / ${esc(b.title)}</div>
+        <h1>${esc(b.title)}</h1><p dir="ltr" style="text-align:left;margin-top:4px">${esc(b.en)}</p>
+        <div class="meta-row"><span class="meta-pill">${mods.length} وحدة</span><span class="meta-pill">${lessons} درسًا</span><span class="meta-pill">${hours} ساعة</span></div>
+      </div></div>
+      <section class="container branch-hub-links">
+        <a class="btn btn-outline" href="${branchHref("basics.html", branchId)}">الأساسيات</a>
+        <a class="btn btn-outline" href="${branchHref("videos.html", branchId)}">الفيديوهات</a>
+        <a class="btn btn-outline" href="${branchHref("notes.html", branchId)}">النوتة</a>
+        <a class="btn btn-outline" href="${branchHref("references.html", branchId)}">المصادر</a>
+        <a class="btn btn-outline" href="${branchHref("experiments.html", branchId)}">التجارب</a>
+        <a class="btn btn-outline" href="index.html#career-tree">الخريطة (الشجرة)</a>
+        <a class="btn btn-primary" href="index.html#modules">الوحدات</a>
+      </section>
+      <section class="container"><h2>وحدات هذا الفرع</h2><div class="modules-grid">${cards || '<p class="muted">قيد البناء على نفس مستوى فرع التربة — راجع وحدة الأساس الجامع A00 بينما تُبنى.</p>'}</div></section>`;
+  }
+
   // ------------------------------------------------------------ init
   document.addEventListener("DOMContentLoaded", () => {
     initHeader();
@@ -1469,6 +1498,7 @@
     if (page === "progress") renderProgressPage();
     if (page === "basics") renderBasicsPage();
     if (page === "videos") renderVideosPage();
+    if (page === "branch") renderBranchPage();
     if (page === "notes") renderNotesPage();
     if (page === "references") renderReferencesPage();
     if (page === "experiments") renderExperimentsPage();
