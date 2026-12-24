@@ -1378,100 +1378,10 @@
     }
   }
 
-  // ------------------------------------------------------------ language (AR/EN interface)
-  const LANG_KEY = "turba_lang_v1";
-  const UI_EN = {
-    "كورس تحليل التربة الشامل — من العينة إلى القرار": "Comprehensive Soil Analysis Course — from sample to decision",
-    "معهد تحليل التربة الرقمي": "Digital Soil Analysis Institute",
-    "ابدأ بـ M00 — التربة والعينة": "Start with M00 — Soil & Sampling",
-    "افهم التربة.": "Understand the soil.",
-    "واقرأ النتيجة كقرار.": "Read results as decisions.",
-    "صندوق الأساسيات: الوحدات والحساب وpH وEC": "Basics toolkit: units, calculation, pH & EC",
-    "افتح صندوق الأساسيات": "Open the basics toolkit",
-    "سبعة أجزاء، من الأساس إلى المشروع": "Seven parts, from foundations to capstone",
-    "دوّر على رقم أو مصطلح…": "Search for a term or number…",
-    "تقدمك في الكورس": "Your course progress",
-    "الوحدات المكتملة": "Completed modules",
-    "لوحة التقدم": "Progress dashboard",
-    "بحث سريع": "Quick search",
-    "محتويات الوحدة": "Module contents",
-    "محتويات المراجع": "References contents",
-    "محتويات النوتة": "Notes contents",
-    "اختبار الوحدة": "Module quiz",
-    "أكملت الوحدة ✓": "Module completed ✓",
-    "لم تُكمل هذه الوحدة بعد.": "Not completed yet.",
-    "جارٍ تحميل الوحدة…": "Loading module…",
-    "جارٍ تحميل النوتة…": "Loading notes…",
-    "جارٍ تحميل المراجع…": "Loading references…",
-    "ابدأ التعلم فورًا": "Start learning now",
-    "كل الوحدات": "All modules",
-    "ابدأ الوحدة": "Start module",
-    "دخول / حساب جديد": "Sign in / Register",
-    "تخطَّ إلى المحتوى": "Skip to content",
-    "نوتة الأخصائي": "Specialist Notes",
-    "الرئيسية": "Home", "الأساسيات": "Basics", "الفيديوهات": "Videos",
-    "النوتة": "Notes", "المصادر": "References", "التجارب": "Experiments",
-    "الخريطة": "Course Map", "الوحدات": "Modules", "تقدمي": "My Progress",
-  };
-  function langNow() {
-    try { return localStorage.getItem(LANG_KEY) || "ar"; } catch (e) { return "ar"; }
-  }
-  function translateNodesToEn() {
-    const dict = Object.entries(UI_EN).sort((a, b) => b[0].length - a[0].length);
-    (COURSE.modules || []).forEach((m) => {
-      if (m.title && m.titleEn) dict.push([m.title, m.titleEn]);
-    });
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    let n;
-    while ((n = walker.nextNode())) nodes.push(n);
-    nodes.forEach((node) => {
-      if (!node.nodeValue || !node.nodeValue.trim()) return;
-      // الكلمات القصيرة (روابط التنقل) تُترجم في الواجهة فقط حتى لا تتشوه متون الدروس العربية
-      const inUi = node.parentElement && node.parentElement.closest("header, nav, footer, .btn, h1, h2, .overline, .eyebrow, .meta-pill, .chip, .section-head, .toc-card h3, title");
-      let v = node.nodeValue;
-      dict.forEach(([ar, en]) => {
-        if (ar.length < 14 && !inUi) return;
-        if (v.includes(ar)) v = v.split(ar).join(en);
-      });
-      if (v !== node.nodeValue) node.nodeValue = v;
-    });
-  }
-  function initLang() {
-    const headerInner = $(".header-inner");
-    if (!headerInner) return;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "langToggle";
-    btn.className = "btn btn-outline btn-sm";
-    btn.setAttribute("aria-label", "Switch language / تبديل اللغة");
-    btn.addEventListener("click", () => {
-      const next = langNow() === "en" ? "ar" : "en";
-      try { localStorage.setItem(LANG_KEY, next); } catch (e) { /* ignore */ }
-      window.location.reload();
-    });
-    headerInner.appendChild(btn);
-    if (langNow() === "en") {
-      document.documentElement.lang = "en";
-      document.documentElement.dir = "ltr";
-      btn.textContent = "عربي";
-      translateNodesToEn();
-      document.title = document.title.split("تربة").join("Turba").split("كورس تحليل التربة الشامل").join("Comprehensive Soil Analysis Course");
-      if (!$("#langNotice")) {
-        const main = $("main.container") || $(".module-layout");
-        if (main) {
-          const notice = document.createElement("div");
-          notice.id = "langNotice";
-          notice.className = "basics-band";
-          notice.style.margin = "16px auto";
-          notice.innerHTML = "<div><strong>English interface</strong> — navigation, module index and references headings are in English. Lesson body texts are currently in Arabic (the language of instruction); a full English edition of the lessons is in progress. Arabic soil terminology is given in English wherever the lesson explains it.</div>";
-          main.before(notice);
-        }
-      }
-    } else {
-      btn.textContent = "EN";
-    }
-  }
+  // ------------------------------------------------------------ language: Arabic only (RTL fixed by owner request)
+  try { localStorage.removeItem("turba_lang_v1"); } catch (e) { /* ignore */ }
+  document.documentElement.lang = "ar";
+  document.documentElement.dir = "rtl";
 
   // ------------------------------------------------------------ init
   document.addEventListener("DOMContentLoaded", () => {
