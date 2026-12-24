@@ -163,7 +163,8 @@
   }
 
   function moduleById(id) {
-    return (COURSE.modules || []).find((item) => item.id === id);
+    const want = String(id || "").toLowerCase();
+    return (COURSE.modules || []).find((item) => String(item.id || "").toLowerCase() === want);
   }
 
   function partById(id) {
