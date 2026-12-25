@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="no-js" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 03.3 — الكثافة الظاهرية والحقيقية والمسامية والتهوية — المهندس الزراعي</title>
+<meta name="description" content="1) بطاقة الجلسة البند التفاصيل الوقت 105 دقيقة الهدف حساب BD وPD والمسامية وهواء التربة المخرج تقرر هل الأرض منضغطة وما عمق المعالجة المتطلبات 03.1، 03.2 ا">
+
+<link rel="canonical" href="https://ahmednagahbadr-ai.github.io/lessons/m03-03.html">
+<meta name="theme-color" content="#14382a">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="المهندس الزراعي">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="الدرس 03.3 — الكثافة الظاهرية والحقيقية والمسامية والتهوية — المهندس الزراعي">
+<meta property="og:description" content="1) بطاقة الجلسة البند التفاصيل الوقت 105 دقيقة الهدف حساب BD وPD والمسامية وهواء التربة المخرج تقرر هل الأرض منضغطة وما عمق المعالجة المتطلبات 03.1، 03.2 ا">
+<meta property="og:url" content="https://ahmednagahbadr-ai.github.io/lessons/m03-03.html">
+<meta property="og:image" content="https://ahmednagahbadr-ai.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/tajawal-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<style>:root{--bg:#f7f4ec;--bg-soft:#efe9dc;--card:#fffdf8;--ink:#1e2a23;--muted:#55645a;--green:#2f6b4f;--green-d:#173d2c;--green-l:#e4efe8;--gold:#c39a3b;--gold-l:#f6ecd3;--clay:#8a4f27;--line:#e3dccb;--danger:#b3453a;--danger-l:#f8e7e4;--ok:#2f7a53;--radius:18px;--radius-sm:12px;--shadow:0 14px 34px rgba(30,42,35,.08);--shadow-sm:0 6px 16px rgba(30,42,35,.06);--font:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;--mono:"Consolas","Courier New",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}img{max-width:100%}a{color:var(--green);text-decoration:none}a:hover{color:var(--green-d)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.container{width:min(1180px,92%);margin-inline:auto}.narrow{width:min(780px,92%);margin-inline:auto}.muted{color:var(--muted)}.small{font-size:14px}
+.skip-link{position:absolute;top:-60px;inset-inline-start:16px;z-index:200;background:var(--green-d);color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;font-weight:800;text-decoration:none}.skip-link:focus{top:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(247,244,236,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}.brand:hover{color:var(--ink)}
+.brand-mark{width:44px;height:44px;border-radius:13px;background:var(--green-d);display:grid;place-items:center;box-shadow:inset 0 -6px 0 rgba(195,154,59,.28)} .brand-mark svg{width:26px;height:26px}
+.brand-text strong{display:block;font-size:19px;line-height:1.2;letter-spacing:-.2px}.brand-text span{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.site-nav{display:flex;align-items:center;gap:4px}.site-nav a{padding:8px 13px;border-radius:10px;color:var(--ink);font-weight:500;font-size:15px;transition:.18s}.site-nav a:hover{background:var(--green-l);color:var(--green-d)}.site-nav a.active{background:var(--green);color:#fff}
+.nav-toggle{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;border:1px solid transparent;font-family:var(--font);font-weight:700;font-size:16px;cursor:pointer;transition:.2s;line-height:1.4}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(47,107,79,.24)}.btn-primary:hover{background:var(--green-d);color:#fff;transform:translateY(-1px)}
+.btn-outline{background:#fff;border-color:var(--line);color:var(--green-d)}.btn-outline:hover{background:var(--green-l);border-color:var(--green)}
+.btn-sm{padding:8px 14px;font-size:14px;border-radius:10px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#173d2c 0%,#1e4b36 60%,#173d2c 100%);color:#f7f4ec;padding:72px 0 64px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#f2e6c6;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.14;margin:20px 0 16px;letter-spacing:-1px;font-weight:800}.hero h1 span{color:#e2cd8f}
+.hero p.lead{font-size:19px;color:#d9e2db;max-width:620px;margin:0 0 28px;line-height:1.8}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}.hero-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e9efe9}
+.section{padding:56px 0 8px}.section-head h2{font-size:32px;margin:0 0 8px}.section-head p{margin:0;color:var(--muted);max-width:620px}
+.module-hero{background:linear-gradient(135deg,#173d2c,#2a5c43);color:#fff;padding:40px 0;margin-bottom:30px}
+.module-hero h1{margin:0 0 12px;font-size:clamp(26px,4vw,38px);line-height:1.3}
+.breadcrumb{font-size:13px;color:#c7d8cc;margin-bottom:12px;display:flex;gap:7px;flex-wrap:wrap}.breadcrumb a{color:#e8d8a8}
+main .breadcrumb{color:var(--muted)}main .breadcrumb a{color:var(--green-d)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px}.meta-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:12.5px}
+.module-layout{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-areas:"toc article";gap:30px;align-items:start;padding-bottom:60px}
+.toc-card{grid-area:toc;position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);max-height:calc(100vh - 110px);overflow:auto}
+.toc-card h3{margin:0 0 10px;font-size:14px;color:var(--clay)}.toc-card ol{list-style:none;margin:0;padding:0;counter-reset:toc}.toc-card li{counter-increment:toc;margin-bottom:2px}
+.toc-card a{display:block;padding:10px 8px;min-height:44px;border-radius:8px;color:var(--ink);font-size:13.5px;line-height:1.5}.toc-card a::before{content:counter(toc) ". ";color:#7d5f16;font-weight:700}
+.article-card{grid-area:article;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,4vw,44px);box-shadow:var(--shadow-sm)}
+.article-card h2{font-size:26px;margin:44px 0 14px;padding-right:14px;border-right:5px solid var(--gold);line-height:1.4;scroll-margin-top:92px}
+.article-card h3{font-size:19px;margin:28px 0 10px;color:var(--green-d);scroll-margin-top:92px}
+.article-card p{margin:0 0 14px}.article-card ul,.article-card ol{margin:0 0 16px;padding-right:22px}.article-card li{margin-bottom:7px}
+.table-wrap{overflow-x:auto;margin:18px 0 24px;border:1px solid var(--line);border-radius:12px}
+.modules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.modules-grid>*,.parts-grid>*{min-width:0}
+.module-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.module-card[data-status="planned"]{background:#f1efe8;border-style:dashed}.module-card[data-status="planned"] .mc-badge{background:#e7e2d4;color:#5c5546}
+.mc-badge{background:var(--gold-l);color:#7d5a13;font-size:12px;font-weight:800;padding:4px 10px;border-radius:8px}
+.module-card h3{margin:0 0 8px;font-size:20px;line-height:1.4}.module-card p{margin:0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.75}
+.spec-planned-badge{background:#e7e2d4!important;color:#5c5546!important;border:1px dashed #b9b09a}.planned-hero{background:#525a55}
+.site-footer{border-top:1px solid var(--line);padding:34px 0;margin-top:30px;background:var(--card)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.footer-links{display:flex;gap:16px}
+.lesson-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:26px 0 8px;padding-top:18px;border-top:1px dashed var(--line)}
+.lesson-nav-link{display:flex;flex-direction:column;gap:3px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.lesson-nav-link span{font-size:12px;color:var(--muted)}.lesson-nav-link strong{font-size:13.5px;color:var(--green-d);line-height:1.55}
+.lesson-nav-link.disabled{background:#f3efe4;border-style:dashed}.lesson-nav-link.disabled strong{color:var(--muted)}
+.lesson-nav-mid{align-self:center;font-size:12.5px;font-weight:800;color:#7d5a13;background:var(--gold-l);border-radius:999px;padding:6px 14px;white-space:nowrap;justify-self:center}
+@media(max-width:980px){.module-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"article" "toc"}.toc-card{position:static;max-height:none}}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.modules-grid,.parts-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){body{font-size:16px;line-height:1.85;overflow-x:hidden}.container{width:94%}.header-inner{gap:8px;padding:10px 0;flex-wrap:nowrap;position:relative}.brand{min-width:0}.brand-text{overflow:hidden;min-width:0}.brand-text strong{font-size:16px;white-space:nowrap;max-width:118px;overflow:hidden;text-overflow:ellipsis}.brand-text span{display:none}.brand-mark{width:38px;height:38px;flex:none}.nav-toggle{display:inline-flex;background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}.site-nav{display:none;position:absolute;top:100%;right:0;left:0;background:var(--card);border-bottom:1px solid var(--line);flex-direction:column;padding:12px;gap:4px;box-shadow:var(--shadow)}.site-nav.open{display:flex}.site-nav a{width:100%;padding:12px 14px;font-size:15px;min-height:46px;display:flex;align-items:center}.hero{padding:42px 0 36px}.hero h1{font-size:clamp(30px,9vw,42px)!important;line-height:1.3}.hero .lead{font-size:16.5px}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions .btn{justify-content:center;width:100%}.module-hero{padding:28px 0;margin-bottom:20px}.module-hero h1{font-size:clamp(24px,7vw,32px)}.article-card{padding:20px 14px;border-radius:14px}.article-card h2{font-size:21px}.article-card h3{font-size:17px}.module-card{padding:18px}.module-card h3{font-size:18px}.lesson-nav{grid-template-columns:minmax(0,1fr)}.btn{min-height:44px}}
+@media(max-width:420px){.brand-text{display:none}.hero h1{font-size:clamp(27px,10vw,36px)!important}}
+@media(max-width:700px){.article-card .table-wrap{overflow-x:visible;border:0;background:transparent;margin:14px 0 20px;max-width:100%}.article-card table,.article-card tbody,.article-card tr,.article-card td{display:block;width:100%;min-width:0}.article-card thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.article-card tr{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 12px;padding:6px 12px}.article-card td{border-bottom:1px dashed var(--line);padding:8px 2px;min-width:0;overflow-wrap:break-word}.article-card td:last-child{border-bottom:0}.article-card td[data-label]::before{content:attr(data-label);display:block;font-weight:800;color:var(--green-d);font-size:12.5px;margin-bottom:2px}}
+</style>
+<link rel="preload" href="../assets/style.css?v=20261225a" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="../assets/style.css?v=20261225a"></noscript>
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"الدرس 03.3 — الكثافة الظاهرية والحقيقية والمسامية والتهوية","url":"https://ahmednagahbadr-ai.github.io/lessons/m03-03.html","description":"1) بطاقة الجلسة البند التفاصيل الوقت 105 دقيقة الهدف حساب BD وPD والمسامية وهواء التربة المخرج تقرر هل الأرض منضغطة وما عمق المعالجة المتطلبات 03.1، 03.2 الأجهزة أسطوانة عينة 100 سم³، مطرقة، ميزان، فر","inLanguage":"ar","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"كورس تحليل التربة الشامل","url":"https://ahmednagahbadr-ai.github.io/units/m03.html","provider":{"@type":"Organization","name":"المهندس الزراعي","url":"https://ahmednagahbadr-ai.github.io"}},"timeRequired":"PT90M"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://ahmednagahbadr-ai.github.io/index.html"},{"@type":"ListItem","position":2,"name":"الوحدات","item":"https://ahmednagahbadr-ai.github.io/units.html"},{"@type":"ListItem","position":3,"name":"الخصائص الفيزيائية","item":"https://ahmednagahbadr-ai.github.io/units/m03.html"},{"@type":"ListItem","position":4,"name":"الدرس 03.3 — الكثافة الظاهرية والحقيقية والمسامية والتهوية","item":"https://ahmednagahbadr-ai.github.io/lessons/m03-03.html"}]}]}</script>
+</head>
+<body data-page="m03-03">
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="المهندس الزراعي — الرئيسية">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 5h16M4 10h16M4 15h10M4 20h6" stroke="#e6cf96" stroke-width="2" stroke-linecap="round"/>
+      </svg></span>
+      <span class="brand-text"><strong>المهندس الزراعي</strong><span>منصة التخصصات والمسارات المهنية لخريج كلية الزراعة</span></span>
+    </a>
+    <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="القائمة">☰</button>
+    <nav class="site-nav" id="siteNav"><a href="../index.html">الرئيسية</a><a href="../index.html#specialties">التخصصات</a><a href="../units.html" aria-current="page">الوحدات</a><a href="../basics.html">الأساسيات</a><a href="../videos.html">الفيديوهات</a><a href="../notes.html">النوتة</a><a href="../references.html">المصادر</a><a href="../experiments.html">التجارب</a><a href="../search.html">بحث</a><a href="../progress.html">تقدمي</a></nav>
+  </div>
+</header>
+<div class="module-hero"><div class="container">
+      <div class="breadcrumb"><a href="../index.html">الرئيسية</a> / <a href="../units.html">الوحدات</a> / <a href="../units/m03.html">الخصائص الفيزيائية</a> / 03.3</div>
+      <h1>الدرس 03.3 — الكثافة الظاهرية والحقيقية والمسامية والتهوية</h1>
+    </div></div>
+    <main id="main" class="container module-layout">
+      <article class="article-card" id="lessonContent"><h2 class="sr-only">الدرس 03.3 — الكثافة الظاهرية والحقيقية والمسامية والتهوية</h2>
+<h3 id="sec-42">1) بطاقة الجلسة</h3>
+<div class="table-wrap"><table><thead><tr><th class="right">البند</th><th class="right">التفاصيل</th></tr></thead><tbody><td data-label="البند" class="right">الوقت</td><td data-label="التفاصيل" class="right">105 دقيقة</td><td data-label="البند" class="right">الهدف</td><td data-label="التفاصيل" class="right">حساب BD وPD والمسامية وهواء التربة</td><td data-label="البند" class="right">المخرج</td><td data-label="التفاصيل" class="right">تقرر هل الأرض منضغطة وما عمق المعالجة</td><td data-label="البند" class="right">المتطلبات</td><td data-label="التفاصيل" class="right">03.1، 03.2</td><td data-label="البند" class="right">الأجهزة</td><td data-label="التفاصيل" class="right">أسطوانة عينة 100 سم³، مطرقة، ميزان، فرن 105°م، مخبار مدرج، ماء</td></tbody></table></div>
+<h3 id="sec-43">2) مهمة اليوم</h3>
+<blockquote><p>بعد موسم حصاد، لاحظ مدير المشروع أن معدات ثقيلة دخلت قطعة 15 وهي رطبة. الآن:</p>
+<ul><li class="lvl-0">الماء يركد على السطح.</li><li class="lvl-0">جذور المحصول التالي تتجه أفقيًا.</li><li class="lvl-0">الطبقة تحت 20 سم صلبة عند محاولة الأوجر.</li></ul>
+<p><strong>المطلوب:</strong> حساب الكثافة الظاهرية والمسامية في 0–15 و15–30 سم، تقدير هواء التربة عند السعة الحقلية، ثم قرار المعالجة.</p></blockquote>
+<h3 id="sec-44">3) الأساس النظري</h3>
+<div class="table-wrap"><table><thead><tr><th class="right">المصطلح</th><th class="right">التعريف</th><th class="right">الوحدة</th></tr></thead><tbody><td data-label="المصطلح" class="right">الكثافة الظاهرية (BD)</td><td data-label="التعريف" class="right">وزن التربة الجافة ÷ حجمها الكلي (صلب + مسام)</td><td data-label="الوحدة" class="right">جم/سم³</td><td data-label="المصطلح" class="right">الكثافة الحقيقية (PD)</td><td data-label="التعريف" class="right">وزن الجزء الصلب ÷ حجمه وحده</td><td data-label="الوحدة" class="right">جم/سم³</td><td data-label="المصطلح" class="right">المسامية الكلية</td><td data-label="التعريف" class="right">نسبة الفراغات من الحجم الكلي</td><td data-label="الوحدة" class="right">%</td><td data-label="المصطلح" class="right">المسامية الهوائية</td><td data-label="التعريف" class="right">المسام المملوءة هواء عند رطوبة معينة</td><td data-label="الوحدة" class="right">%</td><td data-label="المصطلح" class="right">المسامية المائية الحجمية</td><td data-label="التعريف" class="right">رطوبة وزنية × BD</td><td data-label="الوحدة" class="right">%</td></tbody></table></div>
+<p><strong>المعادلات:</strong></p>
+<pre class="code-block"><code class="language-text">BD = الوزن الجاف ÷ حجم الأسطوانة
+المسامية % = (1 − BD ÷ PD) × 100
+الماء الحجمي % = الرطوبة الوزنية % × BD
+الهواء % = المسامية − الماء الحجمي</code></pre>
+<p><strong>قيم مرجعية:</strong></p>
+<ul><li class="lvl-0">PD للتربة المعدنية عادة <strong>2.60–2.70 جم/سم³</strong> (الكوارتز 2.65). التربة العضوية أقل بكثير (1.3–1.5).</li><li class="lvl-0">BD للتربة الرملية الجيدة <strong>1.45–1.65</strong>، وللطينية <strong>1.25–1.45</strong>.</li><li class="lvl-0">انضغاط مؤثر: غالبًا BD &gt; <strong>1.6</strong> في الأراضي الناعمة، و&gt; <strong>1.75</strong> في الرملية، مع فروق حسب القوام.</li><li class="lvl-0">مقاومة اختراق &gt; <strong>2 MPa</strong> تحد من الجذور، وبعض المحاصيل تتأثر عند 1.5 MPa.</li><li class="lvl-0">هواء التربة عند السعة الحقلية يجب أن يكون <strong>&gt; 10–15%</strong> حجمًا.</li></ul>
+<blockquote><p>الأرقام إرشادية؛ القرار النهائي يجمع BD + مقاومة الاختراق + ملاحظة الجذور + الصرف.</p></blockquote>
+<p><strong>ماذا تعني مسامية 40% عمليًا؟</strong></p>
+<p>تخيل لترًا واحدًا من التربة (1000 سم³). إذا كانت المسامية 40%، فهناك <strong>400 سم³ فراغات</strong>، و600 سم³ حبيبات صلبة.</p>
+<ul><li class="lvl-0">عند السعة الحقلية، قد تشغل المياه 250 سم³ → يبقى <strong>150 سم³ هواء</strong>.</li><li class="lvl-0">إذا انضغطت التربة وصارت المسامية 33%، أصبح لدينا 330 سم³ فراغات فقط. وإذا كان الماء 280 سم³، يبقى <strong>50 سم³ هواء فقط</strong> (5%).</li></ul>
+<p>هذا يفسر لماذا التربة المنضغطة "مبللة لكن جذورها تختنق": الماء موجود، لكن الأكسجين قليل.</p>
+<h3 id="sec-45">4) طاولة المعمل</h3>
+<div class="table-wrap"><table><thead><tr><th class="right">الأداة</th><th class="right">الغرض</th></tr></thead><tbody><td data-label="الأداة" class="right">أسطوانة عينة معدنية 100 سم³</td><td data-label="الغرض" class="right">حجم معروف</td><td data-label="الأداة" class="right">مطرقة/مطرقة مطاطية</td><td data-label="الغرض" class="right">إدخال الأسطوانة</td><td data-label="الأداة" class="right">سكين/مسطرة</td><td data-label="الغرض" class="right">قص العينة المستوية</td><td data-label="الأداة" class="right">ميزان 0.01 جم</td><td data-label="الغرض" class="right">الوزن الرطب والجاف</td><td data-label="الأداة" class="right">فرن 105±2°م</td><td data-label="الغرض" class="right">تجفيف 24 ساعة</td><td data-label="الأداة" class="right">مخبار مدرج 500 مل</td><td data-label="الغرض" class="right">قياس حجم الصلب (PD)</td><td data-label="الأداة" class="right">مقياس مقاومة اختراق</td><td data-label="الغرض" class="right">تأكيد الانضغاط حقليًا</td></tbody></table></div>
+<h3 id="sec-46">5) SOP: أخذ عينة الكثافة</h3>
+<ol><li class="lvl-0">نظف السطح بلطف، دون حفر أو ضغط.</li><li class="lvl-0">أدخل الأسطوانة رأسيا حتى تمتلئ تمامًا (0–15 سم مثلًا).</li><li class="lvl-0">أخرجها بحذر، اقطع الزوائد بسكين مستقيم.</li><li class="lvl-0">زن العينة الرطبة فورًا (<code>Ww</code>).</li><li class="lvl-0">خذ 20–30 جم منها للرطوبة الوزنية، أو جفف الأسطوانة كاملة.</li><li class="lvl-0">جفف عند 105±2°م لمدة 24 ساعة، ثم زن (<code>Wd</code>).</li><li class="lvl-0">كرر في 15–30 سم وفي 3 نقاط لكل قطعة.</li></ol>
+<p><strong>حساب PD بطريقة المخبار:</strong></p>
+<pre class="code-block"><code class="language-text">PD = وزن التربة الجافة ÷ (حجم الماء المزاح)</code></pre>
+<p>مثال: 50 جم تربة أزاحت 18.9 مل ماء → PD = 50 ÷ 18.9 = 2.65 جم/سم³.</p>
+<h3 id="sec-47">6) البيانات</h3>
+<p><strong>القطعة 15 — لوم رملي:</strong></p>
+<div class="table-wrap"><table><thead><tr><th class="right">العمق</th><th class="right">حجم الأسطوانة</th><th class="right">الوزن الرطب</th><th class="right">الرطوبة الوزنية</th><th class="right">الوزن الجاف</th><th class="right">BD</th></tr></thead><tbody><td data-label="العمق" class="right">0–15 سم</td><td data-label="حجم الأسطوانة" class="right">100.0 سم³</td><td data-label="الوزن الرطب" class="right">180.4 جم</td><td data-label="الرطوبة الوزنية" class="right">14.0%</td><td data-label="الوزن الجاف" class="right">158.2 جم</td><td data-label="BD" class="right">1.58</td><td data-label="العمق" class="right">15–30 سم</td><td data-label="حجم الأسطوانة" class="right">100.0 سم³</td><td data-label="الوزن الرطب" class="right">199.6 جم</td><td data-label="الرطوبة الوزنية" class="right">13.5%</td><td data-label="الوزن الجاف" class="right">175.8 جم</td><td data-label="BD" class="right">1.76</td></tbody></table></div>
+<p><strong>السعة الحقلية (تقديرية):</strong> 16% وزنيًا في الطبقتين. <strong>PD:</strong> 2.65 جم/سم³.</p>
+<h3 id="sec-48">7) الحسابات</h3>
+<p><strong>الطبقة 0–15 سم:</strong></p>
+<pre class="code-block"><code class="language-text">BD = 158.2 ÷ 100 = 1.58 جم/سم³
+المسامية = (1 − 1.58 ÷ 2.65) × 100 = 40.4%
+الماء الحجمي عند FC = 16 × 1.58 = 25.3%
+الهواء = 40.4 − 25.3 = 15.1%</code></pre>
+<p><strong>الطبقة 15–30 سم:</strong></p>
+<pre class="code-block"><code class="language-text">BD = 175.8 ÷ 100 = 1.76 جم/سم³
+المسامية = (1 − 1.76 ÷ 2.65) × 100 = 33.6%
+الماء الحجمي عند FC = 16 × 1.76 = 28.2%
+الهواء = 33.6 − 28.2 = 5.4%</code></pre>
+<p><strong>نسبة الانضغاط النسبية (مقارنة بالطبقة السطحية):</strong></p>
+<pre class="code-block"><code class="language-text">1.76 ÷ 1.58 = 1.11 → زيادة 11% في الكثافة</code></pre>
+<p><strong>وزن التربة في فدان (0–30 سم):</strong></p>
+<pre class="code-block"><code class="language-text">حجم التربة = 4200 م² × 0.30 م = 1260 م³
+الوزن ≈ 1260 × 1.65 (متوسط) ≈ 2079 طنًا</code></pre>
+<blockquote><p>هذا الرقم يفيدك عند حساب الجبس أو الكمبوست: إضافة 1% مادة عضوية على 0–30 سم تعني نحو <strong>20 طنًا</strong> من المادة الجافة، وهذا يوضح لماذا تحتاج الإضافات الكبيرة سنوات.</p></blockquote>
+<p><strong>تمرين سريع محلول:</strong></p>
+<blockquote><p>أسطوانة 100 سم³، وزن جاف 172 جم، PD = 2.64، ورطوبة عند FC = 13%.</p>
+<pre class="code-block"><code class="language-text">BD = 172 ÷ 100 = 1.72 جم/سم³
+المسامية = (1 − 1.72 ÷ 2.64) × 100 = 34.8%
+الماء الحجمي = 13 × 1.72 = 22.4%
+الهواء = 34.8 − 22.4 = 12.4%</code></pre>
+<p><strong>الحكم:</strong> كثافة مرتفعة نسبيًا، لكن الهواء ما زال أعلى من الحد الحرج. راقب مقاومة الاختراق؛ قد تكون المشكلة في الاتصال بين المسام أكثر من نسبتها.</p></blockquote>
+<h3 id="sec-49">8) قراءة النتيجة</h3>
+<div class="table-wrap"><table><thead><tr><th class="right">المؤشر</th><th class="right">0–15 سم</th><th class="right">15–30 سم</th><th class="right">الحكم</th></tr></thead><tbody><td data-label="المؤشر" class="right">BD</td><td data-label="0–15 سم" class="right">1.58</td><td data-label="15–30 سم" class="right">1.76</td><td data-label="الحكم" class="right">سطح مقبول، تحت السطح منضغط</td><td data-label="المؤشر" class="right">المسامية</td><td data-label="0–15 سم" class="right">40.4%</td><td data-label="15–30 سم" class="right">33.6%</td><td data-label="الحكم" class="right">فقد 6.8 نقطة</td><td data-label="المؤشر" class="right">هواء عند FC</td><td data-label="0–15 سم" class="right">15.1%</td><td data-label="15–30 سم" class="right">5.4%</td><td data-label="الحكم" class="right">تحت السطح خانق للجذور</td><td data-label="المؤشر" class="right">مقاومة الاختراق</td><td data-label="0–15 سم" class="right">1.2 MPa</td><td data-label="15–30 سم" class="right">2.6 MPa</td><td data-label="الحكم" class="right">طبقة صمّاء محتملة</td></tbody></table></div>
+<p>→ <strong>التشخيص:</strong> طبقة منضغطة تحت السطح (Plow pan / Traffic pan) تمنع تعمق الجذور وتقلل التهوية، وليست مشكلة قوام.</p>
+<h3 id="sec-50">9) الميزة والعيب والعلاج</h3>
+<div class="table-wrap"><table><thead><tr><th class="right">الحالة</th><th class="right">الميزة</th><th class="right">العيب</th><th class="right">العلاج</th></tr></thead><tbody><td data-label="الحالة" class="right">BD منخفض/مسامية عالية</td><td data-label="الميزة" class="right">تهوية وجذور</td><td data-label="العيب" class="right">قد يعني OM عاليًا أو هبوطًا</td><td data-label="العلاج" class="right">تثبيت مناسب</td><td data-label="الحالة" class="right">BD مرتفع سطحيًا</td><td data-label="الميزة" class="right">—</td><td data-label="العيب" class="right">تقشر وضعف إنبات</td><td data-label="العلاج" class="right">تفكيك سطحي + OM</td><td data-label="الحالة" class="right">BD مرتفع تحت السطح</td><td data-label="الميزة" class="right">—</td><td data-label="العيب" class="right">جذور سطحية، حساسية للجفاف</td><td data-label="العلاج" class="right">تفكيك عميق عند الرطوبة المناسبة</td><td data-label="الحالة" class="right">مسامية هوائية &lt; 10%</td><td data-label="الميزة" class="right">—</td><td data-label="العيب" class="right">نقص أكسجين، تعفن جذور</td><td data-label="العلاج" class="right">صرف + تفكيك + تقليل الري</td></tbody></table></div>
+<p><strong>خطة المعالجة:</strong></p>
+<ol><li class="lvl-0"><strong>تشخيص:</strong> BD + مقاومة اختراق + وصف جذور + بئر صرف.</li><li class="lvl-0"><strong>تفكيك عميق (Subsoiling)</strong> إلى 40–50 سم عند رطوبة مناسبة (ليست جافة ولا مشبعة)، ثم إغلاق سطحى مناسب.</li><li class="lvl-0"><strong>منع التكرار:</strong> مسارات مرور ثابتة (Controlled traffic)، تجنب دخول المعدات بعد المطر أو الري.</li><li class="lvl-0"><strong>OM:</strong> كمبوست 15–20 م³/فدان، بقوليات في الدورة.</li><li class="lvl-0"><strong>الصرف:</strong> إن كان منسوب الماء مرتفعًا، عالجه قبل التفكيك.</li><li class="lvl-0"><strong>الجير/الجبس:</strong> إذا وُجدت صودية، عالجها أولًا وإلا عاد الانضغاط.</li></ol>
+<h3 id="sec-51">10) التوصية</h3>
+<ul><li class="lvl-0">لا تحرث القطعة كلها عميقًا دون دليل؛ ابدأ بمساحة تجريبية وقس BD بعد المعالجة.</li><li class="lvl-0">أصلح الصرف أولًا إن كان محدودًا.</li><li class="lvl-0">استخدم محصولًا ذا جذور قوية (مثل بعض البقوليات) لتحسين البناء بعد التفكيك.</li><li class="lvl-0">راقب BD سنويًا في نفس النقاط، ولا تعتمد على ملاحظة بصرية.</li></ul>
+<h3 id="sec-52">11) الأخطاء الشائعة</h3>
+<div class="table-wrap"><table><thead><tr><th class="right">الخطأ</th><th class="right">النتيجة</th><th class="right">التصحيح</th></tr></thead><tbody><td data-label="الخطأ" class="right">ضغط الأسطوانة بالقوة</td><td data-label="النتيجة" class="right">BD أعلى من الحقيقة</td><td data-label="التصحيح" class="right">إدخال رأسى منتظم</td><td data-label="الخطأ" class="right">أخذ العينة من حافة/حفرة</td><td data-label="النتيجة" class="right">عينة غير ممثلة</td><td data-label="التصحيح" class="right">3–5 نقاط للمتوسط</td><td data-label="الخطأ" class="right">تجاهل الحصى</td><td data-label="النتيجة" class="right">حجم صلب أقل → مسامية خاطئة</td><td data-label="التصحيح" class="right">انخل 2 مم أو صحح</td><td data-label="الخطأ" class="right">تجفيف عند 200°م</td><td data-label="النتيجة" class="right">فقد OM وتشقق</td><td data-label="التصحيح" class="right">105±2°م فقط</td><td data-label="الخطأ" class="right">استخدام الوزن الرطب في BD</td><td data-label="النتيجة" class="right">قيمة مرتفعة كاذبة</td><td data-label="التصحيح" class="right">الوزن الجاف أساسًا</td><td data-label="الخطأ" class="right">افتراض PD = 2.65 للتربة العضوية</td><td data-label="النتيجة" class="right">مسامية سلبية/مضللة</td><td data-label="التصحيح" class="right">قس PD أو استخدم 1.4–1.5</td></tbody></table></div>
+<h3 id="sec-53">12) ضبط الجودة</h3>
+<ul><li class="lvl-0">معايرة حجم الأسطوانة بالماء (يجب أن يكون 100.0 ± 1 سم³).</li><li class="lvl-0">ميزان معاير، وفرن مضبوط.</li><li class="lvl-0">عينة مكررة: فرق BD &lt; 0.08 جم/سم³.</li><li class="lvl-0">سجّل العمق بدقة والنبات السابق.</li><li class="lvl-0">افحص الجذور في نفس الحفرة: هل تتوقف عند طبقة معينة؟</li></ul>
+<h3 id="sec-54">13) التقرير المصغر</h3>
+<blockquote><p><strong>الموقع:</strong> قطعة 15، 0–30 سم.</p>
+<p><strong>النتيجة:</strong> BD 1.58 (0–15) و1.76 (15–30)، مسامية 40.4% و33.6%، هواء عند FC 15.1% و5.4%، مقاومة 1.2 و2.6 MPa.</p>
+<p><strong>التشخيص:</strong> طبقة منضغطة تحت السطح.</p>
+<p><strong>التوصية:</strong> تفكيك عميق موضعي عند رطوبة مناسبة، مسارات مرور ثابتة، كمبوست، ومتابعة BD ومقاومة الاختراق بعد الموسم.</p></blockquote>
+<h3 id="sec-55">14) تقييم ذاتي</h3>
+<ol><li class="lvl-0">لماذا المسامية لا تُحسب من الوزن الرطب؟</li><li class="lvl-0">عينة 100 سم³ وزنها الجاف 145 جم. احسب BD ثم المسامية إذا PD = 2.65.</li><li class="lvl-0">ماذا يعني هواء 5% عند السعة الحقلية؟</li><li class="lvl-0">ما الفرق بين الانضغاط السطحي وتحت السطحي؟</li><li class="lvl-0">لماذا نعالج الصودية قبل التفكيك العميق؟</li></ol>
+<hr class="section-rule">
+<nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="lesson-nav-link" href="m03-02.html"><span>→ الدرس السابق</span><strong>الدرس 03.2 — البناء: التجمعات والمسامية والاستقرار</strong></a>
+      <div class="lesson-nav-mid">الدرس 3 من 4</div>
+      <a class="lesson-nav-link" href="m03-04.html"><span>الدرس التالي ←</span><strong>الدرس 03.4 — اللون والاتساق وحرارة التربة</strong></a>
+    </nav>
+        <p class="small muted"><a href="../units/m03.html">→ كل دروس الوحدة M03</a></p>
+        <p><button class="btn btn-outline btn-sm" type="button" data-done="lessons/m03-03.html" aria-pressed="false">تم — علّم الدرس كمقروء</button></p>
+      </article>
+    </main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>المهندس الزراعي — منصة التخصصات والمسارات المهنية لخريج كلية الزراعة</span>
+    <div class="footer-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../index.html#specialties">التخصصات</a>
+      <a href="../units.html">الوحدات</a>
+      <a href="../progress.html">التقدم</a>
+      <a href="../privacy.html">الخصوصية</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

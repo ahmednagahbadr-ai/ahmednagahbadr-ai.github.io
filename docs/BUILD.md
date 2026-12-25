@@ -1,0 +1,1 @@
+بناء الصفحات: `python tools/build_catalogue.py` ثم `python tools/build_specialty_pages.py` ثم `node tools/build.mjs`؛ وتتحوّل الوحدة من `planned` إلى `ready` بوضع ملفها في `content/units/<id>.json` بمحتوى HTML حقيقي ثم إعادة البناء — فيلتقطها الكتالوج والمولّد تلقائيًّا.
