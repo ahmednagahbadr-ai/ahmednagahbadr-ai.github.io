@@ -1015,3 +1015,22 @@ body[data-page="notes"] .article-card {
 
 .load-error{background:var(--danger-l);border:1px solid #ecc9c4;color:#7d2e26;border-radius:var(--radius-sm);padding:14px 16px;margin:16px 0;font-size:15px;}
 .load-error button{margin-inline-start:10px;font-family:var(--font);font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid #ecc9c4;background:#fff;cursor:pointer;}
+
+@media print {
+  @page { margin: 14mm 12mm; }
+  .site-header, .site-nav, .toc-card, .module-hero, .site-footer, .toast,
+  .social-rail, .back-top, .scroll-progress, .auth-area, .lesson-nav,
+  .lesson-videos, .branch-bar, .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+  .article-card { border: 0; box-shadow: none; padding: 0; }
+  table { page-break-inside: avoid; border-collapse: collapse; }
+  thead { display: table-header-group; }
+  h2, h3 { page-break-after: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; }
+  .note-body, .note-body-inner { max-height: none !important; overflow: visible !important; }
+}
+@media (max-width: 900px) {
+  .toc-details > summary { cursor: pointer; font-weight: 700; color: var(--clay); }
+  .toc-details:not([open]) { padding-bottom: 6px; }
+}
+.branch-icon { aria-hidden: true; }
