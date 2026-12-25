@@ -1,81 +1,411 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="ar" dir="rtl" class="no-js" data-root="">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>النوتة | المهندس الزراعي</title>
-  <meta name="description" content="نوتة الأخصائي: أهم القواعد والأرقام والمعادلات في تحليل التربة، متقسمة حسب الدروس والوحدات للمراجعة السريعة.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232f6b4f%27/%3E%3Cpath d=%27M8 22c6-1 11-6 13-13-7 1-12 6-13 13z%27 fill=%27%23e6cf96%27/%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/tajawal-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261226a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>النوتة | المهندس الزراعي</title>
+<meta name="description" content="نوتة أخصائي تحليل التربة دي نوتتك الشخصية: أهم المعلومات اللي لازم تكون عارفها وحافظها كأخصائي تحليل تربة، متقسمة حسب الدروس. راجعها قبل أي شغل معملي، وقبل">
+
+<link rel="canonical" href="https://ahmednagahbadr-ai.github.io/notes.html">
+<meta name="theme-color" content="#14382a">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="المهندس الزراعي">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="النوتة | المهندس الزراعي">
+<meta property="og:description" content="نوتة أخصائي تحليل التربة دي نوتتك الشخصية: أهم المعلومات اللي لازم تكون عارفها وحافظها كأخصائي تحليل تربة، متقسمة حسب الدروس. راجعها قبل أي شغل معملي، وقبل">
+<meta property="og:url" content="https://ahmednagahbadr-ai.github.io/notes.html">
+<meta property="og:image" content="https://ahmednagahbadr-ai.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/tajawal-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=20261225a">
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"النوتة | المهندس الزراعي","url":"https://ahmednagahbadr-ai.github.io/notes.html","description":"نوتة أخصائي تحليل التربة دي نوتتك الشخصية: أهم المعلومات اللي لازم تكون عارفها وحافظها كأخصائي تحليل تربة، متقسمة حسب الدروس. راجعها قبل أي شغل معملي، وقبل أي تقرير. القواعد الذهبية العشرة (احفظها قبل","inLanguage":"ar","isPartOf":{"@type":"WebSite","name":"المهندس الزراعي","url":"https://ahmednagahbadr-ai.github.io"},"publisher":{"@type":"Organization","name":"المهندس الزراعي","url":"https://ahmednagahbadr-ai.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://ahmednagahbadr-ai.github.io/index.html"},{"@type":"ListItem","position":2,"name":"النوتة","item":"https://ahmednagahbadr-ai.github.io/notes.html"}]}]}</script>
 </head>
 <body data-page="notes">
-  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="المهندس الزراعي — الرئيسية">
-        <span class="brand-mark">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 5h16M4 10h16M4 15h10M4 20h6" stroke="#e6cf96" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="brand-text"><strong>المهندس الزراعي</strong><span>منصة التخصصات والمسارات المهنية</span></span>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="القائمة">☰</button>
-      <nav class="site-nav" id="siteNav">
-        <a href="index.html">الرئيسية</a>
-        <a href="basics.html">الأساسيات</a>
-        <a href="videos.html">الفيديوهات</a>
-        <a href="notes.html" class="active">النوتة</a>
-        <a href="references.html">المصادر</a>
-        <a href="experiments.html">التجارب</a>
-        <a href="index.html#roadmap">الخريطة</a>
-        <a href="index.html#modules">الوحدات</a>
-        <a href="progress.html">تقدمي</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="module-hero">
-    <div class="container">
-      <div class="breadcrumb"><a href="index.html">الرئيسية</a> / نوتة الأخصائي</div>
-      <h1>نوتة أخصائي تحليل التربة</h1>
-      <div class="meta-row">
-        <span class="meta-pill">القواعد الذهبية</span>
-        <span class="meta-pill">أرقام ومعادلات لازم تحفظها</span>
-        <span class="meta-pill">متقسمة حسب الدروس</span>
-      </div>
-      <p class="muted" style="margin-top:10px">دي نوتتك الخاصة للمراجعة السريعة قبل أي شغل معملي أو كتابة تقرير. تقدر تطبع هذه النوتة أو تحفظها PDF من المتصفح للمراجعة السريعة قبل الشغل المعملي.</p>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="المهندس الزراعي — الرئيسية">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 5h16M4 10h16M4 15h10M4 20h6" stroke="#e6cf96" stroke-width="2" stroke-linecap="round"/>
+      </svg></span>
+      <span class="brand-text"><strong>المهندس الزراعي</strong><span>منصة التخصصات والمسارات المهنية لخريج كلية الزراعة</span></span>
+    </a>
+    <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="القائمة">☰</button>
+    <nav class="site-nav" id="siteNav"><a href="index.html">الرئيسية</a><a href="index.html#specialties">التخصصات</a><a href="units.html">الوحدات</a><a href="basics.html">الأساسيات</a><a href="videos.html">الفيديوهات</a><a href="notes.html" aria-current="page">النوتة</a><a href="references.html">المصادر</a><a href="experiments.html">التجارب</a><a href="search.html">بحث</a><a href="progress.html">تقدمي</a></nav>
+  </div>
+</header>
+<main id="main" class="container module-layout"><article class="article-card"><h1 id="sec-1">نوتة أخصائي تحليل التربة</h1>
+<blockquote><p>دي نوتتك الشخصية: أهم المعلومات اللي لازم تكون عارفها وحافظها كأخصائي تحليل تربة، متقسمة حسب الدروس. راجعها قبل أي شغل معملي، وقبل أي تقرير.</p></blockquote>
+<h2 id="sec-2">القواعد الذهبية العشرة (احفظها قبل أي حاجة)</h2>
+<ol><li class="lvl-0"><strong>العينة قبل الجهاز:</strong> خطأ أخذ العينة أكبر من خطأ التحليل. عينة غير ممثلة = نتيجة بلا قيمة مهما كان الجهاز دقيقًا.</li><li class="lvl-0"><strong>الوحدة والطريقة قبل الرقم:</strong> أي رقم من غير وحدة وطريقة (ECe ولا EC 1:5؟) مالوش معنى ولا يتصلح عليه قرار.</li><li class="lvl-0"><strong>بلا هوية لا تحليل:</strong> عينة مجهولة الموقع أو العمق أو التاريخ تُرفض أو تُعلَّق — متخمّنش بياناتها أبدًا.</li><li class="lvl-0"><strong>المشكلة الغالبة في مصر مركّبة:</strong> معظم مشاكل التربة في مصر ملوحة + صودية + جير معًا، مش نقص عنصر واحد.</li><li class="lvl-0"><strong>التخفيف لا يغيّر المولات:</strong> يغيّر التركيز بس — وبعدين نرجع للتركيز الأصلي بمعامل التخفيف.</li><li class="lvl-0"><strong>الهواء شريك الجذر:</strong> تربة مشبعة بالماء = جذور مخنوقة. المسامية والتهوية فيزياء قبل ما تكون كيمياء.</li><li class="lvl-0"><strong>البلانك والتكرار والمرجعي:</strong> أي دفعة تحليل من غير Blank وDuplicate وReference مفيهاش ضبط جودة.</li><li class="lvl-0"><strong>التوثيق يحمي النتيجة ويحميك:</strong> ALCOA+ — من سجّل، واضح، في وقته، أصلي، دقيق، كامل ومتاح.</li><li class="lvl-0"><strong>السلامة شرط عمل مش اختيار:</strong> قفازات ونظارة وشفاط وSDS وغسالة عيون، والحمض يُضاف للماء مش العكس.</li><li class="lvl-0"><strong>النتيجة غير المنطقية تتوقف قبل التقرير:</strong> راجع المصدر والطريقة والجهاز، وأعد التحليل — لا تُنشر رقمًا شاكك فيه.</li></ol>
+<hr class="section-rule">
+<h2 id="sec-3">الأساسيات: الوحدات والحساب</h2>
+<h3 id="sec-4">الوحدات الأساسية</h3>
+<ul><li class="lvl-0"><strong>Electrical Conductivity (EC) — التوصيل الكهربائي:</strong> مؤشر الأملاح الذائبة، وحدته <strong>dS/m</strong> = mS/cm = 1000 µS/cm.</li><li class="lvl-0"><strong>Electrical Conductivity of Saturated Paste Extract (ECe) — توصيل العجينة المشبعة:</strong> المرجع الحقيقي لتصنيف ملوحة التربة، <strong>لا يُقارن</strong> بـ EC 1:5 مباشرة.</li><li class="lvl-0"><strong>Potential of Hydrogen (pH) — الأس الهيدروجيني:</strong> كل درجة فرق = 10 أضعاف في الحموضة/القلوية (لوغاريتمي).</li><li class="lvl-0"><strong>Parts Per Million (ppm) — جزء في المليون:</strong> 1 ppm = 1 mg/kg في التربة، و1% = 10,000 ppm = 10 g/kg.</li><li class="lvl-0"><strong>Milliequivalent (meq) — ميلي مكافئ:</strong> وحدة شحنة لا وزن: 1 meq/100g = 1 cmol(+)/kg، وتتحول للأوزان بمعامل خاص بكل أيون.</li></ul>
+<h3 id="sec-5">معادلات SAR وESP</h3>
+<ul><li class="lvl-0"><strong>Sodium Adsorption Ratio (SAR) — نسبة الصوديوم المدمص</strong> = Na ÷ √[(Ca+Mg)÷2]، وتركيزات المستخلص بـ meq/L.</li><li class="lvl-0"><strong>Exchangeable Sodium Percentage (ESP) — نسبة الصوديوم المتبادل</strong> = (Na المتبادل ÷ CEC) × 100.</li></ul>
+<h3 id="sec-6">Cation Exchange Capacity (CEC) — سعة التبادل الكاتيوني</h3>
+<ul><li class="lvl-0">هي «مخزن» التربة للعناصر الموجبة (Ca, Mg, K, Na) على سطح الطين والدبال.</li><li class="lvl-0">تربة طينية/عضوية = CEC عالية لوحدة الوزن؛ رملية فقيرة = CEC منخفضة — ودايما فسّر P وK المتاحين على ضوء CEC.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-7">M00 — التربة والعينة</h2>
+<h3 id="sec-8">00.1 ما هي التربة؟</h3>
+<ul><li class="lvl-0">التربة جسم طبيعي حي ذو <strong>آفاق (Horizon)</strong> وبناء ومسام — مش مجرد تراب. التراب مادة أُزيلت من سياقها، والعينة الجيدة ترجع بالسياق (موقع + عمق + تاريخ).</li><li class="lvl-0">المكونات الحجمية النموذجية: معادن <strong>45%</strong>، مادة عضوية <strong>5%</strong>، ماء <strong>25%</strong>، هواء <strong>25%</strong> — دي نسب مرجعية مش ثوابت.</li><li class="lvl-0">الآفاق بالحروف والإنجليزي: <strong>Organic horizon (O)</strong> عضوي، <strong>Surface mineral horizon (A)</strong> سطحي، <strong>Eluvial horizon (E)</strong> غسيل، <strong>Subsurface horizon (B)</strong> تحت سطحي/تراكم، <strong>Parent material horizon (C)</strong> مادة أم، <strong>Bedrock (R)</strong> صخر صلب. لاحقة صغيرة = صفة غالبة: k كربونات، y جبس، z أملاح.</li><li class="lvl-0">معادلة التكوين عند <strong>Jenny</strong>: التربة Soil (S) دالة في <strong>Climate (Cl)</strong> المناخ، <strong>Organisms (o)</strong> الكائنات، <strong>Relief (r)</strong> التضاريس، <strong>Parent Material (p)</strong> المادة الأم، <strong>Time (t)</strong> الزمن.</li><li class="lvl-0"><strong>Disturbed Sample — عينة مقلقلة:</strong> للكيمياء والقوام. <strong>Undisturbed Sample — عينة غير مقلقلة:</strong> للكثافة والمسامية والتوصيل المائي، ولازم تحافظ على بنائها.</li></ul>
+<h3 id="sec-9">00.2 أخذ العينات</h3>
+<ul><li class="lvl-0">الهدف: <strong>عينة ممثلة (Representative Sample)</strong> من وحدة متجانسة — الخلطة من مناطق مختلفة (رملية/طينية/ملحية) تخفي المشكلة برقم متوسط مضلل.</li><li class="lvl-0"><strong>Composite Sample — عينة مركبة:</strong> 15–20 نقطة في الحقل المتجانس، تُخلط وتُقسّم بالربع لحوالي 1–2 كجم، وعمق 0–30 سم للخصوبة الروتينية.</li><li class="lvl-0">الأعماق المنفصلة للملوحة: 0–15، 15–30، 30–60 سم — لا تخلط أعماقًا أبدًا.</li><li class="lvl-0"><strong>Duplicate — عينة مكررة (QC):</strong> 5–10% من العينات بحد أدنى واحدة؛ الحقلية من نفس النقطة، والمعملية جزء تاني من نفس العينة.</li><li class="lvl-0">تجنّب: قرب أكياس السماد، مسار المعدات، بعد التسميد مباشرة، وأدوات صدئة أو ملوثة. وللمعادن الثقيلة: أدوات ستانلس/بلاستيك وعبوات مخصصة.</li><li class="lvl-0">أرقام كثافة العينات (عينة لكل 5 أفدنة...) <strong>ممارسات شائعة قابلة للتعديل</strong> حسب التجانس وبروتوكول المشروع، مش معايير ثابتة.</li><li class="lvl-0">سلامة الحفر: متدخلش حفرة أعمق من 1.2 متر من غير تدعيم — خطر انهيار الجدار حقيقي.</li></ul>
+<h3 id="sec-10">00.3 أنواع المعامل</h3>
+<ul><li class="lvl-0">خصوبة: العناصر المتاحة. ملوحة وصودية: EC والعجينة المشبعة والأيونات وSAR/ESP. مياه: EC وSAR والبورون والمعادن. بيئي: معادن ثقيلة ومبيدات.</li><li class="lvl-0">دورة العمل: طلب ← خطة عينات ← أخذ وتوثيق ← استلام وتجهيز ← تحليل وضبط جودة ← تقرير وتوصية ← أرشفة.</li><li class="lvl-0">كل نتيجة ليها «صاحب»: مين وزن، مين قرأ، مين راجع.</li><li class="lvl-0">النتيجة المتأخرة عن الموسم فقدت قيمتها حتى لو دقيقة.</li></ul>
+<h3 id="sec-11">00.4 رحلة العينة</h3>
+<ul><li class="lvl-0">الملصق <strong>داخل الكيس وخارجه</strong> برقم موحّد (جهة/منطقة/وحدة معاينة/عمق/تاريخ/تسلسل) — الخارجي يتلف، الداخلي بيحفظ الهوية.</li><li class="lvl-0">ناقصة الهوية تُعزل برقم استلام داخلي فقط، ولا يُنسب لها موقع أو عمق إلا بتأكيد كتابي — تخمين البيانات أخطر من رفض العينة.</li><li class="lvl-0">الحفظ حسب التحليل — <strong>عبوات منفصلة دايمًا</strong>: ميكروبيولوجيا ونيتروجين معدني = عينة طازجة مبردة 4°م وتحليل سريع؛ التحاليل الروتينية = تجفيف هوائي ثم نخل 2 مم؛ النيتروجين الكلي والمادة العضوية = طحن 0.5 مم.</li><li class="lvl-0">مياه المعادن الثقيلة: عبوة مغسولة بالحمض + تثبيت حمضي حسب الطريقة. مياه الميكروبيولوجيا: عبوة معقمة وزمن قصير. ومن البئر: شغّل المضخة وصرّف الماء الراكد الأول وسجّل ده.</li><li class="lvl-0">فرن 105°م <strong>ميحرقش</strong> المادة العضوية، لكنه بيغيّرها وبيطيّر مكونات — عشان كده التقديرات القياسية بتفترض تجفيفًا هوائيًا.</li><li class="lvl-0">اسأل دايمًا: النيتروجين المطلوب <strong>كلي ولا معدني</strong>؟ الإجابة بتحدد التجهيز والحفظ كله.</li></ul>
+<h3 id="sec-12">00.5 السلامة والتوثيق</h3>
+<ul><li class="lvl-0">ثاني كرومات البوتاسيوم فيه <strong>كروم سداسي التكافؤ (Cr VI)</strong>: سام ومسرطن — منفصلًا عن المواد العضوية، نفاياته في حاوية موسومة لجهة مرخصة، ممنوع تخفيفه في الصرف.</li><li class="lvl-0">ترتيب السلامة: اقرأ <strong>Safety Data Sheet (SDS)</strong> قبل أي مادة، غسالة عيون ودش طوارئ في المتناول، وإضافة الحمض للماء مش العكس.</li><li class="lvl-0"><strong>ALCOA+:</strong> Attributable (من سجّل؟) Legible (واضح) Contemporaneous (في وقت الحدث) Original (الأصل) Accurate (دقيق) + Complete/Consistent/Enduring/Available.</li><li class="lvl-0">تصحيح الدفتر: خط واحد فوق الخطأ، الصحيح بجانبه، توقيع وتاريخ وسبب — ممنوع الشطب الكثيف والمصحح وتمزيق الصفحات.</li><li class="lvl-0">أخلاقيات: لا تفبرك نتيجة، لا تحذف قيمة شاذة من غير سبب موثق، ولا تختار العينة اللي «بتدي الرقم المطلوب».</li></ul>
+<hr class="section-rule">
+<h2 id="sec-13">M01 — المكونات والتكوّن والقطاع: تعميق</h2>
+<h3 id="sec-14">01.1 المكونات والوظائف بحسابات</h3>
+<ul><li class="lvl-0">نفس توزيع M00 الحجمي (45/5/25/25) لكن افهمه كنسب مئوية من حجم كلي: لو عرفت اتنين احسب الباقي من الفراغات.</li><li class="lvl-0">وظائف التربة الست: وسط نمو، مخزن ماء، مخزن عناصر، تهوية، حياة دقيقة، ترشيح وحماية — أي خلل فيها بيظهر في المحصول.</li></ul>
+<h3 id="sec-15">01.2 تكوين تربة الدلتا الجديدة</h3>
+<ul><li class="lvl-0">عوامل جيني الخمسة في الدلتا الجديدة: مناخ صحراوي حار (Cl)، مادة أم رملية/جيرية (p)، تضاريس شبه مستوية ومنخفضات (r)، كائنات قليلة طبيعيًا ثم تزيد بالزراعة (o)، زمن قصير (t) = تربة شابة بآفاق ضعيفة التمايز.</li><li class="lvl-0">النتيجة العملية: قوام رملي/لوم رملي، كربونات كالسيوم مرتفعة، مادة عضوية أقل من 1% غالبًا، وخطورة ملوحة من المياه الجوفية والصرف.</li></ul>
+<h3 id="sec-16">01.3 القطاع والاختيار</h3>
+<ul><li class="lvl-0">اقرأ القطاع دايمًا: لون (Munsell Color Chart)، قوام، بناء، جذور، تفاعل مع <strong>Hydrochloric Acid (HCl)</strong> للكربونات، وحدود الآفاق، ومنسوب الماء.</li><li class="lvl-0">آفاق تشخيصية: Calcic كربونات، Gypsic جبس، Salic أملاح، Argillic طين، Cambic تغيّر طفيف.</li><li class="lvl-0">اختيار عمق العينة من القطاع: لكل عمق عينة مستقلة؛ الخلط بين عمقين = متوسط مضلل.</li><li class="lvl-0"><strong>المتوسط المرجح (Weighted Average):</strong> مجموع (القيمة × سماكة العمق) ÷ مجموع السماكات — هو الصح عند دمج نتائج أعماق لأي حساب لمنطقة الجذور الكلية.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-17">M02 — أنواع التربة</h2>
+<h3 id="sec-18">02.1 قراءة نوع التربة</h3>
+<ul><li class="lvl-0">«النوع» حكم مركب: قوام + معدنية/عضوية + لون + بناء + ملوحة/جير + تاريخ ماء — مش كلمة واحدة.</li><li class="lvl-0">أي نوع له مميزات وعيوب وإدارة تناسبه؛ مفيش نوع «سيئ بالمطلق».</li></ul>
+<h3 id="sec-19">02.2 التربة الرملية (Sandy)</h3>
+<ul><li class="lvl-0">سريعة التصريف، تتهوى كويس، لكن فقيرة في الماء والعناصر (CEC منخفض).</li><li class="lvl-0">إدارتها: ري متكرر بكمية صغيرة، تسميد مجزأ، إضافة مادة عضوية.</li></ul>
+<h3 id="sec-20">02.3 التربة الطينية (Clayey)</h3>
+<ul><li class="lvl-0">تحتفظ بالماء والعناصر (CEC عالية) لكن بطيئة الصرف والتهوية، وتتشقق وتتضغط بسهولة.</li><li class="lvl-0">إدارتها: حرث في رطوبة مناسبة، صرف، وتجنب العمل وهي طرية زيادة.</li></ul>
+<h3 id="sec-21">02.4 التربة اللومية والطميية (Silty &amp; Loamy)</h3>
+<ul><li class="lvl-0">اللوم (خليط رمل/طين/سلت متوازن) هو الأفضل زراعيًا غالبًا: توازن ماء وهواء وعناصر.</li><li class="lvl-0">الطميية ناعمة وتحتفظ بالماء لكن ممكن تتقشر على السطح بعد الري.</li></ul>
+<h3 id="sec-22">02.5 التربة الجيرية (Calcareous)</h3>
+<ul><li class="lvl-0">غنية بكربونات الكالسيوم وpH مرتفع (7.5–8.5)، وتثبّت الفسفور والحديد والزنك.</li><li class="lvl-0">إدارتها: صور أسمدة مناسبة للجيري، وحديد مخلّبي EDDHA عند النقص.</li></ul>
+<h3 id="sec-23">02.6 أنواع أخرى والدلتا الجديدة</h3>
+<ul><li class="lvl-0">عضوية: غنية بالمادة العضوية وCEC عالية لكنها ممكن تكون حمضية أو غدقة.</li><li class="lvl-0">جبسية وصحراوية: فقيرة عضويًا، معادن مثبتة، ومشاكلها ملوحة وري أكتر من نقص عناصر.</li></ul>
+<h3 id="sec-24">02.7 الأطلس المقارن</h3>
+<ul><li class="lvl-0">قبل ما تكتب توصية اسأل 4 أسئلة: النوع إيه؟ الماء والصرف؟ الملوحة/الجير؟ إيه القيد الأول فعليًا؟</li></ul>
+<hr class="section-rule">
+<h2 id="sec-25">M03 — الخصائص الفيزيائية</h2>
+<h3 id="sec-26">03.1 القوام وحبيبات التربة</h3>
+<ul><li class="lvl-0">القوام = نسب الرمل والسلت والطين (حجم الحبيبات): رمل &gt; سلت &gt; طين.</li><li class="lvl-0"><strong>Soil Texture Triangle — مثلث قوام التربة:</strong> حدد النسبتين (رمل، طين) ونقطة التقاطع تديك اسم القوام (Sand, Loam, Clay...) بلا حفظ جداول.</li><li class="lvl-0">التحليل بالهيدروميتر (Hydrometer) بيقدّر الطين والسلت من سرعة الترسيب بعد تشتيت العينة.</li></ul>
+<h3 id="sec-27">03.2 البناء (Soil Structure)</h3>
+<ul><li class="lvl-0"><strong>Water-Stable Aggregates (WSA) — التجمعات المستقرة مائيًا</strong> و<strong>Mean Weight Diameter (MWD) — متوسط القطر الموزون</strong> يقيسوا ثبات البناء ضد الماء.</li><li class="lvl-0">بناء مستقر = مسام كبيرة للتهوية والصرف + مسام صغيرة لحفظ الماء — مادة عضوية وجذور وكالسيوم بيثبتوا التجمعات.</li></ul>
+<h3 id="sec-28">03.3 الكثافات والمسامية</h3>
+<ul><li class="lvl-0"><strong>Bulk Density (BD) — الكثافة الظاهرية</strong> = الوزن الجاف ÷ الحجم الكلي (g/cm³)، وبتنقاس بعينة غير مقلقلة أسطوانية.</li><li class="lvl-0"><strong>Particle Density (PD) — كثافة الجسيمات</strong> = الوزن ÷ حجم الجسيمات الصلبة (حوالي 2.65 للكوارتز).</li><li class="lvl-0"><strong>Total Porosity — المسامية الكلية</strong> = (1 − BD/PD) × 100%.</li><li class="lvl-0"><strong>Air-Filled Porosity (AFP) — المسامية المملوءة بالهواء</strong> = المسامية الكلية − المحتوى المائي الحجمي. لو قلت عن 10% الجذور تختنق.</li><li class="lvl-0"><strong>Field Capacity (FC) — السعة الحقلية</strong> و<strong>Permanent Wilting Point (PWP) — نقطة الذبول الدائم</strong> و<strong>Available Water (AW) — الماء المتاح</strong> = FC − PWP.</li><li class="lvl-0">BD عالية + مسامية قليلة = انضغاط (Compaction): الحل فك الانضغاط ومادة عضوية، مش سماد زيادة.</li></ul>
+<h3 id="sec-29">03.4 اللون والاتساق والحرارة</h3>
+<ul><li class="lvl-0">اللون بـ<strong>Munsell Color Chart</strong>: Hue/Value/Chroma — غامق = عضوي/رطب، أحمر/أصفر = حديد مؤكسد، رمادي = غدق وقلّة تهوية.</li><li class="lvl-0">حدود أتربرج: <strong>Liquid Limit (LL) — حد السيولة</strong>، <strong>Plastic Limit (PL) — حد اللدونة</strong>، <strong>Plasticity Index (PI) — مؤشر اللدونة</strong> = LL − PL.</li><li class="lvl-0">الحرارة تحكم سرعة التحلل ونمو الميكروبات والجذور — باردة زيادة = بطء كل شيء، وحارة زيادة = فقد ماء سريع.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-30">M04 — كيمياء التربة</h2>
+<h3 id="sec-31">04.1 الغرويات والتبادل الأيوني وCEC</h3>
+<ul><li class="lvl-0">أسطح الطين والدبال سالبة الشحنة تمسك الكاتيونات في صورة متبادلة قابلة للتحرر.</li><li class="lvl-0"><strong>Cation Exchange Capacity (CEC) — سعة التبادل الكاتيوني</strong> = مجموع الكاتيونات المتبادلة (cmol(+)/kg)، وتزيد مع الطين المتمدد والدبال وارتفاع pH.</li><li class="lvl-0">ترتيب قوة الإمساك: Al³⁺ &gt; Ca²⁺ &gt; Mg²⁺ &gt; K⁺ ≈ NH₄⁺ &gt; Na⁺.</li><li class="lvl-0">التشبع القاعدي المنخفض في الحمضية يعني H⁺ وAl³⁺ على السطح — مؤشر حاجة للجير قبل أي توصية.</li></ul>
+<h3 id="sec-32">04.2 pH والحاجة للجير</h3>
+<ul><li class="lvl-0">احفظ الفرق: <strong>حموضة نشطة</strong> في المحلول (يقيسها pH) و<strong>حموضة احتياطية</strong> مدمصة (هي اللي تحدد الجير).</li><li class="lvl-0">كل درجة pH = 10 أضعاف فرق تركيز H⁺.</li><li class="lvl-0">جير نظري لهكتار: الحموضة (cmol/kg) × 0.5 جم/كجم × كتلة طبقة الحرث (~2 مليون كجم) — واذكر الافتراضات دايمًا (نقاوة، نعومة، عمق خلط).</li><li class="lvl-0">تربة فيها CaCO3 حر pHها حوالين 7.3–8.4 ولا تنزل عن 7 بوجود الجير.</li></ul>
+<h3 id="sec-33">04.3 EC والملوحة ومتطلب الغسيل</h3>
+<ul><li class="lvl-0"><strong>Electrical Conductivity of Saturated Paste Extract (ECe) — توصيل العجينة المشبعة</strong> هو مرجع تصنيف الملوحة؛ EC 1:5 رقم تاني لا يُقارن به.</li><li class="lvl-0">حدود كلاسيكية: &lt;2 غير ملحية، 2–4 خفيفة، 4–8 متوسطة، 8–16 شديدة، &gt;16 شديدة جدًا (مع عتبة خاصة لكل محصول).</li><li class="lvl-0"><strong>Leaching Requirement (LR) — متطلب الغسيل</strong> = ECw ÷ (5×ECe الهدف − ECw)، ولا غسيل نافع من غير صرف شغال.</li></ul>
+<h3 id="sec-34">04.4 SAR وESP والصودية</h3>
+<ul><li class="lvl-0"><strong>Sodium Adsorption Ratio (SAR) — نسبة الصوديوم المدمص</strong> = Na ÷ √[(Ca+Mg)÷2] من مستخلص العجينة (meq/L).</li><li class="lvl-0"><strong>Exchangeable Sodium Percentage (ESP) — نسبة الصوديوم المتبادل</strong> = Na المتبادل ÷ CEC × 100؛ فوق 15% = صودية.</li><li class="lvl-0">الصودية علاجها كالسيوم (جبس) ثم غسيل، مش غسيل وحده (يشتت الطين ويقفل المسام).</li><li class="lvl-0">جبس نظري يحتاج حسابًا معلن الافتراضات: (ESP حالي − هدف) × CEC ← صوديوم واجب إزاحته ← × 86 جم/مول شحنة × كتلة الطبقة.</li></ul>
+<h3 id="sec-35">04.5 العضوي والجير والجبس معًا</h3>
+<ul><li class="lvl-0"><strong>Organic Matter (OM) — المادة العضوية:</strong> OM = OC × 1.724؛ أقل من 1% فقيرة — وحالة الاستصلاح الغالبة.</li><li class="lvl-0"><strong>Calcium Carbonate (CaCO3) — كربونات الكالسيوم:</strong> أكثر من 10–15% = جيرية تثبّت P والحديد والزنك وpH قلوي.</li><li class="lvl-0">الجبس ذوبانيته محدودة: أرضية جبسية ECe عندها لا تقل عن ~2.2 dS/m من الجبس وحده — ميّزها عن الملوحة الضارة قبل الغسيل العبثي.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-36">M05 — ماء التربة</h2>
+<h3 id="sec-37">05.1 جهود الماء</h3>
+<ul><li class="lvl-0"><strong>Matric Potential — الجهد الماتريك:</strong> مسك التربة للماء (سالب)، الأسموزي: خفض الأملاح لطاقة الماء (سالب) — نبات في تربة مالحة رطبة يعطش طاقيًا.</li><li class="lvl-0">1 bar = 100 kPa = 0.1 MPa؛ التنسومتر يقيس الماتريك حتى حوالي −80 kPa فقط.</li></ul>
+<h3 id="sec-38">05.2 منحنى الاحتفاظ والماء المتاح</h3>
+<ul><li class="lvl-0"><strong>Field Capacity (FC) — السعة الحقلية</strong> عند −33 kPa تقريبًا (الرملية −10 في بعض البروتوكولات)، <strong>Permanent Wilting Point (PWP) — نقطة الذبول الدائم</strong> عند −1500 kPa.</li><li class="lvl-0"><strong>Available Water (AW) — الماء المتاح</strong> حجميًا = (FC − PWP) وزنًا ÷ 100 × الكثافة الظاهرية؛ والمخزون مم = AW × عمق الجذور بالمليمتر.</li><li class="lvl-0">لا تستنزف كل الـAW قبل الري — ابدأ الري عند حوالي نصف الاستنفاد المأمون حسب المحصول والطقس.</li></ul>
+<h3 id="sec-39">05.3 التسرب والنفاذية</h3>
+<ul><li class="lvl-0"><strong>Infiltration — التسرب:</strong> معدل أولي عالٍ ثم مستقر يقترب من <strong>Saturated Hydraulic Conductivity (Ksat) — التوصيل المائي المشبع</strong>.</li><li class="lvl-0">الصودية والطين المشتت يهدمان التسرب — زمن الري يُبنى على المعدل المستقر لا الأولي.</li></ul>
+<h3 id="sec-40">05.4 قياس الرطوبة عمليًا</h3>
+<ul><li class="lvl-0"><strong>Gravimetric Method — الطريقة الوزنية:</strong> (رطب − جاف 105°م) ÷ جاف = وزنًا؛ الحجمي = الوزني × BD.</li><li class="lvl-0">تنسومتر لقرار الري الرطب، <strong>Time Domain Reflectometry (TDR) — الانعكاس الزمني</strong> ومجسات سعة للقراءات الحجمية بشرط معايرتها وملوحة التربة.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-41">M06 — الخصوبة وتغذية النبات</h2>
+<h3 id="sec-42">06.1 العناصر الأساسية والنقص</h3>
+<ul><li class="lvl-0">قانون ليبيغ: الحاصل محصور بالعنصر الأقل تيسيرًا نسبة للاحتياج.</li><li class="lvl-0">متحرك (N, P, K, Mg) نقصه يبان على الأوراق القديمة أولًا؛ غير متحرك عمليًا (Ca, B, Fe) على النموات الحديثة.</li><li class="lvl-0">التربية: التربة لا تُسمَّد من شكل عرض وحده — أكّد بتحليل قبل أي توصية.</li></ul>
+<h3 id="sec-43">06.2 النيتروجين</h3>
+<ul><li class="lvl-0">أمونيوم مدمص قليل الغسيل، نترات متحركة سريعة التغسل.</li><li class="lvl-0">يوريا سطحية في القلوية تتطاير أمونيا — ادفن أو اسقِ فورًا.</li><li class="lvl-0">كمية المنتج = جرعة N ÷ نسبة N في السماد، ومجزأة على دفعات.</li></ul>
+<h3 id="sec-44">06.3 الفسفور</h3>
+<ul><li class="lvl-0">قليل الحركة: المكان الموضعي قرب الجذر أهم من الكمية أحيانًا.</li><li class="lvl-0">في الجيري مثبت بالكالسيوم، وفي الحمضي بالحديد والألومنيوم؛ التقدير بـ Olsen-P في القلوي والجيري.</li><li class="lvl-0">التوصية تُكتب بـ P₂O₅ والتحويل: P × 2.29.</li></ul>
+<h3 id="sec-45">06.4 البوتاسيوم</h3>
+<ul><li class="lvl-0">فسّره مع CEC والطين: رقم واحد في رملية وطينية له معنيان مختلفان.</li><li class="lvl-0">صوره: ذائب سريع، متبادل احتياطي، مثبت في معادن 2:1 بطيء التحرير.</li><li class="lvl-0">التحويل: K × 1.20 = K₂O.</li></ul>
+<h3 id="sec-46">06.5 العناصر الصغرى</h3>
+<ul><li class="lvl-0">القلوية العالية تثبّط Fe وZn وMn رغم وفرتها الكلية — المشكلة تيسير لا كمية.</li><li class="lvl-0">حديد جيري: مخلب EDDHA أو رش ورقي؛ كبريتات أرضية وحدها ضعيفة في الجير.</li><li class="lvl-0">البورون: هامش ضيق بين النقص والسمية — جرعات محسوبة بالميزان فقط.</li></ul>
+<h3 id="sec-47">06.6 التوصية السمادية</h3>
+<ul><li class="lvl-0">الدرجة مثل 15-15-15 نسب N وP₂O₅ وK₂O — احسب المنتج من العنصر المحتاج واحسب فائض/نقص الباقي منه.</li><li class="lvl-0">التوصية الجيدة: عنصر وجرعة ومنتج وتوقيت ومكان وسبب تعديل — وتُراجع بعد موسم بإعادة التحليل.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-48">M07 — المادة العضوية والأحياء الدقيقة</h2>
+<h3 id="sec-49">07.1 المادة العضوية ونسبة C/N</h3>
+<ul><li class="lvl-0"><strong>Carbon-to-Nitrogen Ratio (C/N) — نسبة الكربون للنيتروجين:</strong> أقل من ~20:1 تحلل يحرّر N، وأكثر من ~30:1 يثبّته الميكروبات مؤقتًا وتنافس النبات.</li><li class="lvl-0">البقايا عالية الكربون (نشارة/قش) قبل الزراعة بأسابيع أو مع نيتروجين تعويضي محسوب.</li><li class="lvl-0">OM تُبنى على سنوات منتظمة وتُقاس سنويًا — لا تُتوقع في موسم.</li></ul>
+<h3 id="sec-50">07.2 أحياء التربة</h3>
+<ul><li class="lvl-0">الريزوبيوم في عقد البقوليات شرطاه سلالة مناسبة ووسط غير قاتل (ملوحة/حموضة شديدة تعطل) — والنيتروجين المعدني الثقيل يثبط التعقد.</li><li class="lvl-0">النترة أكسدة حيوية للأمونيوم لنترات تحتاج تهوية ودفء؛ الميكوريزا توسّع امتصاص الفسفور.</li><li class="lvl-0">العينات الحيوية طازجة مبردة وسريعة — عكس التحاليل الكيميائية الجافة.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-51">M08 — تصنيف التربة ومسحها</h2>
+<h3 id="sec-52">08.1 تصنيف USDA</h3>
+<ul><li class="lvl-0">هرمية: رتبة ← تحت رتبة ← مجموعة عظمى ← مجموعة فرعية ← عائلة ← سلسلة.</li><li class="lvl-0">التصنيف من آفاق تشخيصية مقاسة بحدود كمية، مش من اللون وحده.</li><li class="lvl-0">رتب شائعة عندنا: Entisols حديثة، Aridisols صحراوية، Vertisols طينية متشققة — وكل اسم يُشتق من دليله لا من توقع جغرافي.</li></ul>
+<h3 id="sec-53">08.2 مسح التربة</h3>
+<ul><li class="lvl-0"><strong>Soil Survey — مسح التربة:</strong> دراسة بقطاعات موصوفة تُرسم وحداتها على خريطة.</li><li class="lvl-0"><strong>Map Unit — وحدة الخريطة:</strong> تخطط العينات والقطاعات لكل وحدة على حدة، ولا تخلط وحدات مختلفة في عينة واحدة أبدًا.</li><li class="lvl-0">حدود الخريطة تقريبية بين القطاعات والتحقق الحقلي واجب قبل الاستثمارات الكبيرة.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-54">M09 — أخذ العينات الحقلية</h2>
+<h3 id="sec-55">09.1 تخطيط الحملة</h3>
+<ul><li class="lvl-0">الهدف أولًا (خصوبة/ملوحة/ري/تشخيص) — هو اللي يحدد العمق والكثافة والعبوات.</li><li class="lvl-0">قسّم الحقل لوحدات متجانسة من خريطة المسح والمعاينة، ولا تخلط عينات وحدتين أبدًا.</li><li class="lvl-0">احسب العينات بالمساحة والعمق لكل وحدة، وجهّز مسبقًا المكررات (5–10%) والعينات الخاصة.</li></ul>
+<h3 id="sec-56">09.2 التنفيذ الحقلي</h3>
+<ul><li class="lvl-0">متعرج للروتيني، شبكي لخريطة التباين، خطي للتدرج، موجه للتشخيص — ولكل واحد استخدام وحدّ.</li><li class="lvl-0">15–20 نقطة للمركبة المتجانسة، تجنّب السماد والمجرى والبعد التسميدي، ونظّف الأدوات بين العينات الخاصة.</li><li class="lvl-0">الإحداثيات والعمق والتوثيق لحظة الأخذ، مش آخر اليوم من الذاكرة.</li></ul>
+<h3 id="sec-57">09.3 العينات الخاصة</h3>
+<ul><li class="lvl-0">كثافة غير مقلقلة بأسطوانة معلومة الحجم من غير خلط أو اهتزاز.</li><li class="lvl-0">قطاع: جدار نظيف + وصف آفاق + عينة لكل أفق؛ لا نزول أعمق من 1.2 م من غير تدعيم.</li><li class="lvl-0">الملوحة بأعماق منفصلة 0–15 و15–30 و30–60 — التدرّج نفسه هو المعلومة.</li></ul>
+<h3 id="sec-58">09.4 العهدة والنقل</h3>
+<ul><li class="lvl-0"><strong>Chain of Custody (COC) — سلسلة العهدة:</strong> توقيع كل انتقال من الآخذ للناقل للمستلم.</li><li class="lvl-0">ملصق داخل وخارج الكيس برقم موحد، وفحص عدّ ومطابقة قبل المغادرة.</li><li class="lvl-0">نقل مفرّق حسب التحليل: جاف للروتيني، مبرّد للطازج، عبوات منفصلة للمياه والمعادن.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-59">M10 — تجهيز العينات</h2>
+<h3 id="sec-60">10.1 الاستلام والفحص</h3>
+<ul><li class="lvl-0">افحص: هوية وكمية وحالة وتطابق طلب — وقرر قبول أو تعليق أو رفض مكتوب السبب.</li><li class="lvl-0">رقم استلام داخلي لا يخترع هوية؛ الناقص يُستكمل كتابيًا أو يُرفض.</li></ul>
+<h3 id="sec-61">10.2 التجفيف والنخل والتقسيم</h3>
+<ul><li class="lvl-0">تجفيف هوائي في الظل حتى ثبات، من غير فرن للروتيني ولا شمس مباشرة على التحليلي.</li><li class="lvl-0">نخل 2 مم → تربة ناعمة؛ وسجّل نسبة الناعم من الكلي.</li><li class="lvl-0">تقسيم بالربع للتمثيل — الغرف من أعلى الكومة انحياز حجمي أكيد.</li></ul>
+<h3 id="sec-62">10.3 الطحن والأرشفة</h3>
+<ul><li class="lvl-0">0.5 مم للعضوي والنيتروجين الكلي، وأدق/مطاحن غير ملوثة للمعادن الكلية (أجات للعناصر الأثرية).</li><li class="lvl-0">بلانك كوارتز يكشف تلوث المطحنة نفسها.</li><li class="lvl-0">كل جزء: رقم + حجم طحن + تاريخ + مكان حفظ — والعينة المؤرشفة كنز إعادة التحليل.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-63">M11 — الرطوبة والكثافات</h2>
+<h3 id="sec-64">11.1 الرطوبة بالفرن</h3>
+<ul><li class="lvl-0">θg = (رطب − جاف) ÷ جاف × 100 عند 105°م لثبات الوزن.</li><li class="lvl-0">θv = θg × الكثافة الظاهرية — وهي اللي تهم قرار الري بالمليمترات.</li></ul>
+<h3 id="sec-65">11.2 الكثافات والمسامية</h3>
+<ul><li class="lvl-0"><strong>Bulk Density (BD) — الكثافة الظاهرية</strong> = جاف ÷ حجم كلي (أسطوانة معلومة).</li><li class="lvl-0"><strong>Particle Density (PD) — كثافة الجسيمات</strong> بالبيكنوميتر (حوالي 2.65 للكوارتز).</li><li class="lvl-0">المسامية الكلية = (1 − BD/PD) × 100؛ <strong>Air-Filled Porosity (AFP) — مسامية الهواء</strong> = المسامية − θv، وأقل من 10% تهوية ناقصة.</li></ul>
+<h3 id="sec-66">11.3 كتلة الفدان</h3>
+<ul><li class="lvl-0">كتلة الفدان (كجم) = 4200 × العمق (سم) × BD × 10.</li><li class="lvl-0">مخزون العنصر (كجم/فدان) = التركيز (mg/kg) × كتلة الفدان ÷ 1,000,000.</li><li class="lvl-0">التحويل للهكتار × 2.381، وللمكافئ السمادي P₂O₅ × 2.29 وK₂O × 1.20.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-67">M12 — تحليل القوام</h2>
+<h3 id="sec-68">12.1 الهيدروميتر</h3>
+<ul><li class="lvl-0">تشتيت كامل بالكالجون شرط أول؛ من غيره بتقيس تجمعات لا حبيبات.</li><li class="lvl-0">قراءات موقوتة (40 ثانية للسلت+طين، ساعتان للطين) مصححة ببلانك وحرارة.</li><li class="lvl-0">الطين = قراءة الساعتين ÷ وزن العينة × 100؛ السلت = فرق القراءتين؛ الرمل = الباقي أو وزن المنخل.</li></ul>
+<h3 id="sec-69">12.2 مثلث القوام</h3>
+<ul><li class="lvl-0">النسب الثلاث مجموعها 100 حتمًا — لو اختلفت راجع الحساب قبل المثلث.</li><li class="lvl-0">الصنف اسم سلوك متوقع كامل (ماء وهواء وحرث)، مش مجرد اسم.</li></ul>
+<h3 id="sec-70">12.3 التقدير الميداني</h3>
+<ul><li class="lvl-0">لمس وشريط وبرطمان مؤشرات سريعة لاتخاذ قرارات أولية؛ القرارات الدقيقة تحتاج تأكيد مختبر.</li><li class="lvl-0">الشريط الطويل = طين أكثر؛ الحبيبي الخشن = رمل؛ الناعم الدقيقي = سلت.</li></ul>
+<h3 id="sec-71">12.4 حدود أتربرج</h3>
+<ul><li class="lvl-0"><strong>Plasticity Index (PI) — مؤشر اللدونة</strong> = <strong>Liquid Limit (LL) — حد السيولة</strong> − <strong>Plastic Limit (PL) — حد اللدونة</strong>.</li><li class="lvl-0">PI عالٍ = طين نشط: تشقق وانضغاط ولزوجة حرث؛ والحرث عند السيولة أسوأ توقيت ممكن.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-72">M13 — ماء التربة عمليًا</h2>
+<h3 id="sec-73">13.1 منحنى الاحتفاظ</h3>
+<ul><li class="lvl-0">يُبنى من عينات أسطوانية مشبعة على شدود متدرجة بألواح ضغط حتى التوازن.</li><li class="lvl-0">FC عند −33 kPa وPWP عند −1500 kPa تُقرآ من المنحنى نفسه، والفرق هو AW.</li></ul>
+<h3 id="sec-74">13.2 السعة الحقلية ميدانيًا</h3>
+<ul><li class="lvl-0">بلل غزير ثم تغطية ضد التبخر وتصريف 48–72 ساعة ثم قياس رطوبة الأعماق.</li><li class="lvl-0">جرعة الري = الاستنفاد المسموح (نحو نصف AW عادة) ÷ كفاءة التطبيق، والدورة = الجرعة ÷ الاستهلاك اليومي تقريبًا مرجوعة للقياس الفعلي.</li></ul>
+<h3 id="sec-75">13.3 أجهزة القياس والجدولة</h3>
+<ul><li class="lvl-0">تنسومتر: جهد رطب فقط حتى ~‎−80 kPa. ‏<strong>Time Domain Reflectometry (TDR) — الانعكاس الزمني</strong> ومجسات السعة: حجميات بشرط معايرة.</li><li class="lvl-0">مجسان على الأقل (سطحي للقرار وعميق للتحقق من وصول الماء)، ومعايرة وزنية كل موسم.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-76">M14 — البناء واللون</h2>
+<h3 id="sec-77">14.1 البناء والثبات المائي</h3>
+<ul><li class="lvl-0"><strong>Water-Stable Aggregates (WSA) — التجمعات المستقرة مائيًا</strong> تُقاس بغربلة رطبة بطيئة البلل (تجنب Slaking الاصطناعي).</li><li class="lvl-0"><strong>Mean Weight Diameter (MWD) — متوسط القطر الموزون</strong> = مجموع (قطر الجزء × نسبته الوزنية) — الأعلى أثبت وأكبر تجمعًا.</li><li class="lvl-0">العضوي والجذور والكالسيوم يبنون، والحرث الرطب والصودية يهدمان.</li></ul>
+<h3 id="sec-78">14.2 لون مونسل</h3>
+<ul><li class="lvl-0"><strong>Munsell Color Chart — دليل ألوان مونسل:</strong> Hue الصبغة وValue القيمة وChroma التشبع، تُسجل رطبًا وجافًا من كسر طازج.</li><li class="lvl-0">رمادي مخضر باهت = اختزال وغدق؛ بقع صدئية حادة داخله = أكسدة موضعية حول مسارات هواء؛ أبيض متقشر = أملاح أو جير أو جبس محتمل.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-79">M15 — أساسيات العمل الكيميائي</h2>
+<h3 id="sec-80">15.1 السلامة وSDS</h3>
+<ul><li class="lvl-0"><strong>Safety Data Sheet (SDS) — صحيفة بيانات السلامة:</strong> اقرأ قسما المخاطر والمناولة قبل أي مادة جديدة.</li><li class="lvl-0">أحماض بعيدًا عن قواعد، مؤكسدات بعيدًا عن عضويات، كروم VI في نفايات منفصلة مرخصة.</li><li class="lvl-0">رذاذ حمض بالعين: غسالة عيون 15 دقيقة ثم طبيب — لا تعادل على الجلد أبدًا.</li></ul>
+<h3 id="sec-81">15.2 الوحدات والتركيزات</h3>
+<ul><li class="lvl-0"><strong>Molarity (M) — المولارية:</strong> مول/لتر. <strong>Normality (N) — العيارية:</strong> مكافئ/لتر؛ للنحاس ثنائي الشحنة N = 2M، ولأحادي الشحنة M = N.</li><li class="lvl-0"><strong>Milliequivalent (meq) — ميلي مكافئ:</strong> meq/L = mg/L ÷ الوزن المكافئ (جم/مول شحنة).</li><li class="lvl-0">في الماء mg/L ≈ ppm، وفي التربة 1 ppm = 1 mg/kg، و1% = 10,000 mg/kg. التخفيف: C₁V₁ = C₂V₂.</li></ul>
+<h3 id="sec-82">15.3 تحضير المحاليل وتوحيد المعايير</h3>
+<ul><li class="lvl-0"><strong>Primary Standard — معيار أولي:</strong> مادة نقية مستقرة معلومة التركيب (KHP للأحماض والقواعد).</li><li class="lvl-0"><strong>Standardization — التوحيد:</strong> قياس العيارية الفعلية بالمعايرة ضد معيار أولي — لا تصدّق رقم الزجاجة، وNaOH يمتص CO₂ فيُعاد توحيده دوريًا.</li></ul>
+<h3 id="sec-83">15.4 المعايرة الحجمية</h3>
+<ul><li class="lvl-0"><strong>Titration — المعايرة الحجمية:</strong> إضافة معاير معلوم التركيز من سحاحة حتى نقطة نهاية الكاشف (Indicator).</li><li class="lvl-0">فينول فثالين (عديم ← وردي pH 8.2–10) وأورانج الميثيل (أحمر ← أصفر pH 3.1–4.4) — الاختيار حسب قفزة التكافؤ. المعايرة العكسية (Back Titration) أساس والكي-بلاك.</li></ul>
+<h3 id="sec-84">15.5 منحنى المعايرة</h3>
+<ul><li class="lvl-0"><strong>Calibration Curve — منحنى المعايرة:</strong> معايير معلومة تُقاس كالعينات فيُبنى انحدار خطي بين الإشارة والتركيز.</li><li class="lvl-0">المدى الصالح ما تغطيه المعايير فعليًا — فوق أعلى معيار خفّف وأعد، لا تستقرئ. معيار QC مستقل للتحقق من الاسترجاع.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-85">M16 — pH والحاجة للجير</h2>
+<h3 id="sec-86">16.1 قياس pH</h3>
+<ul><li class="lvl-0"><strong>Potential of Hydrogen (pH) — الأس الهيدروجيني:</strong> ماء 1:2.5 ومحلول KCl ‏1M والعجينة المشبعة ثلاث قراءات مختلفة لنفس العينة — انشر الرقم مع طريقته دائمًا.</li><li class="lvl-0">KCl يزيح H⁺ وAl³⁺ المدمصين فتقرأ أقل (0.5–1 وحدة غالبًا). العجينة المشبعة مرجع المقارنة مع ECe.</li></ul>
+<h3 id="sec-87">16.2 الحموضة الاحتياطية</h3>
+<ul><li class="lvl-0">الحموضة الاحتياطية (المدمصة) أضعاف النشطة في المحلول. استخلاص KCl ‏1M ثم معايرة الراشح يقدرها بـcmol(+)/kg.</li><li class="lvl-0"><strong>Buffer Capacity — السعة المنظمة:</strong> كمية الجير/الحمض لتغيير pH بمقدار معين — عالية بالطين والعضوي، منخفضة بالرمل.</li></ul>
+<h3 id="sec-88">16.3 الحاجة للجير</h3>
+<ul><li class="lvl-0">جير نظري (جم CaCO₃/كجم) = حموضة احتياطية (cmol/kg) × 0.5، ثم اضرب في كتلة الطبقة واقسم على (نقاوة CCE × كفاءة النعومة) للجرعة التجارية.</li><li class="lvl-0">الهدف غالبًا pH 6.0–6.5 لا 7.0. حضانة معملية متدرجة أدق الطرق عند الجرعات الكبيرة.</li></ul>
+<h3 id="sec-89">16.4 القلوية والجيرية</h3>
+<ul><li class="lvl-0"><strong>Calcium Carbonate (CaCO3) — كربونات الكالسيوم:</strong> جيرية عادية pH حتى 8.4 — المشكلة تثبيت P والعناصر الصغرى فتُدار بالموضعية والمخلبات لا بخفض pH.</li><li class="lvl-0">صودية pH &gt; 8.5 بـESP مرتفعة — جبس وغسيل، والغسيل وحده يدمر البناء.</li><li class="lvl-0">الجبسية: ECe لها أرضية حوالي 2.2 dS/m من ذوبان الجبس نفسه فلا تُغسل لمجرد الرقم.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-90">M17 — EC والملوحة</h2>
+<h3 id="sec-91">17.1 الأملاح ومصادرها</h3>
+<ul><li class="lvl-0"><strong>Electrical Conductivity (EC) — التوصيل الكهربائي:</strong> مؤشر تركيز الأيونات الكلي، بوحدة dS/m = mS/cm، و1000 µS/cm = 1 dS/m.</li><li class="lvl-0">المصادر: مادة أم، ماء جوفي مالح صاعد، ماء ري مالح، صرف معاد، أسمدة زائدة.</li></ul>
+<h3 id="sec-92">17.2 العجينة المشبعة وECe</h3>
+<ul><li class="lvl-0"><strong>Electrical Conductivity of Saturated Paste Extract (ECe) — توصيل مستخلص العجينة المشبعة:</strong> المرجع العالمي للملوحة لأنه يحاكي محلول التربة الفعلي.</li><li class="lvl-0">توازن كامل خاصة للجبسية (24 ساعة)، ثم استخلاص بالفراغ وتصحيح الحرارة إلى 25°م (حوالي 2% لكل درجة).</li></ul>
+<h3 id="sec-93">17.3 EC المخففة 1:5 و1:2</h3>
+<ul><li class="lvl-0">أرقام الفرز السريع والتتبع الزمني بنفس الطريقة، وأقل من ECe لأن التخفيف يخفض التركيز عن محلول التربة.</li><li class="lvl-0">لا تصنيف رسمي ولا حساب غسيل من 1:5 وحدها. تحويلها لـECe يحتاج SP% نوع التربة نفسه، والجبسية تفسده.</li></ul>
+<h3 id="sec-94">17.4 تصنيف الملوحة ومقاومة المحاصيل</h3>
+<ul><li class="lvl-0">تصنيف USDA: &lt;2 غير ملحية، 2–4 خفيفة، 4–8 متوسطة، 8–16 شديدة، &gt;16 شديدة جدًا.</li><li class="lvl-0">نموذج Maas–Hoffman: عتبة (Threshold) إنتاج كامل ثم نقص ميله (Slope) % لكل وحدة ECe فوقها. الإنتاج النسبي = 100 − الميل × (ECe − العتبة).</li></ul>
+<h3 id="sec-95">17.5 متطلب الغسيل</h3>
+<ul><li class="lvl-0"><strong>Leaching Requirement (LR) — متطلب الغسيل:</strong> LR = ECw ÷ (5×ECe الهدف − ECw). ماء إضافي يمر منطقة الجذور × صرف عامل — من غير صرف الغسيل يعيد التمليح صعودًا.</li><li class="lvl-0">أعد قياس ECe قبل/بعد بنفس الطريقة والأعماق.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-96">M18 — الأيونات الذائبة</h2>
+<h3 id="sec-97">18.1 الكاتيونات الذائبة</h3>
+<ul><li class="lvl-0">مجموع Ca+Mg بمعايرة EDTA عند pH 10 (كاشف إريوكروم بلاك T)، والكالسيوم وحده عند pH &gt; 12 (Mg يترسب) — والمغنيسيوم بالفرق.</li><li class="lvl-0">Na وK باللهب الضوئي بمنحنى معايرة حديث. الكل يُحوَّل لـmeq/L قبل SAR.</li></ul>
+<h3 id="sec-98">18.2 الأنيونات</h3>
+<ul><li class="lvl-0"><strong>Chloride (Cl) — الكلوريد:</strong> بطريقة موهر (Mohr) بنترات فضة وكرومات بوتاسيوم كنقطة نهاية (أحمر طوبي).</li><li class="lvl-0"><strong>Sulfate (SO4) — الكبريتات:</strong> ترسيب كبريتات باريوم BaSO₄ ووزنه (أدق) أو عكاريًا (أسرع).</li><li class="lvl-0"><strong>Bicarbonate (HCO3) — البيكربونات والقلوية:</strong> معايرة حمضية بفينول فثالين (نقطة الكربونات) ثم أورانج الميثيل (المجموع).</li></ul>
+<h3 id="sec-99">18.3 اتزان الأيونات</h3>
+<ul><li class="lvl-0">المحلول متعادل حتمًا: مجموع الكاتيونات = مجموع الأنيونات (meq/L). فرق ≤ 5% ممتاز وحتى 10% مقبول روتينيًا، وأكثر يعني أعد الأيون المريب قبل أي حساب.</li><li class="lvl-0">جدول الاتزان بوابة قبول أي مستخلص — بلا اتزان لا SAR.</li></ul>
+<h3 id="sec-100">18.4 حساب SAR</h3>
+<ul><li class="lvl-0"><strong>Sodium Adsorption Ratio (SAR) — نسبة الصوديوم المدمص:</strong> SAR = Na ÷ √((Ca+Mg)/2)، كلها meq/L من نفس مستخلص العجينة.</li><li class="lvl-0">لا يُحكم على SAR وحده: كلما ارتفعت EC المياه انخفض خطر تشتت البناء عند نفس SAR.</li></ul>
+<h3 id="sec-101">18.5 تقدير ESP</h3>
+<ul><li class="lvl-0"><strong>Exchangeable Sodium Percentage (ESP) — نسبة الصوديوم المتبادل:</strong> مباشرة = (Na المتبادل ÷ CEC) × 100، وتجريبيًا من علاقة مختبر الملوحة الأمريكي مع SAR.</li><li class="lvl-0">التجريبي متوسط إقليمي أجنبي المنشأ والجبسية تفسده — المباشر أصدق لقرارات الجبس الكبيرة. حد الصودية 15%.</li></ul>
+<h3 id="sec-102">18.6 التصنيف المجمع</h3>
+<ul><li class="lvl-0">مالحة: ECe &gt; 4 وESP &lt; 15 → غسيل. صودية: ECe &lt; 4 وESP &gt; 15 → جبس ثم غسيل. مالحة صودية: كلاهما مرتفع → جبس وغسيل معًا.</li><li class="lvl-0">تصنيف مياه الري بفئات ECw وSAR معًا، والبورون قد يختبئ في ماء آمن ظاهريًا.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-103">M19 — المادة العضوية والكربونات والجبس</h2>
+<h3 id="sec-104">19.1 المادة العضوية (والكي-بلاك)</h3>
+<ul><li class="lvl-0"><strong>Organic Matter (OM) — المادة العضوية:</strong> أكسدة رطبة بالكرومات ومعايرة عكسية بملح موهر، والفرق عن البلانك فقط هو المقاس.</li><li class="lvl-0">OC% = meq المستهلكة × 0.003 × 100 ÷ وزن العينة × 1.3 (تصحيح أكسدة)، ثم OM% = OC% × 1.724.</li><li class="lvl-0">نواتج الكروم VI نفايات سامة منفصلة. OM أقل من 1% فقيرة وهي حال أغلب الاستصلاح.</li></ul>
+<h3 id="sec-105">19.2 كربونات الكالسيوم</h3>
+<ul><li class="lvl-0"><strong>Calcium Carbonate (CaCO3) — كربونات الكالسيوم:</strong> بالكالسيميتر يحرر الحمض CO₂ وحجمه يتناسب مع الكربونات — إحكام الغلق هو الدقة كلها.</li><li class="lvl-0">أكثر من 25% جيرية شديدة: فسفور موضعي وحديد مخلبي.</li></ul>
+<h3 id="sec-106">19.3 الجبس</h3>
+<ul><li class="lvl-0"><strong>Gypsum (CaSO₄·2H₂O) — الجبس:</strong> تقديره من كبريتات المستخلص (ترسيب BaSO₄ ثم تحويل × 1.79) بحذر افتراض أن كل الكبريتات جبسية.</li><li class="lvl-0">لا يفور بالحمض (عكس الجير)، ذوبانيته حوالي 2.4 جم/لتر فيثبت أرضية EC حوالي 2.2 dS/m.</li></ul>
+<h3 id="sec-107">19.4 التفسير الثلاثي</h3>
+<ul><li class="lvl-0">اقرأ OM وCaCO₃ والجبس مع ECe وpH وESP كمنظومة واحدة من نفس العينة والعمق.</li><li class="lvl-0">جيري فقير العضوي غير الصودي = أولوية تيسير عناصر + بناء عضوي طويل، لا غسيل عقيم.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-108">M20 — النيتروجين</h2>
+<h3 id="sec-109">20.1 النيتروجين الكلي (كيلداهل)</h3>
+<ul><li class="lvl-0"><strong>Nitrogen (N) — النيتروجين:</strong> هضم كبريتي مركز يحول العضوي والأمونيومي لكبريتات أمونيوم، ثم تقطير الأمونيا في حمض بوريك ومعايرة. لا تشمل النترات إلا بمعالجة اختزالية.</li><li class="lvl-0">%N = (فارق حجم HCl مل × عياريته × 14) ÷ (وزن العينة جم × 10) تقريبًا — اكتب الصيغة في دفترك.</li></ul>
+<h3 id="sec-110">20.2 النيتروجين المعدني</h3>
+<ul><li class="lvl-0"><strong>Ammonium (NH4) — الأمونيوم</strong> و<strong>Nitrate (NO3) — النترات:</strong> عينة طازجة مبردة واستخلاص KCl، لأن التمعدن والنترة يستمران بالتخزين.</li><li class="lvl-0">حوّل للأساس الجاف (تصحيح رطوبة) وميّز التعبير كأيون عن كـN (معامل 18/14 للأمونيوم).</li></ul>
+<h3 id="sec-111">20.3 التحولات والخسائر</h3>
+<ul><li class="lvl-0">تمعدن (عضوي ← أمونيوم) ← نترة (← نترات هوائيًا) أو تثبيت ميكروبي أو نزع غازي بالغدق أو تطاير أمونيا سطحية قلوية حارة أو غسيل نترات فقط (الأمونيوم يُمسك تبادليًا).</li></ul>
+<h3 id="sec-112">20.4 التوصية النيتروجينية</h3>
+<ul><li class="lvl-0">جرعة السماد = (الاحتياج − إمداد التربة المعدني − ائتمان البقوليات والعضوي) ÷ كفاءة الاستفادة (غالبًا 50–70% مقدرة محليًا).</li><li class="lvl-0">تجزئة مدفونة مرتبطة بالري بدل دفعة سطحية واحدة، ومراجعة بتحليل منتصف الموسم.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-113">M21 — الفسفور</h2>
+<h3 id="sec-114">21.1 الصور والتثبيت</h3>
+<ul><li class="lvl-0"><strong>Phosphorus (P) — الفسفور:</strong> صور الامتصاص H₂PO₄⁻ وHPO₄²⁻ (حسب pH)، وانتشاره بطيء (مليمترات) — الجذر يتحرك للسماد لا العكس.</li><li class="lvl-0">تثبيت حامضي بالحديد والألومنيوم، وقلوي ترسيبي بالكالسيوم. الفسفور الكلي لا يعني متاحًا أبدًا.</li></ul>
+<h3 id="sec-115">21.2 استخلاص أولسن</h3>
+<ul><li class="lvl-0"><strong>Olsen Method — طريقة أولسن:</strong> بيكربونات صوديوم 0.5 M ‏(pH 8.5) بنسبة 1:20 ورجّ 30 دقيقة للترب القلوية والجيرية.</li><li class="lvl-0"><strong>Bray Method — طريقة براي:</strong> حمضية/فلوريد للترب الحمضية فقط. ورق ترشيح ملوث بالفسفور ممنوع.</li></ul>
+<h3 id="sec-116">21.3 التقدير اللوني (موليبدات بلو)</h3>
+<ul><li class="lvl-0">لون موليبدات بلو مع مختزل (حمض أسكوربيك غالبًا) يتناسب مع التركيز في المدى الخطي — عالِج المعايير والعينات بترتيب وأزمنة موحدة.</li><li class="lvl-0">mg/kg في التربة = (تركيز المستخلص mg/L × حجم المستخلص لتر) ÷ وزن التربة كجم.</li></ul>
+<h3 id="sec-117">21.4 تفسير وتوصية</h3>
+<ul><li class="lvl-0"><strong>Phosphorus Pentoxide (P2O5) — مكافئ أكسيد الفسفور:</strong> بناء (رفع مخزون منخفض) أو صيانة (تعويض الإزالة) أو إيقاف مؤقت (مخزون مرتفع)، بعتبات أولسن المعلنة لكل محصول وتربة.</li><li class="lvl-0">موضعي قرب الجذر في الجيري نصف الكفاءة.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-118">M22 — البوتاسيوم وCEC وSAR/ESP</h2>
+<h3 id="sec-119">22.1 البوتاسيوم المتاح</h3>
+<ul><li class="lvl-0"><strong>Potassium (K) — البوتاسيوم:</strong> أسيتات أمونيوم 1 M تزيح المتبادل، والقياس بـ<strong>Flame Photometer — اللهب الضوئي</strong> بمنحنى مصفوفي مطابق.</li><li class="lvl-0"><strong>Potassium Oxide (K2O) — مكافئ أكسيد البوتاسيوم</strong> = K ‏× 1.20 للتقارير السمادية فقط.</li></ul>
+<h3 id="sec-120">22.2 سعة التبادل الكاتيوني</h3>
+<ul><li class="lvl-0"><strong>Cation Exchange Capacity (CEC) — سعة التبادل الكاتيوني:</strong> إشباع بأسيتات أمونيوم ثم غسل إيثانولي ثم إزاحة بكلوريد البوتاسيوم — مجموع المزاح = CEC.</li><li class="lvl-0">رملية أقل من 5 = تجزئة إلزامية، وأكثر من 25 = مسك قوي وتثبيت محتمل.</li></ul>
+<h3 id="sec-121">22.3 الكاتيونات المتبادلة والتشبع القاعدي</h3>
+<ul><li class="lvl-0">حصة كل كاتيون = كميته ÷ CEC × 100، والتشبع القاعدي = مجموع القواعد ÷ CEC × 100 (الباقي حموضة متبادلة).</li><li class="lvl-0">بوتاسيوم منخفض الحصة (1–5%) طبيعي في معظم الترب، والحكم بلا CEC مضلل.</li></ul>
+<h3 id="sec-122">22.4 SAR وESP وقرار الجبس</h3>
+<ul><li class="lvl-0">SAR من المحلول وESP المباشرة من السطح — جرعة الجبس تُبنى على المباشرة: أكالسيوم يورد Ca²⁺ فيستبدل Na ثم غسيل يخرجه.</li><li class="lvl-0">جبس نقي ≈ (ΔESP% × CEC) محوّلة لمكافئ ثم مضروبة في كتلة الطبقة — اضبط بالنقاوة والخلط وأعد القياس.</li></ul>
+<h3 id="sec-123">22.5 الحكم المتكامل K-CEC-SAR</h3>
+<ul><li class="lvl-0">قالب خماسي: ملوحة؟ صودية؟ سعة وقوام؟ عنصر وحصته؟ أولوية علاج واحدة أولى؟</li><li class="lvl-0">نفس رقم K بثلاثة قرارات حسب المنظومة: رملية منعدمة CEC تُجزَّأ، طينية صودية تُعالج صوديتها أولًا، لومية وفيرة تُصان فقط.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-124">M23 — العناصر الصغرى والمعادن الثقيلة</h2>
+<h3 id="sec-125">23.1 استخلاص DTPA</h3>
+<ul><li class="lvl-0"><strong>Diethylenetriaminepentaacetic Acid (DTPA) — ثنائي إيثيلين ثلاثي أمين خماسي حمض الخليك:</strong> مخلب انتقائي للمتاح من <strong>Iron (Fe) — الحديد</strong> و<strong>Zinc (Zn) — الزنك</strong> و<strong>Manganese (Mn) — المنجنيز</strong> و<strong>Copper (Cu) — النحاس</strong> في القلوي/الجيري من غير إذابة الجير.</li><li class="lvl-0">عتبات فرز إرشادية: Fe حوالي 4.5، وZn حوالي 0.5–1.0، وMn حوالي 1.0، وCu حوالي 0.2 mg/kg — مع العتبة المرجعية دائمًا.</li></ul>
+<h3 id="sec-126">23.2 البورون</h3>
+<ul><li class="lvl-0"><strong>Boron (B) — البورون:</strong> بالماء الساخن، ونافذته بين النقص والسمية الأضيق بين الصغرى (نقص تحت 0.5 وسمية فوق 2–5 mg/kg تقريبًا).</li><li class="lvl-0">عبوات بلاستيك إلزامية (الزجاج البوروسيليكاتي يلوث)، ولا إضافة وقائية عشوائية أبدًا.</li></ul>
+<h3 id="sec-127">23.3 الهضم والأجهزة</h3>
+<ul><li class="lvl-0"><strong>Atomic Absorption Spectrometry (AAS) — مطيافية الامتصاص الذري:</strong> عنصر بعنصر بدقة اقتصادية للروتين.</li><li class="lvl-0"><strong>Inductively Coupled Plasma (ICP) — البلازما المقترنة حثيًا:</strong> OES متعدد العناصر دفعة واحدة، MS للآثاري الضئيل جدًا.</li><li class="lvl-0">الهضم الكلي (أكواريجيا/ميكروويف) أساس التلوث، والمستخلصات الانتقائية أساس التغذية — لا تخلط السؤالين.</li></ul>
+<h3 id="sec-128">23.4 المعادن الثقيلة</h3>
+<ul><li class="lvl-0">Pb وCd وCr وNi وAs: الكلي إنذار، والمتاح النباتي والحدود التنظيمية المحلية حكم.</li><li class="lvl-0">عند الاشتباه: تأكيد بـCRM، تقدير متاح + pH، مطابقة محلية — قبل أي قرار استخدام أرض. Cd يرافق الأسمدة الفوسفاتية طبيعيًا.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-129">M24 — أجهزة القياس</h2>
+<h3 id="sec-130">24.1 مقياسا pH وEC</h3>
+<ul><li class="lvl-0"><strong>pH Meter — جهاز قياس الرقم الهيدروجيني:</strong> معايرة 4/7 (وتُضاف 10 للقلوي) بميل 95–105% تقريبًا، وحفظ الإلكترود في محلوله الخاص أبدًا ماء مقطر.</li><li class="lvl-0"><strong>EC Meter — جهاز قياس التوصيل الكهربائي:</strong> معايرة KCl عند 25°م وتصحيح حرارة — ترسب الأقطاب يزيح ثابت الخلية.</li></ul>
+<h3 id="sec-131">24.2 الأجهزة الضوئية واللهبية والذرية</h3>
+<ul><li class="lvl-0"><strong>Spectrophotometer — المطياف الضوئي:</strong> لون انتقائي (فسفور أولسن) ببير–لامبرت.</li><li class="lvl-0"><strong>Flame Photometer — اللهب الضوئي:</strong> انبعاث قلويات (K وNa).</li><li class="lvl-0"><strong>AAS:</strong> امتصاص ذري انتقائي للمعادن (Fe بـDTPA، وCd بالفرن الغرافيتي).</li><li class="lvl-0">المبدأ الكيميائي للتحليل يختار الجهاز لا العكس.</li></ul>
+<h3 id="sec-132">24.3 منصة ICP</h3>
+<ul><li class="lvl-0">رذاذ (Nebulizer) وبلازما أرغون 10,000°م ومعيار داخلي يصحح الانجراف — وغسيل بين العينات يمنع الترحيل.</li><li class="lvl-0">تسلسل دفعة: تجهيز مصفوفات، بلانكات، معايرة، QC متكرر، عينات داخل المدى، غسيل وإغلاق. فوق المنحنى خفّف ولا تستقرئ.</li></ul>
+<h3 id="sec-133">24.4 قائمة QC الثمانية</h3>
+<ul><li class="lvl-0"><strong>Quality Control (QC) — ضبط الجودة:</strong> معايرة حديثة، بلانك كامل، تكرارات، QC مستقل ثانِ المصدر، مرجع CRM، سجل جهاز وصيانة، اتساق داخلي، قرار دفعة موقع.</li><li class="lvl-0">الحدود تُعلن قبل القياس لا بعده — غياب أي بند يوقف إصدار الأرقام.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-134">M25 — قراءة تقرير التحليل</h2>
+<h3 id="sec-135">25.1 تشريح التقرير</h3>
+<ul><li class="lvl-0">خمس خانات حاكمة: هوية العينة وعمقها وتاريخها، طريقة كل مؤشر، الوحدة، حدود الكشف، مرجعية المختبر — الطريقة جزء من الرقم.</li><li class="lvl-0">EC بلا تحديد (ECe عجينة أم 1:5 مخفف) وP بلا (أولسن أم براي) لا يُفسَّران — اطلب الاستكمال الكتابي.</li></ul>
+<h3 id="sec-136">25.2 فحوص السلامة</h3>
+<ul><li class="lvl-0">اتزان أيوني وتناسب EC مع مجموع الأيونات واتساق pH مع الجير فحوص أولى لكشف الأخطاء الفادحة.</li><li class="lvl-0">مستحيلات توقف القرار: CaCO₃ فوق 100%، وOM ‏45% لرملية حقل عادي، وECe ضئيلة مع صوديوم عالٍ — تصحيح موثق أو إعادة تحليل، أبدًا تعديل اجتهادي.</li></ul>
+<h3 id="sec-137">25.3 ورقة القرار</h3>
+<ul><li class="lvl-0">صفحة واحدة: هوية، جدول مؤشرات موثق بالطرق، فحوص سلامة، ما خارج التقرير (ماء وصرف وتاريخ سماد)، أسئلة مفتوحة، خطوة تالية.</li><li class="lvl-0">لا تفسير قبل تدقيق — التفسير والعلاج العميق مكانهما M26.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-138">M26 — تحليل النتائج والعلاج</h2>
+<h3 id="sec-139">26.1 من الرقم إلى المعنى</h3>
+<ul><li class="lvl-0">أي رقم يُقرأ ثلاثي: <strong>قيمة + وحدة + طريقة + عتبة للمقارنة</strong> — من غير عتبة الرقم صامت.</li><li class="lvl-0">ترتيب الأسئلة قبل التفسير: الوحدة؟ الطريقة؟ العمق؟ هل العينة ممثلة؟ هل النتيجة منطقية مع باقي المؤشرات؟</li></ul>
+<h3 id="sec-140">26.2 بطاقات المؤشرات (العتبات المهمة)</h3>
+<ul><li class="lvl-0"><strong>ECe:</strong> أقل من 2 غير ملحية، 2–4 خفيفة، 4–8 متوسطة، 8–16 شديدة، أكثر من 16 شديدة جدًا (حسب المحصول).</li><li class="lvl-0"><strong>pH:</strong> 6–7.5 مثالي لمعظم المحاصيل ومصر غالبًا قلوية 7.5–8.5؛ قلوية عالية تثبّت P والعناصر الصغرى.</li><li class="lvl-0"><strong>Organic Matter (OM):</strong> أقل من 1% فقيرة — وحالة الدلتا الجديدة غالبًا أقل من كده فالمادة العضوية أولوية دائمة.</li><li class="lvl-0"><strong>Calcium Carbonate (CaCO3):</strong> أكثر من 10–15% = تربة جيرية تعامل بعناية مع الفسفور والحديد.</li><li class="lvl-0"><strong>Available Phosphorus (P) وAvailable Potassium (K) المتاحان:</strong> يُفسّران بـmg/kg حسب طريقة الاستخلاص والمنطقة، وبالتحول لـP₂O₅ وK₂O عند التوصية السمادية.</li><li class="lvl-0">العناصر الصغرى بـ<strong>Diethylenetriaminepentaacetic Acid (DTPA)</strong>: نقص الحديد الشائع في الجيري يعالج بـ<strong>EDDHA</strong> أو رش ورقي.</li></ul>
+<h3 id="sec-141">26.3 ربط النتائج ببعضها</h3>
+<ul><li class="lvl-0">الرقم الواحد بيكذب: EC عالية + ESP عالية = صودية خطيرة؛ EC عالية + ESP منخفضة = ملحية أبسط (غسيل يكفي).</li><li class="lvl-0"><strong>Carbon-to-Nitrogen Ratio (C/N):</strong> نسبة كربون لنيتروجين عالية في بقايا عضوية = تثبيت نيتروجين مؤقت وتعطيل نمو.</li></ul>
+<h3 id="sec-142">26.4 قالب التحليل الرباعي والعلاج</h3>
+<ul><li class="lvl-0">لكل مؤشر: <strong>ماذا يقول الرقم → الميزة → العيب → العلاج</strong>، وبعدين رتّب الأولويات.</li><li class="lvl-0">الأملاح: غسيل بصرف شغال أولًا — من غير صرف الغسيل بيحرّك المشكلة لتحت بس.</li><li class="lvl-0">الصودية: جبس (كالسيوم يستبدل الصوديوم) + غسيل، مش غسيل وحده لأن الغسيل لوحده يزود التشتت.</li><li class="lvl-0">متطلب الغسيل <strong>Leaching Requirement (LR)</strong>: كمية ماء إضافية محسوبة فوق احتياج المحصول عشان الأملاح متتراكمش في منطقة الجذور.</li></ul>
+<h3 id="sec-143">26.5 حالات تطبيقية</h3>
+<ul><li class="lvl-0">اربط كل حالة بأربعة أسئلة: نوع التربة؟ ماء الري؟ صرف؟ تاريخ سماد؟ — من غير دول التوصية ناقصة.</li><li class="lvl-0">اختم أي تقرير بـ3 أولويات علاج مرتبة وسبب كل واحدة، وموعد إعادة التحليل.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-144">M27 — حساب الأسمدة والتوصيات</h2>
+<h3 id="sec-145">27.1 الدرجات والتحويلات</h3>
+<ul><li class="lvl-0">درجة الكيس N–P₂O₅–K₂O ‏%: يوريا 46-0-0، و<strong>Single Superphosphate (SSP) — السوبر فوسفات الأحادي</strong> حول 0-15-0 (اقرأ كيسك)، و<strong>Muriate of Potash (MOP) — كلوريد البوتاسيوم</strong> 0-0-60. <strong>Phosphorus Pentoxide (P2O5) — مكافئ أكسيد الفسفور</strong> = P × 2.29، و<strong>Potassium Oxide (K2O) — مكافئ أكسيد البوتاسيوم</strong> = K × 1.20.</li><li class="lvl-0"><strong>Feddan — الفدان</strong> = 4200 م² والهكتار = 2.381 فدان: جرعة/فدان × 2.381 = جرعة/هكتار.</li></ul>
+<h3 id="sec-146">27.2 جرعات NPK</h3>
+<ul><li class="lvl-0">جرعة عنصر = (احتياج − ائتمانات) ÷ كفاءة مقدرة موثقة. كفاءات تعليمية: N ‏60% وP موضعي 30% وK ‏70% (راجعها محليًا بالموسم).</li><li class="lvl-0">مركب مستخدم تُطرح حصته (درجته × كميته) من كل عنصر قبل حساب المفردات المتبقية.</li></ul>
+<h3 id="sec-147">27.3 التوقيت والمكمن</h3>
+<ul><li class="lvl-0">فسفور: أساسي شرّاطي موضعي قريب الجذر. نيتروجين: مجزّأ مع الري بمراحل الطلب. بوتاسيوم: أساسي مخلوط أو مجزّأ بالرملية منخفضة CEC.</li><li class="lvl-0">صغرى جيرية: حديد بـEDDHA أرضيًا أو رش ورقي — بلا خلطات خزان عشوائية.</li></ul>
+<h3 id="sec-148">27.4 ائتمان عضوي</h3>
+<ul><li class="lvl-0">ائتمان موسم أول متحفظ فقط: نيتروجين عضوي حول 30% وفوسفور/بوتاسيوم متاح حول 50% من الكلي المحلل — والباقي رصيد بناء لا ائتمان.</li><li class="lvl-0">بقايا طازجة عالية C/N غير ناضجة تثبّت النيتروجين مؤقتًا — السماد الناضج أولى.</li></ul>
+<h3 id="sec-149">27.5 ورقة التوصية</h3>
+<ul><li class="lvl-0">سبعة بنود: هوية، جدول جرعات، افتراضات معلنة، ائتمانات مخصومة، كلفة، تحذيرات توافق، مراجعة بتحليل.</li><li class="lvl-0">لا أمونيوم مع جير في نفس الخطوة (فقد أمونيا)، ولا أسعار قديمة بتاريخ منسي — السعر يوم التوصية.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-150">M28 — الأراضي المشكلة: التشخيص والعلاج</h2>
+<h3 id="sec-151">28.1 المالحة</h3>
+<ul><li class="lvl-0">ECe &gt; 4 وESP &lt; 15: غسيل بصرف عامل بـLR محسوب من ECw وهدف ECe، وقياس قبلي/بعدي بالعمق — بلا صرف الغسيل يعيد التمليح.</li><li class="lvl-0">لا جبس علاجي لمالحة غير صودية.</li></ul>
+<h3 id="sec-152">28.2 الصودية</h3>
+<ul><li class="lvl-0">التسلسل الإلزامي: جبس (<strong>Gypsum — الجبس</strong>) مخلوط بالطبقة ← غسيل بصرف ← إعادة قياس ESP. الغسيل أولًا يهدم البناء.</li><li class="lvl-0">جرعة = (ΔESP% × CEC) محوّلة لجبس مع كتلة الطبقة وبنقاوة المنتج.</li></ul>
+<h3 id="sec-153">28.3 المالحة الصودية</h3>
+<ul><li class="lvl-0">صرف ← جبس مخلوط ← غسيل تدريجي ← محصول مرحلي متحمل، ببوابات ECe/ESP مقاسة بين المراحل — لا محصول حساسًا قبل ESP أقل من 15.</li></ul>
+<h3 id="sec-154">28.4 الحامضية والغدقة</h3>
+<ul><li class="lvl-0">حامضية: جير من الاحتياطية لهدف pH ‏6.0–6.5 وإعادة قياس بعد 3–6 أشهر.</li><li class="lvl-0">غدقة: صرف وتهوية أولًا — سماد على جذور مختنقة هدر. علامات: لون رمادي مخضر وبقع صدئية.</li></ul>
+<h3 id="sec-155">28.5 جيرية وجبسية ورملية</h3>
+<ul><li class="lvl-0">جيرية: إدارة تيسير (فسفور موضعي وحديد مخلبي) لا خفض pH حقلي.</li><li class="lvl-0">جبسية: مراقبة ESP لا غسيل لمجرد EC أرضية طبيعية.</li><li class="lvl-0">رملية فقيرة: تجزئة وعضوي متكرر وتحليل أسرع دورية.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-156">M29 — مياه الري</h2>
+<h3 id="sec-157">29.1 عينة وتحليل الماء</h3>
+<ul><li class="lvl-0">عينة مصدر منفصلة لكل مصدر موسميًا، بعبوة مشطوفة بالماء نفسه وتسجيل مصدر وتاريخ وتشغيل مضخة — واتزان شحنات شرط القبول.</li><li class="lvl-0">التحليل الكامل: ECw وpH وكاتيونات وأنيونات وقلوية وبورون، لا EC وحده.</li></ul>
+<h3 id="sec-158">29.2 التصنيف الرباعي</h3>
+<ul><li class="lvl-0"><strong>Electrical Conductivity of Water (ECw) — توصيل ماء الري:</strong> أقل من 0.7 منخفض و0.7–3 متوسط وفوق 3 عالٍ (dS/m).</li><li class="lvl-0"><strong>Sodium Adsorption Ratio (SAR) — نسبة الصوديوم المدمص</strong> يُقرأ دائمًا بجانب ECw لا وحده.</li><li class="lvl-0"><strong>Residual Sodium Carbonate (RSC) — كربونات الصوديوم المتبقية</strong> = (CO₃+HCO₃) − (Ca+Mg) بـmeq/L: فوق 2.5 عالٍ (بيكربونات ترسب الكالسيوم فترفع الصودية الفعالة).</li><li class="lvl-0"><strong>Boron (B) — البورون:</strong> أقل من 0.7 mg/L آمن عامة و0.7–3 متوسط وفوق 3 شديد للحساسات. راقب أيضًا <strong>Chloride (Cl) — الكلوريد</strong> بالرش الورقي.</li></ul>
+<h3 id="sec-159">29.3 إدارة المياه الرديئة</h3>
+<ul><li class="lvl-0">خلط محسوب بنسب من التحليلين الفعليين أو تدوير مرحلي (أردأ ماء للمتحملات ولغير الإنبات) مع LR وصرف ومراقبة ECe/ESP سنوية.</li><li class="lvl-0">تنقيط يراكم الأملاح بحافة جبهة الترطيب فيحتاج غسيلًا موسميًا، ورش الماء المالح يحرق الأوراق بالكلوريد/الصوديوم.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-160">M30 — برامج متكاملة ودراسات حالة</h2>
+<h3 id="sec-161">30.1 البرنامج السنوي</h3>
+<ul><li class="lvl-0">ستة أنظمة مربوطة: تربة وماء ومحصول وسماد وري/صرف وعضوي — بجدول قبل الموسم وأثناءه ونهايته وبوابات قياس لكل نظام.</li><li class="lvl-0">نهاية الموسم ليست ختامًا بل بوابة قرار الموسم التالي: إبقاء أو تعديل أو تصعيد بأرقام.</li></ul>
+<h3 id="sec-162">30.2 استصلاح جديد جيري رملي</h3>
+<ul><li class="lvl-0">ثلاث سنوات: تأسيس (عضوي + فسفور شرّاطي + تجزئة N/K)، بناء (صيانة وحديد)، استقرار (صيانة محسوبة) — ببوابات OM وOlsen-P وECe سنوية.</li><li class="lvl-0">لا غسيل استصلاحي لمجرد «أرض جديدة» إن كانت ECe منخفضة والماء جيدًا.</li></ul>
+<h3 id="sec-163">30.3 تدهور ثانوي مالحة صودية</h3>
+<ul><li class="lvl-0">عالج المصدر أولًا: صرف ومنسوب جوفي مالح ضحل — أي كيمياء قبله تذوب بالموسم التالي.</li><li class="lvl-0">ثم جبس وغسيل مرحليان ومحصول متحمل وصيانة LR، وإن تعذّر تثبيت الجوفي فالمشكلة بنيوية بالمنطقة كلها.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-164">M31 — ضبط الجودة QA/QC</h2>
+<h3 id="sec-165">31.1 QA مقابل QC والنظام</h3>
+<ul><li class="lvl-0"><strong>Quality Control (QC) — ضبط الجودة:</strong> فحوص الدفعة الجارية (معايرة وبلانك وتكرار وCRM). <strong>Quality Assurance (QA) — ضمان الجودة:</strong> النظام الوقائي المحيط (إجراءات وتدريب وصيانة ومراجعة) المانع للتكرار.</li><li class="lvl-0"><strong>Standard Operating Procedure (SOP) — إجراء التشغيل القياسي:</strong> وثيقة بإصدار وتاريخ ومسؤول وخطوات تسلسلية وشروط قبول وتدريب موقع — العمل بلا SOP ارتجال لا مهارة.</li><li class="lvl-0">التتبع المترولوجي يربط كل قياس لمرجعه عبر سلسلة معايير موثقة لا تكسرها أي حلقة.</li></ul>
+<h3 id="sec-166">31.2 خرائط الضبط وCAPA</h3>
+<ul><li class="lvl-0"><strong>Certified Reference Material (CRM) — مادة مرجعية معتمدة</strong> بقيمة وعدم يقين موثقين مرساة الدفعة الخارجية، وخريطة ضبط بحدّي تحذير ±2σ وضبط ±3σ من تاريخك تكشف الانجراف.</li><li class="lvl-0">نتيجة خارج المواصفة توقف اعتماد الدفعة حتى التشخيص والتصحيح وإعادة القياس.</li><li class="lvl-0"><strong>Corrective and Preventive Action (CAPA) — إجراء تصحيحي ووقائي:</strong> علاج السبب الجذري ومنع تكراره بمتابعة فعالية — لا تصحيح الرقم وحده. الحدود تُعلن مسبقًا دائمًا ولا تُوضع بعد النتيجة.</li></ul>
+<h3 id="sec-167">31.3 التحقق والاعتماد</h3>
+<ul><li class="lvl-0"><strong>International Organization for Standardization (ISO) — المنظمة الدولية للتوحيد القياسي:</strong> ISO/IEC 17025 كفاءة معملية بنظام وتتبع واعتماد لمسرد طرق محدد بالشهادة فقط لا شاملًا مطلقًا.</li><li class="lvl-0">ملف تحقق طريقة: مدى وحدود كشف وتكرارية واسترجاع ويقين وSOP — ورقم حول عتبة بقيمة ± يقينه عبر العتبة حكم «غير حاسم» لا قاطع.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-168">M32 — إدارة المعمل</h2>
+<h3 id="sec-169">32.1 مكان وصيانة ومخزون</h3>
+<ul><li class="lvl-0">مناطق بسير أحادي الاتجاه: استلام ← تجهيز معزول الغبار ← تحاليل ← تخزين متوافق ونفايات مرخصة منفصلة.</li><li class="lvl-0">سجل جهاز بصيانة ومعايرة مجدولة وملصق «خارج الخدمة» إجباري — الاستعجال لا يبرر قياسًا بلا معايرة. المخزون بقاعدة الأقدم أولًا وجرد شهري بالصلاحية.</li></ul>
+<h3 id="sec-170">32.2 استلام وحفظ وسلامة</h3>
+<ul><li class="lvl-0"><strong>Chain of Custody (CoC) — سلسلة الحفظ/التتبع:</strong> سجل موقع متسلسل من الاستلام للتسليم يفحص العبوة والتسمية والحجم وحالة الحفظ، والنقص يُبلَّغ قبل التحليل لا بعده.</li><li class="lvl-0"><strong>Personal Protective Equipment (PPE) — معدات الوقاية الشخصية</strong> بحسب <strong>Safety Data Sheet (SDS) — صحيفة بيانات السلامة</strong> مع فصل المنفذ عن المراجع المستقل.</li></ul>
+<h3 id="sec-171">32.3 بيانات وتكلفة وعميل</h3>
+<ul><li class="lvl-0"><strong>Laboratory Information Management System (LIMS) — نظام إدارة معلومات المعمل</strong> أو سجل منضبط برقم عينة واحد عبر الطلب والخام والحساب والتقرير، وحساب ثانٍ مستقل قبل الإصدار.</li><li class="lvl-0">التصحيحات بإصدارات مرقمة موثقة السبب لا تعديل صامت.</li><li class="lvl-0">التكلفة بمكونات موثقة: مستهلكات وزمن محلل ومراجع واستهلاك أجهزة وإدارة وسلامة وهامش — لا أسعار مخترعة ثابتة.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-172">M33 — المشروع الختامي</h2>
+<h3 id="sec-173">33.1 التخطيط</h3>
+<ul><li class="lvl-0">سؤال قابل للقياس + تصميم عينات بعمقين وماء مفصول المصادر + جدول تحليلات بطرق رسمية + خطة QC مسبقة + مخرجات بمواعيد — مراجعة موقعة أول بوابة.</li></ul>
+<h3 id="sec-174">33.2 التنفيذ والبيانات</h3>
+<ul><li class="lvl-0">جدول بيانات واحد مصدر الحقيقة: صف لكل عينة وقيم بطرقها ووحداتها وقرارات QC، والمرفوض بسجل الاستثناءات.</li><li class="lvl-0">ملخصات وصفية صادقة الحجم (متوسط ومدى): لا إحصاء متكلف على قيم قليلة.</li></ul>
+<h3 id="sec-175">33.3 التقرير المهني</h3>
+<ul><li class="lvl-0">ستة أبواب: ملخص تنفيذي ← منهجية ← نتائج موثقة ← تفسير رباعي ← خطة علاج مكلفة مجدولة ← متابعة وحدود ومخاطر، بمراجعة خارجية.</li><li class="lvl-0">ECe مرتفعة بلا SAR/ESP: حكم معلّق معلن بخطة حسم لا تصنيف مرتجل، والأسعار أسعار يوم التقرير صراحة.</li></ul>
+<h3 id="sec-176">33.4 العرض والكفاءات</h3>
+<ul><li class="lvl-0">عرض عشري بفكرة ورقم رئيسي لكل شريحة والجدول الكامل بالملحق، ودفاع بنظام «قسناه/افترضناه/لا نعرفه».</li><li class="lvl-0">ملف كفاءات يربط أجزاء الكورس الخمسة بأدلتها من المشروع — ختام الكورس منتجًا واحدًا.</li></ul>
+<hr class="section-rule">
+<h2 id="sec-177">مراجعة سريعة قبل النوم (5 دقائق)</h2>
+<ul><li class="lvl-0">[ ] أقدر أفرق بين ECe وEC 1:5 وأقول ليه لا يُقارنان؟</li><li class="lvl-0">[ ] حافظ معادلة Jenny وعواملها الخمسة بالإنجليزي والرمز؟</li><li class="lvl-0">[ ] حافظ رموز الآفاق O, A, E, B, C, R بالإنجليزي؟</li><li class="lvl-0">[ ] أعرف أطلع BD والمسامية وAW من بعض؟</li><li class="lvl-0">[ ] أعرف خطوات المعايرة قبل/بعد التخفيف ومعامل التخفيف؟</li><li class="lvl-0">[ ] أعرف أقرأ تقرير كامل وأطلع الميزة والعيب والعلاج لكل مؤشر؟</li></ul></article><aside class="toc-card"><h3>المحتويات</h3><ol><li><a href="#sec-2">القواعد الذهبية العشرة (احفظها قبل أي حاجة)</a></li><li><a href="#sec-3">الأساسيات: الوحدات والحساب</a></li><li><a href="#sec-7">M00 — التربة والعينة</a></li><li><a href="#sec-13">M01 — المكونات والتكوّن والقطاع: تعميق</a></li><li><a href="#sec-17">M02 — أنواع التربة</a></li><li><a href="#sec-25">M03 — الخصائص الفيزيائية</a></li><li><a href="#sec-30">M04 — كيمياء التربة</a></li><li><a href="#sec-36">M05 — ماء التربة</a></li><li><a href="#sec-41">M06 — الخصوبة وتغذية النبات</a></li><li><a href="#sec-48">M07 — المادة العضوية والأحياء الدقيقة</a></li><li><a href="#sec-51">M08 — تصنيف التربة ومسحها</a></li><li><a href="#sec-54">M09 — أخذ العينات الحقلية</a></li><li><a href="#sec-59">M10 — تجهيز العينات</a></li><li><a href="#sec-63">M11 — الرطوبة والكثافات</a></li><li><a href="#sec-67">M12 — تحليل القوام</a></li><li><a href="#sec-72">M13 — ماء التربة عمليًا</a></li><li><a href="#sec-76">M14 — البناء واللون</a></li><li><a href="#sec-79">M15 — أساسيات العمل الكيميائي</a></li><li><a href="#sec-85">M16 — pH والحاجة للجير</a></li><li><a href="#sec-90">M17 — EC والملوحة</a></li><li><a href="#sec-96">M18 — الأيونات الذائبة</a></li><li><a href="#sec-103">M19 — المادة العضوية والكربونات والجبس</a></li><li><a href="#sec-108">M20 — النيتروجين</a></li><li><a href="#sec-113">M21 — الفسفور</a></li><li><a href="#sec-118">M22 — البوتاسيوم وCEC وSAR/ESP</a></li><li><a href="#sec-124">M23 — العناصر الصغرى والمعادن الثقيلة</a></li><li><a href="#sec-129">M24 — أجهزة القياس</a></li><li><a href="#sec-134">M25 — قراءة تقرير التحليل</a></li><li><a href="#sec-138">M26 — تحليل النتائج والعلاج</a></li><li><a href="#sec-144">M27 — حساب الأسمدة والتوصيات</a></li><li><a href="#sec-150">M28 — الأراضي المشكلة: التشخيص والعلاج</a></li><li><a href="#sec-156">M29 — مياه الري</a></li><li><a href="#sec-160">M30 — برامج متكاملة ودراسات حالة</a></li><li><a href="#sec-164">M31 — ضبط الجودة QA/QC</a></li><li><a href="#sec-168">M32 — إدارة المعمل</a></li><li><a href="#sec-172">M33 — المشروع الختامي</a></li><li><a href="#sec-177">مراجعة سريعة قبل النوم (5 دقائق)</a></li></ol></aside></main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>المهندس الزراعي — منصة التخصصات والمسارات المهنية لخريج كلية الزراعة</span>
+    <div class="footer-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#specialties">التخصصات</a>
+      <a href="units.html">الوحدات</a>
+      <a href="progress.html">التقدم</a>
+      <a href="privacy.html">الخصوصية</a>
     </div>
   </div>
-
-  <main id="main" class="container module-layout">
-    
-    <article class="article-card" id="notesContent">
-      <p class="muted">جارٍ تحميل النوتة…</p>
-    </article>
-    <aside class="toc-card" id="tocCard">
-      <h3>محتويات النوتة</h3>
-      <ol id="tocList"></ol>
-      <div class="toc-actions">
-        <a class="btn btn-primary btn-sm btn-wide" href="videos.html">فيديوهات الشرح والتجارب</a>
-      </div>
-    </aside>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>تربة — كورس تحليل التربة الشامل</span>
-      <div class="footer-links">
-        <a href="index.html">الرئيسية</a>
-        <a href="basics.html">الأساسيات</a>
-        <a href="progress.html">التقدم</a>
-      </div>
-    <a href="privacy.html">الخصوصية</a></div>
-  </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/app.js?v=20261226a"></script>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

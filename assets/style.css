@@ -478,6 +478,11 @@ html { overflow-x: clip; }
 }
 .module-chip { min-height: 44px; display: inline-flex; align-items: center; }
 .module-chip.ready { background: var(--green-l); border-color: #cfe3d6; color: var(--green-d); font-weight: 700; }
+.module-card[data-status="planned"] { background: #f1efe8; border-style: dashed; }
+.module-card[data-status="planned"] .mc-badge { background: #e7e2d4; color: #5c5546; }
+.spec-planned-badge { background: #e7e2d4 !important; color: #5c5546 !important; border: 1px dashed #b9b09a; }
+.planned-hero { background: #525a55; }
+.spec-planned { color: var(--muted); font-size: 13px; }
 .module-chip.ready:hover { background: #d5e8dd; }
 .module-chip.soon { opacity: 0.72; }
 
