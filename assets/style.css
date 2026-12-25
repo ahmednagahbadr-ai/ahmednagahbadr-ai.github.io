@@ -476,6 +476,7 @@ html { overflow-x: clip; }
   font-size: 12px; padding: 5px 9px; border-radius: 8px;
   background: var(--bg); border: 1px solid var(--line); color: var(--muted);
 }
+.module-chip { min-height: 44px; display: inline-flex; align-items: center; }
 .module-chip.ready { background: var(--green-l); border-color: #cfe3d6; color: var(--green-d); font-weight: 700; }
 .module-chip.ready:hover { background: #d5e8dd; }
 .module-chip.soon { opacity: 0.72; }
@@ -561,7 +562,7 @@ html { overflow-x: clip; }
 .toc-card h3 { margin: 0 0 10px; font-size: 14px; color: var(--clay); letter-spacing: 0.4px; }
 .toc-card ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
 .toc-card li { counter-increment: toc; margin-bottom: 2px; }
-.toc-card a { display: block; padding: 7px 8px; border-radius: 8px; color: var(--ink); font-size: 13.5px; line-height: 1.5; }
+.toc-card a { display: block; padding: 10px 8px; min-height: 44px; border-radius: 8px; color: var(--ink); font-size: 13.5px; line-height: 1.5; }
 .toc-card a::before { content: counter(toc) ". "; color: #7d5f16; font-weight: 700; }
 .toc-card a:hover { background: var(--green-l); color: var(--green-d); }
 .toc-actions { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; display: grid; gap: 8px; }
