@@ -20,7 +20,65 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/tajawal-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261225a">
+<style>:root{--bg:#f7f4ec;--bg-soft:#efe9dc;--card:#fffdf8;--ink:#1e2a23;--muted:#55645a;--green:#2f6b4f;--green-d:#173d2c;--green-l:#e4efe8;--gold:#c39a3b;--gold-l:#f6ecd3;--clay:#8a4f27;--line:#e3dccb;--danger:#b3453a;--danger-l:#f8e7e4;--ok:#2f7a53;--radius:18px;--radius-sm:12px;--shadow:0 14px 34px rgba(30,42,35,.08);--shadow-sm:0 6px 16px rgba(30,42,35,.06);--font:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;--mono:"Consolas","Courier New",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}img{max-width:100%}a{color:var(--green);text-decoration:none}a:hover{color:var(--green-d)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.container{width:min(1180px,92%);margin-inline:auto}.narrow{width:min(780px,92%);margin-inline:auto}.muted{color:var(--muted)}.small{font-size:14px}
+.skip-link{position:absolute;top:-60px;inset-inline-start:16px;z-index:200;background:var(--green-d);color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;font-weight:800;text-decoration:none}.skip-link:focus{top:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(247,244,236,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}.brand:hover{color:var(--ink)}
+.brand-mark{width:44px;height:44px;border-radius:13px;background:var(--green-d);display:grid;place-items:center;box-shadow:inset 0 -6px 0 rgba(195,154,59,.28)} .brand-mark svg{width:26px;height:26px}
+.brand-text strong{display:block;font-size:19px;line-height:1.2;letter-spacing:-.2px}.brand-text span{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.site-nav{display:flex;align-items:center;gap:4px}.site-nav a{padding:8px 13px;border-radius:10px;color:var(--ink);font-weight:500;font-size:15px;transition:.18s}.site-nav a:hover{background:var(--green-l);color:var(--green-d)}.site-nav a.active{background:var(--green);color:#fff}
+.nav-toggle{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;border:1px solid transparent;font-family:var(--font);font-weight:700;font-size:16px;cursor:pointer;transition:.2s;line-height:1.4}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(47,107,79,.24)}.btn-primary:hover{background:var(--green-d);color:#fff;transform:translateY(-1px)}
+.btn-outline{background:#fff;border-color:var(--line);color:var(--green-d)}.btn-outline:hover{background:var(--green-l);border-color:var(--green)}
+.btn-sm{padding:8px 14px;font-size:14px;border-radius:10px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#173d2c 0%,#1e4b36 60%,#173d2c 100%);color:#f7f4ec;padding:72px 0 64px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#f2e6c6;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.14;margin:20px 0 16px;letter-spacing:-1px;font-weight:800}.hero h1 span{color:#e2cd8f}
+.hero p.lead{font-size:19px;color:#d9e2db;max-width:620px;margin:0 0 28px;line-height:1.8}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}.hero-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e9efe9}
+.section{padding:56px 0 8px}.section-head h2{font-size:32px;margin:0 0 8px}.section-head p{margin:0;color:var(--muted);max-width:620px}
+.module-hero{background:linear-gradient(135deg,#173d2c,#2a5c43);color:#fff;padding:40px 0;margin-bottom:30px}
+.module-hero h1{margin:0 0 12px;font-size:clamp(26px,4vw,38px);line-height:1.3}
+.breadcrumb{font-size:13px;color:#c7d8cc;margin-bottom:12px;display:flex;gap:7px;flex-wrap:wrap}.breadcrumb a{color:#e8d8a8}
+main .breadcrumb{color:var(--muted)}main .breadcrumb a{color:var(--green-d)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px}.meta-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:12.5px}
+.module-layout{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-areas:"toc article";gap:30px;align-items:start;padding-bottom:60px}
+.toc-card{grid-area:toc;position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);max-height:calc(100vh - 110px);overflow:auto}
+.toc-card h3{margin:0 0 10px;font-size:14px;color:var(--clay)}.toc-card ol{list-style:none;margin:0;padding:0;counter-reset:toc}.toc-card li{counter-increment:toc;margin-bottom:2px}
+.toc-card a{display:block;padding:10px 8px;min-height:44px;border-radius:8px;color:var(--ink);font-size:13.5px;line-height:1.5}.toc-card a::before{content:counter(toc) ". ";color:#7d5f16;font-weight:700}
+.article-card{grid-area:article;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,4vw,44px);box-shadow:var(--shadow-sm)}
+.article-card h2{font-size:26px;margin:44px 0 14px;padding-right:14px;border-right:5px solid var(--gold);line-height:1.4;scroll-margin-top:92px}
+.article-card h3{font-size:19px;margin:28px 0 10px;color:var(--green-d);scroll-margin-top:92px}
+.article-card p{margin:0 0 14px}.article-card ul,.article-card ol{margin:0 0 16px;padding-right:22px}.article-card li{margin-bottom:7px}
+.table-wrap{overflow-x:auto;margin:18px 0 24px;border:1px solid var(--line);border-radius:12px}
+.modules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.modules-grid>*,.parts-grid>*{min-width:0}
+.module-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.module-card[data-status="planned"]{background:#f1efe8;border-style:dashed}.module-card[data-status="planned"] .mc-badge{background:#e7e2d4;color:#5c5546}
+.mc-badge{background:var(--gold-l);color:#7d5a13;font-size:12px;font-weight:800;padding:4px 10px;border-radius:8px}
+.module-card h3{margin:0 0 8px;font-size:20px;line-height:1.4}.module-card p{margin:0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.75}
+.spec-planned-badge{background:#e7e2d4!important;color:#5c5546!important;border:1px dashed #b9b09a}.planned-hero{background:#525a55}
+.site-footer{border-top:1px solid var(--line);padding:34px 0;margin-top:30px;background:var(--card)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.footer-links{display:flex;gap:16px}
+.lesson-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:26px 0 8px;padding-top:18px;border-top:1px dashed var(--line)}
+.lesson-nav-link{display:flex;flex-direction:column;gap:3px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.lesson-nav-link span{font-size:12px;color:var(--muted)}.lesson-nav-link strong{font-size:13.5px;color:var(--green-d);line-height:1.55}
+.lesson-nav-link.disabled{background:#f3efe4;border-style:dashed}.lesson-nav-link.disabled strong{color:var(--muted)}
+.lesson-nav-mid{align-self:center;font-size:12.5px;font-weight:800;color:#7d5a13;background:var(--gold-l);border-radius:999px;padding:6px 14px;white-space:nowrap;justify-self:center}
+@media(max-width:980px){.module-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"article" "toc"}.toc-card{position:static;max-height:none}}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.modules-grid,.parts-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){body{font-size:16px;line-height:1.85;overflow-x:hidden}.container{width:94%}.header-inner{gap:8px;padding:10px 0;flex-wrap:nowrap;position:relative}.brand{min-width:0}.brand-text{overflow:hidden;min-width:0}.brand-text strong{font-size:16px;white-space:nowrap;max-width:118px;overflow:hidden;text-overflow:ellipsis}.brand-text span{display:none}.brand-mark{width:38px;height:38px;flex:none}.nav-toggle{display:inline-flex;background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}.site-nav{display:none;position:absolute;top:100%;right:0;left:0;background:var(--card);border-bottom:1px solid var(--line);flex-direction:column;padding:12px;gap:4px;box-shadow:var(--shadow)}.site-nav.open{display:flex}.site-nav a{width:100%;padding:12px 14px;font-size:15px;min-height:46px;display:flex;align-items:center}.hero{padding:42px 0 36px}.hero h1{font-size:clamp(30px,9vw,42px)!important;line-height:1.3}.hero .lead{font-size:16.5px}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions .btn{justify-content:center;width:100%}.module-hero{padding:28px 0;margin-bottom:20px}.module-hero h1{font-size:clamp(24px,7vw,32px)}.article-card{padding:20px 14px;border-radius:14px}.article-card h2{font-size:21px}.article-card h3{font-size:17px}.module-card{padding:18px}.module-card h3{font-size:18px}.lesson-nav{grid-template-columns:minmax(0,1fr)}.btn{min-height:44px}}
+@media(max-width:420px){.brand-text{display:none}.hero h1{font-size:clamp(27px,10vw,36px)!important}}
+@media(max-width:700px){.article-card .table-wrap{overflow-x:visible;border:0;background:transparent;margin:14px 0 20px;max-width:100%}.article-card table,.article-card tbody,.article-card tr,.article-card td{display:block;width:100%;min-width:0}.article-card thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.article-card tr{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 12px;padding:6px 12px}.article-card td{border-bottom:1px dashed var(--line);padding:8px 2px;min-width:0;overflow-wrap:break-word}.article-card td:last-child{border-bottom:0}.article-card td[data-label]::before{content:attr(data-label);display:block;font-weight:800;color:var(--green-d);font-size:12.5px;margin-bottom:2px}}
+</style>
+<link rel="preload" href="../assets/style.css?v=20261225a" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="../assets/style.css?v=20261225a"></noscript>
 <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","name":"Salinity management under drought for annual crops","description":"فيديو نظري بالإنجليزية لدرس «تصنيف الملوحة ومقاومة المحاصيل (Maas–Hoffman)». الشرح المصاحب: استخدمه بجانب متن الدرس في الموقع — النظري يبني الفهم والعملي يوريك التجربة أو التطبيق خطوة بخطوة، وقارن دائ","thumbnailUrl":"https://img.youtube.com/vi/GXkdQ8KuaXo/hqdefault.jpg","contentUrl":"https://www.youtube.com/watch?v=GXkdQ8KuaXo","embedUrl":"https://www.youtube.com/embed/GXkdQ8KuaXo","publisher":{"@type":"Organization","name":"المهندس الزراعي","url":"https://ahmednagahbadr-ai.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://ahmednagahbadr-ai.github.io/index.html"},{"@type":"ListItem","position":2,"name":"الفيديوهات","item":"https://ahmednagahbadr-ai.github.io/videos.html"},{"@type":"ListItem","position":3,"name":"الدرس 17.4","item":"https://ahmednagahbadr-ai.github.io/videos.html"},{"@type":"ListItem","position":4,"name":"Salinity management under drought for annual crops","item":"https://ahmednagahbadr-ai.github.io/watch/GXkdQ8KuaXo.html"}]}]}</script>
 </head>

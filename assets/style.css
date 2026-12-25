@@ -952,7 +952,7 @@ body[data-page="notes"] .article-card {
   .article-card p, .article-card li { font-size: 15.5px; }
   .article-card blockquote { padding: 14px; font-size: 15px; margin: 16px 0; }
   .table-wrap { margin: 14px -4px 18px; border-radius: 10px; }
-  .article-card table { min-width: 430px; font-size: 13px; }
+  .article-card table { min-width: 0; font-size: 13px; }
   .article-card th, .article-card td { padding: 8px 10px; }
   .article-card pre.code-block { padding: 12px; font-size: 12px; }
   .toc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1043,3 +1043,14 @@ body[data-page="notes"] .article-card {
   .toc-details:not([open]) { padding-bottom: 6px; }
 }
 .branch-icon { aria-hidden: true; }
+
+/* جداول الدروس كروت على الشاشات الضيقة — بلا تمرير أفقي وبلا min-width */
+@media (max-width: 700px) {
+  .article-card .table-wrap { overflow-x: visible; border: 0; background: transparent; margin: 14px 0 20px; max-width: 100%; }
+  .article-card table, .article-card tbody, .article-card tr, .article-card td { display: block; width: 100%; min-width: 0; }
+  .article-card thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .article-card tr { border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin: 0 0 12px; padding: 6px 12px; }
+  .article-card td { border-bottom: 1px dashed var(--line); padding: 8px 2px; min-width: 0; overflow-wrap: break-word; }
+  .article-card td:last-child { border-bottom: 0; }
+  .article-card td[data-label]::before { content: attr(data-label); display: block; font-weight: 800; color: var(--green-d); font-size: 12.5px; margin-bottom: 2px; }
+}
