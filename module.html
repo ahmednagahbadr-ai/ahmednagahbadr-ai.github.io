@@ -4,23 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="وحدات كورس تحليل التربة الشامل: دروس معملية خطوة بخطوة من العينة إلى التوصية.">
-  <title>الوحدة | المهندس الزراعي</title>
+  <title>الوحدة | تربة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232f6b4f%27/%3E%3Cpath d=%27M8 22c6-1 11-6 13-13-7 1-12 6-13 13z%27 fill=%27%23e6cf96%27/%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/tajawal-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261226a">
+  <link rel="stylesheet" href="assets/style.css?v=20261222b">
 </head>
 <body data-page="module">
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="المهندس الزراعي — الرئيسية">
+      <a class="brand" href="index.html">
         <span class="brand-mark">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 5h16M4 10h16M4 15h10M4 20h6" stroke="#e6cf96" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </span>
-        <span class="brand-text"><strong>المهندس الزراعي</strong><span>منصة التخصصات والمسارات المهنية</span></span>
+        <span class="brand-text"><strong>تربة</strong><span>معهد تحليل التربة الرقمي</span></span>
       </a>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="القائمة">☰</button>
       <nav class="site-nav" id="siteNav">
@@ -38,11 +39,7 @@
   </header>
 
   <div id="moduleHero"></div>
-  <main id="main" class="container module-layout">
-    
-    <article class="article-card" id="moduleContent">
-      <p class="muted">جارٍ تحميل الوحدة…</p>
-    </article>
+  <main id="main" class="container module-layout" id="moduleLayout">
     <aside class="toc-card" id="tocCard">
       <h3>محتويات الوحدة</h3>
       <ol id="tocList"></ol>
@@ -54,6 +51,9 @@
         <a class="btn btn-outline btn-sm btn-wide" href="experiments.html">🧪 التجارب العملية</a>
       </div>
     </aside>
+    <article class="article-card" id="moduleContent">
+      <p class="muted">جارٍ تحميل الوحدة…</p>
+    </article>
   </main>
 
   <footer class="site-footer">
@@ -64,24 +64,13 @@
         <a href="basics.html">الأساسيات</a>
         <a href="progress.html">التقدم</a>
       </div>
-    <a href="privacy.html">الخصوصية</a></div>
+    </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/app.js?v=20261226a"></script>
-<script>
-window.addEventListener('load', function () {
-  if (!window.COURSE) {
-    var m = document.getElementById('main');
-    if (!m) return;
-    m.insertAdjacentHTML('afterbegin',
-      '<div class="load-error" role="alert">' +
-      '<strong>تعذّر تحميل محتوى الكورس.</strong> ' +
-      'تحقق من اتصالك بالإنترنت ثم أعد المحاولة.' +
-      '<button type="button" onclick="location.reload()">إعادة المحاولة</button>' +
-      '</div>');
-  }
-});
-</script>
+  <script src="data/course.js?v=20261222b"></script>
+  <script src="data/quiz.js"></script>
+  <script src="data/videos.js"></script>
+  <script src="assets/app.js?v=20261222b"></script>
 </body>
 </html>
