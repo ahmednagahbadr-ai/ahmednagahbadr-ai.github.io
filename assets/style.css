@@ -617,6 +617,7 @@ main .breadcrumb a { color: var(--green-d); }
 .article-card blockquote { direction: rtl; text-align: right; }
 .article-card pre.code-block code { background: transparent; border: 0; color: inherit; padding: 0; }
 .table-wrap { overflow-x: auto; margin: 18px 0 24px; border: 1px solid var(--line); border-radius: 12px; }
+.math-eq { direction: ltr; text-align: left; background: #eef4ee; border: 1px solid #cfe0d2; border-right: 6px solid var(--green); border-radius: 12px; padding: 12px 16px; margin: 18px 0; font-size: 15.5px; overflow-wrap: anywhere; }
 .article-card table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 14px; }
 .article-card th, .article-card td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.65; }
 .article-card thead th { background: var(--green-l); color: var(--green-d); font-weight: 800; font-size: 13.5px; white-space: nowrap; }
@@ -1053,4 +1054,8 @@ body[data-page="notes"] .article-card {
   .article-card td { border-bottom: 1px dashed var(--line); padding: 8px 2px; min-width: 0; overflow-wrap: break-word; }
   .article-card td:last-child { border-bottom: 0; }
   .article-card td[data-label]::before { content: attr(data-label); display: block; font-weight: 800; color: var(--green-d); font-size: 12.5px; margin-bottom: 2px; }
+  .article-card td.row-head { font-weight: 800; color: var(--green-d); background: var(--green-l); border-radius: 8px; }
+  .article-card table.kv tr { display: flex; align-items: baseline; gap: 10px; }
+  .article-card table.kv td { flex: 1 1 auto; border-bottom: 0; }
+  .article-card table.kv td[data-label]::before { display: inline; margin: 0 6px 0 0; }
 }
