@@ -484,6 +484,8 @@ html { overflow-x: clip; }
 .spec-planned-badge { background: #e7e2d4 !important; color: #5c5546 !important; border: 1px dashed #b9b09a; }
 .planned-hero { background: #525a55; }
 .spec-planned { color: var(--muted); font-size: 13px; }
+main .breadcrumb { color: var(--muted); }
+main .breadcrumb a { color: var(--green-d); }
 .module-chip.ready:hover { background: #d5e8dd; }
 .module-chip.soon { opacity: 0.72; }
 
